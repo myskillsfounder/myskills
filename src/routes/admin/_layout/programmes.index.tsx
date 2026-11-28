@@ -161,12 +161,18 @@ function ProgrammesPage() {
                         {p.current_version ? ` · live: v${p.current_version}` : ''}
                       </span>
                     </span>
-                    {p.problems > 0 ? (
+                    {/* Live with no draft: nothing waits to be published (the check
+                        ran on the live version itself). */}
+                    {p.current_version && !p.draft_version ? (
+                      <span className="text-xs font-medium text-ink-500">Up to date</span>
+                    ) : p.problems > 0 ? (
                       <span className="text-xs font-semibold text-amber-700">
                         {p.problems} {p.problems === 1 ? 'thing' : 'things'} to finish
                       </span>
                     ) : (
-                      <span className="text-xs font-semibold text-emerald-700">Ready to publish</span>
+                      <span className="text-xs font-semibold text-emerald-700">
+                        {p.current_version ? 'Draft ready to publish' : 'Ready to publish'}
+                      </span>
                     )}
                     <ArrowRight size={16} className="shrink-0 text-ink-400 transition-transform group-hover:translate-x-0.5" />
                   </Link>
