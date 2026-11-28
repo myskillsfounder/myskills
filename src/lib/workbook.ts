@@ -18,6 +18,7 @@ export const WORKBOOK_ENTRY: Record<Course['id'], { builtIn: BuiltIn } | { engin
   'global-leadership': { builtIn: 'global-leadership' },
   entrepreneurship: { engine: 'ai-powered-entrepreneurship' },
   'data-analytics': { engine: 'data-analytics' },
+  'agentic-ai': { engine: 'agentic-ai' },
 }
 
 /** The built-in programmes the student added; empty before the SQL is run. */

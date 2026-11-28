@@ -99,7 +99,7 @@ const STATIC_PAGES = [
     path: '/courses',
     changefreq: 'weekly',
     priority: '0.9',
-    title: 'Courses — Digital Marketing, Leadership, Entrepreneurship & Data Analytics | MySkills',
+    title: 'Courses — Digital Marketing, Leadership, Entrepreneurship, Data Analytics & Agentic AI | MySkills',
     description:
       'Every MySkills course in one place: a free aptitude test first, short modules with an AI coach, and a project graded by a real mentor. Free to start.',
   },
@@ -126,6 +126,14 @@ const STATIC_PAGES = [
     title: 'Internships for Students — Real Work Experience | MySkills',
     description:
       'Your first internship, hands-on and real: partner companies reviewed by our team, apply with your Global Readiness Score, and get your work signed off.',
+  },
+  {
+    path: '/agentic-ai',
+    changefreq: 'weekly',
+    priority: '0.9',
+    title: 'Agentic AI Course for Students in India: Work Better with AI | MySkills',
+    description:
+      'Learn to work well with AI assistants and agents: brief them clearly, check what they produce, keep data safe and build a simple AI workflow. 11 hands-on modules on free tools, Indian cases and a mentor-graded project. Free aptitude test.',
   },
   {
     path: '/data-analytics',
@@ -563,7 +571,7 @@ const SITE_LINKS = [
 ]
 
 /** The four course pages, in the footer's order. */
-const COURSE_PATHS = ['/digital-marketing', '/career-readiness', '/entrepreneurship', '/data-analytics']
+const COURSE_PATHS = ['/digital-marketing', '/career-readiness', '/entrepreneurship', '/data-analytics', '/agentic-ai']
 
 function siteNavHtml() {
   return `<nav aria-label="MySkills"><ul>${SITE_LINKS.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul></nav>`

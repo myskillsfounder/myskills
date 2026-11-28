@@ -49,6 +49,7 @@ import { Route as BecomeAPartnerInstitutionRouteImport } from './routes/become-a
 import { Route as BecomeAMentorRouteImport } from './routes/become-a-mentor'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AptitudeAssessmentRouteImport } from './routes/aptitude-assessment'
+import { Route as AgenticAiRouteImport } from './routes/agentic-ai'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as StudyRoomsIndexRouteImport } from './routes/study-rooms.index'
 import { Route as StudyAbroadIndexRouteImport } from './routes/study-abroad.index'
@@ -318,6 +319,11 @@ const AssessmentRoute = AssessmentRouteImport.update({
 const AptitudeAssessmentRoute = AptitudeAssessmentRouteImport.update({
   id: '/aptitude-assessment',
   path: '/aptitude-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenticAiRoute = AgenticAiRouteImport.update({
+  id: '/agentic-ai',
+  path: '/agentic-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -674,6 +680,7 @@ const AdminLayoutProgrammesSlugRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agentic-ai': typeof AgenticAiRoute
   '/aptitude-assessment': typeof AptitudeAssessmentRoute
   '/assessment': typeof AssessmentRoute
   '/become-a-mentor': typeof BecomeAMentorRoute
@@ -783,6 +790,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agentic-ai': typeof AgenticAiRoute
   '/aptitude-assessment': typeof AptitudeAssessmentRoute
   '/assessment': typeof AssessmentRoute
   '/become-a-mentor': typeof BecomeAMentorRoute
@@ -890,6 +898,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agentic-ai': typeof AgenticAiRoute
   '/aptitude-assessment': typeof AptitudeAssessmentRoute
   '/assessment': typeof AssessmentRoute
   '/become-a-mentor': typeof BecomeAMentorRoute
@@ -1001,6 +1010,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agentic-ai'
     | '/aptitude-assessment'
     | '/assessment'
     | '/become-a-mentor'
@@ -1110,6 +1120,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agentic-ai'
     | '/aptitude-assessment'
     | '/assessment'
     | '/become-a-mentor'
@@ -1216,6 +1227,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/agentic-ai'
     | '/aptitude-assessment'
     | '/assessment'
     | '/become-a-mentor'
@@ -1326,6 +1338,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgenticAiRoute: typeof AgenticAiRoute
   AptitudeAssessmentRoute: typeof AptitudeAssessmentRoute
   AssessmentRoute: typeof AssessmentRoute
   BecomeAMentorRoute: typeof BecomeAMentorRoute
@@ -1665,6 +1678,13 @@ declare module '@tanstack/react-router' {
       path: '/aptitude-assessment'
       fullPath: '/aptitude-assessment'
       preLoaderRoute: typeof AptitudeAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agentic-ai': {
+      id: '/agentic-ai'
+      path: '/agentic-ai'
+      fullPath: '/agentic-ai'
+      preLoaderRoute: typeof AgenticAiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -2290,6 +2310,7 @@ const CommunityPortalLayoutRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgenticAiRoute: AgenticAiRoute,
   AptitudeAssessmentRoute: AptitudeAssessmentRoute,
   AssessmentRoute: AssessmentRoute,
   BecomeAMentorRoute: BecomeAMentorRoute,

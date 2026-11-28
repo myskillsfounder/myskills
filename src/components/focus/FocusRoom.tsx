@@ -50,7 +50,7 @@ import {
 import { Alert, Avatar, Button, Skeleton } from '@/components/ui'
 import { skillTracks } from '@/lib/skillTracks'
 import { CORE_MODULES } from '@/lib/careerReadinessContent'
-import { DATA_ANALYTICS, ENTREPRENEURSHIP } from '@/content/courses'
+import { AGENTIC_AI, DATA_ANALYTICS, ENTREPRENEURSHIP } from '@/content/courses'
 import { fetchMyProgramme, moduleDone, suggestedOrder } from '@/lib/programmeStudent'
 
 export interface Me {
@@ -63,6 +63,7 @@ export interface Me {
 const ENGINE_MODULES: Record<string, string[]> = {
   'ai-powered-entrepreneurship': ENTREPRENEURSHIP.modules.map((m) => m.title),
   'data-analytics': DATA_ANALYTICS.modules.map((m) => m.title),
+  'agentic-ai': AGENTIC_AI.modules.map((m) => m.title),
 }
 
 const sentence = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ')

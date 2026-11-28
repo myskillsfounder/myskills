@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, BarChart3, Globe2, Layers, Megaphone, Plus, Rocket, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BarChart3, Bot, Globe2, Layers, Megaphone, Plus, Rocket, type LucideIcon } from 'lucide-react'
 import type { CourseProgress } from '@/lib/programmes'
 import type { MyEnrolment } from '@/lib/programmeStudent'
 import type { Programme } from '@/lib/practiceProgramme'
@@ -27,6 +27,7 @@ interface Card {
 const ENGINE_LOOK: Record<string, { icon: LucideIcon; tile: string }> = {
   'ai-powered-entrepreneurship': { icon: Rocket, tile: 'from-rose-400 to-pink-600' },
   'data-analytics': { icon: BarChart3, tile: 'from-emerald-400 to-teal-600' },
+  'agentic-ai': { icon: Bot, tile: 'from-violet-400 to-indigo-600' },
 }
 
 /** An engine programme's progress: the aptitude test, each module, the Foundation assessment. */

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Award, BarChart3, Check, CheckCircle2, ClipboardCheck, Layers, Lock, Rocket, Sparkles, Target, UserCheck, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Award, BarChart3, Bot, Check, CheckCircle2, ClipboardCheck, Layers, Lock, Rocket, Sparkles, Target, UserCheck, type LucideIcon } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   LEVEL_LABEL,
@@ -27,6 +27,7 @@ import { Alert, buttonClass } from '@/components/ui'
 const PROGRAMME_ICON: Record<string, LucideIcon> = {
   'ai-powered-entrepreneurship': Rocket,
   'data-analytics': BarChart3,
+  'agentic-ai': Bot,
 }
 
 const section = 'scroll-mt-24 rounded-3xl border border-ink-200 bg-white p-5 shadow-e1 sm:p-7'
