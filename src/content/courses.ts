@@ -1,4 +1,4 @@
-import { BarChart3, Globe2, Megaphone, Rocket, type LucideIcon } from 'lucide-react'
+import { BarChart3, Bot, Globe2, Megaphone, Rocket, type LucideIcon } from 'lucide-react'
 
 /**
  * The courses on the standard website (routes/courses.tsx), in one place.
@@ -7,7 +7,7 @@ import { BarChart3, Globe2, Megaphone, Rocket, type LucideIcon } from 'lucide-re
  * programme files in docs/programmes/ (keep them in step when those change).
  */
 export interface Course {
-  id: 'digital-marketing' | 'global-leadership' | 'entrepreneurship' | 'data-analytics'
+  id: 'digital-marketing' | 'global-leadership' | 'entrepreneurship' | 'data-analytics' | 'agentic-ai'
   title: string
   tagline: string
   /** Which half of the Global Readiness Score it builds. */
@@ -15,7 +15,7 @@ export interface Course {
   /** Open now, or taking names until it opens. */
   status: 'open' | 'soon'
   /** Its own page on the website. */
-  page?: '/digital-marketing' | '/career-readiness' | '/entrepreneurship' | '/data-analytics'
+  page?: '/digital-marketing' | '/career-readiness' | '/entrepreneurship' | '/data-analytics' | '/agentic-ai'
   /** The aptitude test that starts it (open to visitors). */
   test?: string
   facts: string[]
@@ -62,7 +62,7 @@ export const COURSES: Course[] = [
     status: 'open',
     page: '/entrepreneurship',
     test: '/programmes/ai-powered-entrepreneurship/aptitude',
-    facts: ['7 modules', 'About 16 hours', 'Beginner'],
+    facts: ['7 modules', 'About 18 hours', 'Beginner'],
     skills: ['Idea validation', 'Selling', 'Low-budget marketing', 'Startup money'],
     earn: ['Foundation certificate', 'Mentor-graded project', 'Professional points'],
     icon: Rocket,
@@ -76,11 +76,25 @@ export const COURSES: Course[] = [
     status: 'open',
     page: '/data-analytics',
     test: '/programmes/data-analytics/aptitude',
-    facts: ['10 modules', 'About 34 hours', 'Beginner'],
+    facts: ['10 modules', 'About 36 hours', 'Beginner'],
     skills: ['Spreadsheets', 'SQL', 'Python', 'Dashboards'],
     earn: ['Foundation certificate', 'Portfolio project', 'Professional points'],
     icon: BarChart3,
     tile: 'from-emerald-400 to-teal-600',
+  },
+  {
+    id: 'agentic-ai',
+    title: 'Agentic AI',
+    tagline: 'Work well with AI assistants and agents: decide what to hand over, brief them clearly, check everything, and own the result.',
+    kind: 'professional',
+    status: 'open',
+    page: '/agentic-ai',
+    test: '/programmes/agentic-ai/aptitude',
+    facts: ['11 modules', 'About 24 hours', 'Beginner'],
+    skills: ['Briefing AI', 'Checking AI output', 'Safe and private use', 'No-code automation'],
+    earn: ['Foundation certificate', 'Portfolio project', 'Professional points'],
+    icon: Bot,
+    tile: 'from-violet-400 to-indigo-600',
   },
 ]
 
@@ -117,13 +131,13 @@ export const ENTREPRENEURSHIP: EngineCourseContent = {
     'Use free AI tools to research, draft and practise, and check everything they produce',
   ],
   modules: [
-    { title: 'Evaluate an idea with evidence', minutes: 60 },
-    { title: 'Build and test a scrappy MVP', minutes: 60 },
-    { title: 'Sell to your first customers', minutes: 60 },
-    { title: 'Market on a tiny budget', minutes: 60 },
-    { title: 'Network and grow through people', minutes: 60 },
-    { title: 'Price and manage money', minutes: 70 },
-    { title: 'Build your team', minutes: 60 },
+    { title: 'Evaluate an idea with evidence', minutes: 82 },
+    { title: 'Build and test a scrappy MVP', minutes: 82 },
+    { title: 'Sell to your first customers', minutes: 82 },
+    { title: 'Market on a tiny budget', minutes: 82 },
+    { title: 'Network and grow through people', minutes: 82 },
+    { title: 'Price and manage money', minutes: 92 },
+    { title: 'Build your team', minutes: 82 },
   ],
   project:
     'Over about two weeks, with your mentor’s guidance, take one real idea from a guess to evidence: talk to at least 5 real people in your customer group, win at least one commitment, and write a one-page plan your mentor grades.',
@@ -131,7 +145,8 @@ export const ENTREPRENEURSHIP: EngineCourseContent = {
 
 /** AI-Powered Data Analytics' own page (routes/data-analytics.tsx), from
  *  docs/programmes/Data analytics/ai-powered-data-analytics.json (published
- *  27 Oct 2026). Keep the two in step when the programme changes. */
+ *  27 Oct 2026; workbooks added 21 Nov 2026). Keep the two in step when the
+ *  programme changes. */
 export const DATA_ANALYTICS: EngineCourseContent = {
   summary:
     'Turn raw business data into decisions with spreadsheets, SQL, Python, dashboards and AI assistants, and learn to check what the AI produces. Every module uses free tools and one practice dataset from Masala Mart, a fictional Indian spice brand.',
@@ -145,20 +160,53 @@ export const DATA_ANALYTICS: EngineCourseContent = {
     'Present a recommendation a manager can act on, backed by a portfolio project',
   ],
   modules: [
-    { title: 'Thinking like an analyst', minutes: 60 },
-    { title: 'Spreadsheets that answer questions', minutes: 90 },
-    { title: 'Cleaning messy data', minutes: 90 },
-    { title: 'SQL foundations: asking a database questions', minutes: 90 },
-    { title: 'SQL for real questions: joins and windows', minutes: 90 },
-    { title: 'Statistics that change decisions', minutes: 75 },
-    { title: 'Python and pandas for analysis', minutes: 90 },
-    { title: 'Dashboards people use', minutes: 90 },
-    { title: 'AI as your analysis partner', minutes: 75 },
-    { title: 'From numbers to decisions', minutes: 60 },
+    { title: 'Thinking like an analyst', minutes: 72 },
+    { title: 'Spreadsheets that answer questions', minutes: 102 },
+    { title: 'Cleaning messy data', minutes: 102 },
+    { title: 'SQL foundations: asking a database questions', minutes: 102 },
+    { title: 'SQL for real questions: joins and windows', minutes: 102 },
+    { title: 'Statistics that change decisions', minutes: 87 },
+    { title: 'Python and pandas for analysis', minutes: 102 },
+    { title: 'Dashboards people use', minutes: 102 },
+    { title: 'AI as your analysis partner', minutes: 87 },
+    { title: 'From numbers to decisions', minutes: 72 },
   ],
   project:
     'Over 3 to 4 weeks, with your mentor, analyse 12 months of data for a real or realistic Indian business and recommend one change that would grow revenue or cut costs: a cleaned dataset, the analysis, a dashboard, an AI log and a one-page memo your mentor grades.',
   projectTime: 'About 3–4 weeks',
+}
+
+/** Agentic AI's own page (routes/agentic-ai.tsx), from
+ *  docs/programmes/Agentic AI/agentic-ai.json (course team, 21 Nov 2026).
+ *  Keep the two in step when the programme changes. */
+export const AGENTIC_AI: EngineCourseContent = {
+  summary:
+    'Learn to work well with AI assistants and agents: decide what to hand over, brief them clearly, break work into checked steps, and check everything before you use it. Every module uses free tools (Gemini, ChatGPT or Claude, any one), Indian workplace cases and a short interactive workbook.',
+  audience: 'Students and graduates in any field who want to use AI well in college, in an internship and at work. No coding needed.',
+  outcomes: [
+    'Decide which parts of a task to hand to an AI assistant or agent, and which to keep',
+    'Brief an AI with a goal, context, audience, limits, an example and an output format',
+    'Check AI output for wrong facts, sources and numbers, and keep a verification log',
+    'Protect personal and confidential data, and set approval points so an agent can’t pay, send or delete without a person’s yes',
+    'Build and test a simple no-code AI workflow with a human check',
+    'Disclose AI use honestly and own the result you hand in',
+  ],
+  modules: [
+    { title: 'Assistants, workflows and agents', minutes: 80 },
+    { title: 'Briefing an AI well', minutes: 85 },
+    { title: 'Checking AI output', minutes: 90 },
+    { title: 'Privacy and confidential data at work', minutes: 80 },
+    { title: 'What to hand to AI, and when not to', minutes: 80 },
+    { title: 'Breaking work into steps', minutes: 85 },
+    { title: 'Research with AI: sources you can trust', minutes: 90 },
+    { title: 'Files, tools and connectors', minutes: 80 },
+    { title: 'Honest work: disclosure, copyright and AI labels', minutes: 80 },
+    { title: 'Agents that act: approvals and prompt injection', minutes: 85 },
+    { title: 'Build a no-code AI workflow with a human check', minutes: 105 },
+  ],
+  project:
+    'Over 2 to 3 weeks, with your mentor, design, test and hand over an AI-assisted workflow for a real small organisation (a kirana store, a clinic, a coaching centre, an NGO or a college club): one weekly task, with AI steps, person steps and a human check, tested on at least 5 inputs, with the owner’s permission.',
+  projectTime: 'About 2–3 weeks',
 }
 
 /** Digital Marketing's own page (routes/digital-marketing.tsx), from

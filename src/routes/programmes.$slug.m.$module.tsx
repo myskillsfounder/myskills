@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, BarChart3, CheckCircle2, Layers, Rocket, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BarChart3, Bot, CheckCircle2, Layers, Rocket, type LucideIcon } from 'lucide-react'
 import { requireOnboarded } from '@/lib/guards'
 import {
   MIN_REFLECTION,
@@ -38,6 +38,7 @@ type Step = 'learn' | 'reflect' | 'quiz' | string
 const PROGRAMME_ICON: Record<string, LucideIcon> = {
   'ai-powered-entrepreneurship': Rocket,
   'data-analytics': BarChart3,
+  'agentic-ai': Bot,
 }
 
 function ModuleView({

@@ -24,6 +24,7 @@ const ABOUT: Record<string, string> = {
   'career-readiness': 'Goals, communication, leadership and a growth mindset.',
   'ai-powered-entrepreneurship': 'Ideas, customers, pricing and money.',
   'data-analytics': 'Cleaning data, analysis and dashboards.',
+  'agentic-ai': 'Briefing, checking and building with AI.',
 }
 
 const topicsLine = (r: FocusRoom) =>

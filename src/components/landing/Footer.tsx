@@ -20,6 +20,7 @@ const columns = [
       { label: 'Global Leadership', href: '/career-readiness' },
       { label: 'AI-Powered Entrepreneurship', href: '/entrepreneurship' },
       { label: 'AI-Powered Data Analytics', href: '/data-analytics' },
+      { label: 'Agentic AI', href: '/agentic-ai' },
     ],
   },
   {
