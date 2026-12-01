@@ -39,6 +39,8 @@ const PHONE_APP = [
   '/study-rooms',
   '/community',
   '/wellness',
+  // A tile on a phone's Home.
+  '/study-abroad',
   '/dashboard',
   '/practice',
   '/career-module',

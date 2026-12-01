@@ -226,9 +226,12 @@ export function useDarkTheme() {
 export function AppShell({
   children,
   wide = false,
+  bar,
 }: {
   children: ReactNode
   wide?: boolean
+  /** Shown instead of the mobile top bar (a phone's Home has its own). */
+  bar?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
   // A phone has Study rooms, Practice, the Community and the profile (lib/device.ts), all in the bottom bar: no menu.
@@ -247,6 +250,7 @@ export function AppShell({
           holds the overflow — Community, Feedback, Sign out. On a phone
           everything, the profile (where signing out is) included, is in the
           bottom bar, so the top bar is just the name. */}
+      {bar ?? (
       <div className="surface-paper sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ink-900/[0.06] px-4 backdrop-blur lg:hidden">
         <Link to="/study-rooms" className="flex items-center gap-2">
           <span className="font-display text-lg font-semibold tracking-tight text-ink-900">
@@ -264,6 +268,7 @@ export function AppShell({
           </button>
         )}
       </div>
+      )}
 
       {/* Mobile drawer */}
       {open && !phone && (
