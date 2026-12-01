@@ -278,7 +278,8 @@ export function QuizRunner({
       </ol>
 
       {!result && (
-        <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-ink-200 bg-white/95 p-3 shadow-e2 backdrop-blur">
+        // Above the floating tab bar, which would cover Submit; a computer has no bar.
+        <div className="sticky bottom-[calc(82px+env(safe-area-inset-bottom))] flex flex-wrap items-center gap-3 rounded-2xl border border-ink-200 bg-white/95 p-3 shadow-e2 backdrop-blur lg:bottom-4">
           <span className="text-sm text-ink-600">
             {answered} of {questions.length} answered
           </span>

@@ -56,15 +56,18 @@ const HIDE_EXACT = new Set([
 const HIDE_PREFIX = ['/blog', '/admin', '/community-portal', '/mentor-portal', '/mentoring']
 
 /** Row height in px. Labels + icon, comfortably above the 44px touch minimum. */
-export const BOTTOM_NAV_H = 58
+export const BOTTOM_NAV_H = 60
+
+/** The space under the floating bar, in px. AppShell's bottom padding allows for both. */
+const BOTTOM_NAV_GAP = 10
 
 /**
  * How far up a page must push its own bottom-pinned controls so they don't
- * collide with this bar (bar height + the device safe area + a small gap).
+ * collide with this bar (bar height + its gap + the device safe area + a little).
  *
  * Usage: `style={{ bottom: BOTTOM_NAV_CLEARANCE }}` on a `fixed` element.
  */
-export const BOTTOM_NAV_CLEARANCE = `calc(${BOTTOM_NAV_H + 12}px + env(safe-area-inset-bottom))`
+export const BOTTOM_NAV_CLEARANCE = `calc(${BOTTOM_NAV_H + BOTTOM_NAV_GAP + 12}px + env(safe-area-inset-bottom))`
 
 /**
  * A dot on a phone's Profile tab while details a mentor or a company would
@@ -79,15 +82,17 @@ function ProfileDot() {
   if (!profile || started !== true || missingDetails(profile).length === 0) return null
   return (
     <>
-      <span aria-hidden className="absolute right-3.5 top-0.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white" />
+      <span aria-hidden className="absolute right-3.5 top-0.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-[#24211d]" />
       <span className="sr-only">(details missing)</span>
     </>
   )
 }
 
 /**
- * Standard mobile bottom navigation: edge-to-edge, anchored to the bottom,
- * icon + label, one active state.
+ * Mobile bottom navigation: a rounded glass bar floating above the page, icon
+ * + label, with a capsule around the open tab (Paul, 1 Dec 2026: "make the
+ * bottom bar floating like the reference"). Its colours are fixed, as it floats
+ * over both dark and light pages. Taps beside and below it reach the page.
  *
  * Deliberately CSS-only. The previous version measured tab widths at runtime to
  * slide a pill between them, which mis-positioned on first paint and on resize;
@@ -115,43 +120,28 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Primary"
-      className="no-print surface-paper fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 shadow-[0_-6px_24px_-12px_rgba(61,40,23,0.25)] backdrop-blur-lg lg:hidden"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 lg:hidden"
+      style={{ paddingBottom: `calc(${BOTTOM_NAV_GAP}px + env(safe-area-inset-bottom))` }}
     >
-      <ul className="mx-auto flex max-w-lg items-stretch">
+      <ul className="pointer-events-auto mx-auto flex max-w-md items-stretch rounded-full border border-white/15 bg-[#24211d]/90 p-1 shadow-[0_10px_30px_-6px_rgba(0,0,0,0.6)] backdrop-blur-xl">
         {tabs.map(({ to, label, icon: Icon }) => {
           const active = section === to || section.startsWith(`${to}/`)
           return (
-            <li key={to} className="flex-1">
+            <li key={to} className="min-w-0 flex-1">
               <Link
                 to={to}
                 aria-current={active ? 'page' : undefined}
-                className="relative flex select-none flex-col items-center justify-center gap-0.5 outline-none transition-transform duration-100 active:scale-95"
-                style={{ height: BOTTOM_NAV_H, WebkitTapHighlightColor: 'transparent' }}
+                className={`relative flex select-none flex-col items-center justify-center gap-1 rounded-full outline-none transition-[background-color,color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-[#b3adf6] active:scale-95 ${
+                  active ? 'bg-[#8f85ee]/25 text-[#d2cefb]' : 'text-[#d0cabf]'
+                }`}
+                // The bar's own height includes its border and padding (10px together).
+                style={{ height: BOTTOM_NAV_H - 10, WebkitTapHighlightColor: 'transparent' }}
               >
-                {/* active marker on the top edge */}
-                <span
-                  className={`absolute top-0 h-[3px] rounded-b-full bg-brand-600 transition-all duration-300 ${
-                    active ? 'w-9 opacity-100' : 'w-0 opacity-0'
-                  }`}
-                />
-                {/* icon pill */}
-                <span
-                  className={`relative flex h-7 w-14 items-center justify-center rounded-full transition-all duration-300 ${
-                    active ? 'scale-105 bg-brand-50' : 'bg-transparent'
-                  }`}
-                >
+                <span className="relative flex h-6 w-14 items-center justify-center">
                   {to === '/profile' && <ProfileDot />}
-                  <Icon
-                    size={21}
-                    className={`transition-colors duration-200 ${active ? 'text-brand-700' : 'text-ink-500'}`}
-                  />
+                  <Icon size={21} className={active ? 'fill-[#8f85ee]/40' : ''} />
                 </span>
-                <span
-                  className={`text-[10px] leading-none tracking-tight transition-colors duration-200 ${
-                    active ? 'font-semibold text-brand-700' : 'font-medium text-ink-500'
-                  }`}
-                >
+                <span className={`whitespace-nowrap text-[10px] leading-none tracking-tight ${active ? 'font-semibold' : 'font-medium'}`}>
                   {label}
                 </span>
               </Link>

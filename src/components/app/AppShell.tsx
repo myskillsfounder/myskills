@@ -292,10 +292,10 @@ export function AppShell({
         Skip to content
       </a>
 
-      {/* bottom padding clears the mobile nav bar; desktop has no bar */}
+      {/* bottom padding clears the floating mobile nav bar and its gap (MobileBottomNav.tsx); desktop has no bar */}
       <main id="main" className="lg:pl-64">
         <div
-          className={`mx-auto px-4 pb-[calc(1.5rem+58px+env(safe-area-inset-bottom))] pt-6 sm:px-6 sm:pt-8 lg:px-8 lg:pb-10 ${
+          className={`mx-auto px-4 pb-[calc(1.5rem+70px+env(safe-area-inset-bottom))] pt-6 sm:px-6 sm:pt-8 lg:px-8 lg:pb-10 ${
             wide ? 'max-w-6xl' : 'max-w-4xl'
           }`}
         >
