@@ -298,7 +298,6 @@ function CommunityHub() {
         {/* The front page: doors, who is studying, a mentor to meet, and rows to browse. */}
         {front && phone && (
           <PhoneHomeBody
-            firstName={firstName}
             subject={subject}
             mentors={mentors}
             institutions={institutions}
