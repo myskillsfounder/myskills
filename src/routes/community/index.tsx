@@ -16,7 +16,10 @@ import { fetchInstitutionPartners, type InstitutionPartner } from '@/lib/institu
 import { SearchHeader } from '@/components/community/SearchHeader'
 import { HomeBody, HomeHero } from '@/components/community/HomeFront'
 import { InternshipRoleCard, InternshipRoleDialog, YourInternships, useInternships } from '@/components/community/Internships'
+import { PhoneCourseResults, PhoneHomeBar, PhoneHomeBody } from '@/components/community/PhoneHome'
 import { isPhone } from '@/lib/device'
+import { COURSES } from '@/content/courses'
+import type { Subject } from '@/lib/exploreSubjects'
 import {
   CATEGORIES,
   GROUPS,
@@ -190,6 +193,9 @@ function CommunityHub() {
   const [openRoleId, setOpenRoleId] = useState<string | null>(null)
   const openRole = internships.roles.find((r) => r.id === openRoleId)
   const [query, setQuery] = useState('')
+  // A phone's Home has its own layout, and a subject to explore (PhoneHome.tsx).
+  const phone = isPhone()
+  const [subject, setSubject] = useState<Subject>('for-you')
   // The category lives in the address, so a filtered view can be linked to,
   // shared, and survives a refresh; "All" is the bare /community.
   const { category: fromUrl } = Route.useSearch()
@@ -232,7 +238,9 @@ function CommunityHub() {
     internships: internshipCount,
     institutions: institutionHits.length,
   }
-  const total = counts.mentors + counts.support + counts.internships + counts.institutions
+  // A phone's search finds courses too.
+  const courseHits = phone && q ? COURSES.filter((c) => c.status === 'open' && matches(q, c.title, c.tagline, c.skills)) : []
+  const total = counts.mentors + counts.support + counts.internships + counts.institutions + courseHits.length
 
   // The front page: no group chosen and nothing being searched. It shows a
   // few of each; a chosen group, or a search, shows everything that matches.
@@ -248,22 +256,58 @@ function CommunityHub() {
   const openGroup = GROUPS.find((g) => g.id === group)
 
   return (
-    <AppShell wide>
+    <AppShell
+      wide
+      bar={
+        phone ? (
+          <PhoneHomeBar
+            firstName={firstName}
+            query={query}
+            onQuery={setQuery}
+            subject={subject}
+            onSubject={(s) => {
+              setQuery('')
+              setSubject(s)
+              window.scrollTo({ top: 0 })
+            }}
+          />
+        ) : undefined
+      }
+    >
       <div className="space-y-8">
+        {phone && <h1 className="sr-only">Home</h1>}
+        {phone && q && !loading && (
+          <p className="text-sm text-ink-600" aria-live="polite">
+            {total} {total === 1 ? 'result' : 'results'} for “{query.trim()}”
+          </p>
+        )}
+        {courseHits.length > 0 && <PhoneCourseResults courses={courseHits} />}
+
         {/* The front page opens on a welcome; searching replaces it with results. */}
-        {front && <HomeHero firstName={firstName} />}
+        {front && !phone && <HomeHero firstName={firstName} />}
 
         {/* Search is the way in: it leads the page and stays in reach while scrolling. */}
-        <SearchHeader
+        {!phone && <SearchHeader
           query={query}
           onQuery={setQuery}
           filter={openGroup ? { label: openGroup.label, onClear: () => setCategory('all') } : undefined}
           popular={loading ? [] : popularSearches(mentors, institutions)}
           resultCount={loading ? null : group === null ? total : counts[group]}
-        />
+        />}
 
         {/* The front page: doors, who is studying, a mentor to meet, and rows to browse. */}
-        {front && (
+        {front && phone && (
+          <PhoneHomeBody
+            firstName={firstName}
+            subject={subject}
+            mentors={mentors}
+            institutions={institutions}
+            roles={internships.roles}
+            loading={loading}
+            onOpenRole={setOpenRoleId}
+          />
+        )}
+        {front && !phone && (
           <HomeBody
             mentors={mentors}
             institutions={institutions}
