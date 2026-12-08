@@ -200,6 +200,7 @@ const CATEGORIES: { role: PortalRole; plural: string }[] = [
   { role: 'guidance', plural: 'Career guides' },
   { role: 'internships', plural: 'Companies' },
   { role: 'institutions', plural: 'Institutions' },
+  { role: 'agent', plural: 'Agents' },
 ]
 const pluralOf = (r: PortalRole) => CATEGORIES.find((c) => c.role === r)?.plural ?? r
 

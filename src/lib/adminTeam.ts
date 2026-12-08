@@ -68,6 +68,10 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
     ],
   },
   {
+    label: 'Agents',
+    sections: [{ id: 'agents', label: 'Agents', opens: 'Agents, their institutions and products, and students’ enquiries about them' }],
+  },
+  {
     label: 'Wellness',
     sections: [{ id: 'wellness', label: 'Wellness & career guidance', opens: 'Students’ private support requests' }],
   },

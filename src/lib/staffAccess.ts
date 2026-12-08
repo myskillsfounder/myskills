@@ -32,6 +32,8 @@ export const STAFF_SECTIONS = [
   'leads',
   // Building and publishing programmes on the course engine (docs/supabase-course-engine.sql).
   'programmes',
+  // Agents: their institutions and products, and students' enquiries (docs/supabase-agent-partners.sql).
+  'agents',
 ] as const
 
 export type StaffSection = (typeof STAFF_SECTIONS)[number]

@@ -28,6 +28,7 @@ import {
   Plane,
   Megaphone,
   ShieldCheck,
+  Store,
   Sparkles,
   Target,
   UserCheck,
@@ -141,6 +142,13 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     items: [
       { to: '/admin/institution-partners', label: 'Institutions', icon: GraduationCap, section: 'institution-partners', inbox: ['institution-application'] },
       { to: '/admin/institution-leads', label: 'Institution leads', icon: Target, section: 'demo-requests', inbox: ['institution-lead', 'lead-follow-up'] },
+    ],
+  },
+  // Agents represent several institutions and products; the team lists them and follows up enquiries.
+  {
+    label: 'Agents',
+    items: [
+      { to: '/admin/agents', label: 'Agents & listings', icon: Store, section: 'agents', inbox: ['agent-enquiry'] },
     ],
   },
   {

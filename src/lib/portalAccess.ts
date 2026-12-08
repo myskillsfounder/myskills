@@ -5,7 +5,7 @@
  */
 import { supabase } from './supabase'
 
-export type PortalRole = 'mentor' | 'wellness' | 'guidance' | 'internships' | 'institutions'
+export type PortalRole = 'mentor' | 'wellness' | 'guidance' | 'internships' | 'institutions' | 'agent'
 
 export interface PortalRoleInfo {
   value: PortalRole
@@ -17,6 +17,8 @@ export interface PortalRoleInfo {
   blurb: string
   /** The name field for a company or institution; absent for a person. */
   organisation?: string
+  /** The organisation field is shown but may be left empty (an agent may work alone). */
+  organisationOptional?: boolean
   /** What to put in "about you", for this role. */
   introHint: string
   /** What working with MySkills students looks like, for the side panel. */
@@ -85,6 +87,20 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
       'A verified partner listing that students can find',
       'Keep track of the students enrolled with you',
       'Student ratings that build trust with future students',
+    ],
+  },
+  {
+    value: 'agent',
+    label: 'An agent',
+    short: 'Agent',
+    blurb: 'Offer students the institutions and products you represent.',
+    organisation: 'Agency name',
+    organisationOptional: true,
+    introHint: 'The institutions and products you represent, where they are, and your website if you have one.',
+    perks: [
+      'The MySkills team lists your institutions and products for students',
+      'Students who are interested send an enquiry, and we pass it on',
+      'One partner, as many listings as you represent',
     ],
   },
 ]
