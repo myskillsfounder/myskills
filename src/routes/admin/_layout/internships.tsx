@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Briefcase, Check, ChevronDown, Search, Star } from 'lucide-react'
+import { Briefcase, Check, ChevronDown, Pencil, Plus, Search, Star } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   confirmSignoff,
@@ -8,13 +8,16 @@ import {
   fetchAdminPipeline,
   fetchAdminRoles,
   fetchAdminSignoffs,
+  adminCloseRole,
   reviewRole,
   roleFacts,
   type AdminApplication,
   type AdminRole,
   type AdminSignoff,
+  type RoleDraft,
 } from '@/lib/internships'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
+import { RoleForm } from '@/components/mentoring/InternshipRoles'
 import { ApplicationRow, InternshipPipeline, stuckReason } from '@/components/admin/InternshipPipeline'
 import { Alert, Badge, Button, Chip, EmptyState, PageHeader, Skeleton, Textarea } from '@/components/ui'
 import { ExportButton } from '@/components/admin/ExportButton'
@@ -122,13 +125,35 @@ interface RoleCounts {
 function RoleDetail({ r, counts, onChanged }: { r: AdminRole; counts: RoleCounts | null; onChanged: () => void }) {
   const [busy, setBusy] = useState(false)
   const [full, setFull] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [closing, setClosing] = useState(false)
+  const [error, setError] = useState('')
+  if (editing) {
+    return (
+      <div className="border-t border-ink-900/[0.06] bg-ink-50/60 px-4 py-4 sm:px-5">
+        <RoleForm
+          forTeam
+          initial={{ ...r, id: r.id, company: r.organisation }}
+          onCancel={() => setEditing(false)}
+          onSaved={() => {
+            setEditing(false)
+            onChanged()
+          }}
+        />
+      </div>
+    )
+  }
   // Long, or many short lines: either way it folds to a few lines until asked.
   const long = r.description.length > 400 || r.description.split('\n').length > 6
   return (
     <div className="space-y-3 border-t border-ink-900/[0.06] bg-ink-50/60 px-4 py-4 sm:px-5">
       <p className="text-sm text-ink-700">
         {roleFacts(r)} · {r.openings} {r.openings === 1 ? 'opening' : 'openings'}
-        {r.company_email && <span className="text-ink-500"> · {r.company_email}</span>}
+        {r.by_team ? (
+          <span className="text-ink-500"> · posted by the MySkills team</span>
+        ) : (
+          r.company_email && <span className="text-ink-500"> · {r.company_email}</span>
+        )}
       </p>
       {r.skills.length > 0 && <p className="text-xs text-ink-500">Skills: {r.skills.join(' · ')}</p>}
       <div>
@@ -156,18 +181,46 @@ function RoleDetail({ r, counts, onChanged }: { r: AdminRole; counts: RoleCounts
           }}
         />
       )}
-      {r.status === 'live' && (
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => {
-            setBusy(true)
-            void reviewRole(r.id, 'closed').then(onChanged, () => setBusy(false))
-          }}
-          className="text-sm font-medium text-ink-600 underline underline-offset-2 hover:text-ink-900 disabled:opacity-60"
-        >
-          Take this role down
-        </button>
+      {(r.status === 'live' || (r.by_team && r.status !== 'closed')) && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {r.by_team && (
+            <Button size="sm" variant="secondary" icon={Pencil} onClick={() => setEditing(true)}>
+              Edit
+            </Button>
+          )}
+          {closing ? (
+            <span className="flex flex-wrap items-center gap-2 text-sm text-ink-700">
+              Close it? Anyone still waiting is told it didn’t go through.
+              <Button
+                size="sm"
+                variant="danger"
+                disabled={busy}
+                onClick={() => {
+                  setBusy(true)
+                  setError('')
+                  void adminCloseRole(r.id).then(onChanged, (e) => {
+                    setError(errorMessage(e))
+                    setBusy(false)
+                  })
+                }}
+              >
+                {busy ? 'Closing…' : 'Close Role'}
+              </Button>
+              <button type="button" onClick={() => setClosing(false)} className="font-medium text-ink-600 hover:text-ink-900">
+                Keep it
+              </button>
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setClosing(true)}
+              className="text-sm font-medium text-ink-600 underline underline-offset-2 hover:text-ink-900"
+            >
+              Close this role
+            </button>
+          )}
+          {error && <span className="text-sm text-red-600">{error}</span>}
+        </div>
       )}
 
       {counts && (
@@ -403,7 +456,23 @@ function SignoffCard({ s, onChanged }: { s: AdminSignoff; onChanged: () => void 
  * companies have signed off (nothing reaches a student's score until it is
  * confirmed here).
  */
+/** A new role the team posts for a company (Paul, 8 Dec 2026: the team handles everything). */
+const NEW_ROLE: RoleDraft = {
+  id: null,
+  company: '',
+  title: '',
+  description: '',
+  skills: [],
+  mode: 'remote',
+  location: null,
+  duration_weeks: 8,
+  stipend: null,
+  openings: 1,
+  apply_by: null,
+}
+
 function InternshipsAdminPage() {
+  const [writing, setWriting] = useState(false)
   const [roles, setRoles] = useState<AdminRole[]>([])
   const [signoffs, setSignoffs] = useState<AdminSignoff[]>([])
   // Null before docs/supabase-admin-internships.sql: the section is left out.
@@ -449,6 +518,9 @@ function InternshipsAdminPage() {
           .join(' · ')}
         actions={
           <>
+            <Button icon={Plus} onClick={() => setWriting(true)}>
+              Post a Role
+            </Button>
             <ExportButton<AdminRole>
               name="internship-roles"
               label="Export roles"
@@ -500,6 +572,19 @@ function InternshipsAdminPage() {
           </Alert>
         </div>
       )}
+      {writing && (
+        <div className="mb-6">
+          <RoleForm
+            forTeam
+            initial={NEW_ROLE}
+            onCancel={() => setWriting(false)}
+            onSaved={() => {
+              setWriting(false)
+              void load()
+            }}
+          />
+        </div>
+      )}
       {/* Applications to a kind of internship, with a CV: independent of company roles. */}
       <InternshipInterest />
       {loading ? (
@@ -508,7 +593,7 @@ function InternshipsAdminPage() {
         <EmptyState
           icon={Briefcase}
           title="No roles yet"
-          description="When a verified company posts an internship role in the Community portal, it appears here for approval."
+          description="Post a role for a company with Post a Role above. It goes live for students straight away."
         />
       ) : (
         <div className="space-y-8">

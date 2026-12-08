@@ -13,6 +13,7 @@ import {
   fetchMyRoles,
   requestSignoff,
   roleFacts,
+  adminSaveRole,
   saveRole,
   type Applicant,
   type CompanyRole,
@@ -40,8 +41,21 @@ const BLANK: RoleDraft = {
 /** What a company is told about applicants: the MySkills team reviews them first (Paul, 8 Dec 2026). */
 const SHORTLIST_NOTE = 'The MySkills team reviews everyone who applies and shortlists students for you here. You’re emailed when they do.'
 
-/** Write a role, or change one. Either way the team reads it before students do. */
-function RoleForm({ initial, onSaved, onCancel }: { initial: RoleDraft; onSaved: () => void; onCancel: () => void }) {
+/**
+ * Write a role, or change one. A company's goes to the team before students see
+ * it; the team's own (`forTeam`, in Admin) names the company and goes live.
+ */
+export function RoleForm({
+  initial,
+  onSaved,
+  onCancel,
+  forTeam = false,
+}: {
+  initial: RoleDraft
+  onSaved: () => void
+  onCancel: () => void
+  forTeam?: boolean
+}) {
   const [d, setD] = useState<RoleDraft>(initial)
   const [skills, setSkills] = useState(initial.skills.join(', '))
   const [busy, setBusy] = useState(false)
@@ -52,11 +66,12 @@ function RoleForm({ initial, onSaved, onCancel }: { initial: RoleDraft; onSaved:
     setBusy(true)
     setError(undefined)
     try {
-      await saveRole({
+      const draft = {
         ...d,
         skills: skills.split(',').map((s) => s.trim()).filter(Boolean),
         location: d.mode === 'remote' ? null : d.location,
-      })
+      }
+      await (forTeam ? adminSaveRole(draft) : saveRole(draft))
       onSaved()
     } catch (e) {
       setError(errorMessage(e))
@@ -69,9 +84,20 @@ function RoleForm({ initial, onSaved, onCancel }: { initial: RoleDraft; onSaved:
       <div>
         <p className="font-display text-lg font-semibold text-ink-900">{initial.id ? 'Edit the role' : 'Post a role'}</p>
         <p className="mt-0.5 text-sm text-ink-600">
-          The MySkills team reads every role before students see it{initial.id ? ', so an edit goes back for approval' : ''}.
+          {forTeam
+            ? 'Posted by the MySkills team for the company. It goes live for students as soon as you save it.'
+            : `The MySkills team reads every role before students see it${initial.id ? ', so an edit goes back for approval' : ''}.`}
         </p>
       </div>
+      {forTeam && (
+        <Input
+          label="Company"
+          value={d.company ?? ''}
+          maxLength={160}
+          onChange={(e) => set('company', e.target.value)}
+          placeholder="The company students will see"
+        />
+      )}
       <Input label="Role title" value={d.title} maxLength={120} onChange={(e) => set('title', e.target.value)} placeholder="SEO & Content Intern" />
       <Textarea
         label="What the intern will do"
@@ -133,7 +159,7 @@ function RoleForm({ initial, onSaved, onCancel }: { initial: RoleDraft; onSaved:
       {error && <p className="text-sm text-red-700">{error}</p>}
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy} onClick={() => void submit()}>
-          {busy ? 'Sending…' : 'Send for approval'}
+          {busy ? 'Saving…' : forTeam ? (initial.id ? 'Save Changes' : 'Post the Role') : 'Send for approval'}
         </Button>
         <Button variant="secondary" disabled={busy} onClick={onCancel}>
           Cancel

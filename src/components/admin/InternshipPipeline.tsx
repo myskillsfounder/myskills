@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { AlertCircle, Check, ChevronDown, FileText, Loader2, Phone, X } from 'lucide-react'
 import {
   ADMIN_STATUS,
+  adminCompleteInternship,
   adminDecideApplication,
   day,
   expectedEnd,
@@ -213,9 +214,70 @@ function HandleApplication({ a, onChanged }: { a: AdminApplication; onChanged: (
           </div>
           <p className="mt-2 text-xs text-ink-500">The student is emailed, and the company sees the new stage.</p>
         </>
+      ) : a.status === 'accepted' || a.status === 'signoff_pending' ? (
+        <MarkComplete a={a} onChanged={onChanged} />
       ) : (
         <p className="mt-3 text-xs text-ink-500">Nothing to decide at this stage.</p>
       )}
+      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+    </div>
+  )
+}
+
+/**
+ * The team marks an internship complete (Paul, 8 Dec 2026: the team handles
+ * everything, and it keeps counting): who supervised it and when it ended.
+ * That confirms it at once; the student's first confirmed internship adds 20
+ * points to their Global Readiness Score.
+ */
+function MarkComplete({ a, onChanged }: { a: AdminApplication; onChanged: () => void }) {
+  const [supervisor, setSupervisor] = useState(a.supervisor_name ?? '')
+  const [ended, setEnded] = useState(a.ended_on ?? todayIso())
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function complete() {
+    setBusy(true)
+    setError('')
+    try {
+      await adminCompleteInternship(a.id, supervisor, ended)
+      onChanged()
+    } catch (e) {
+      setError(errorMessage(e))
+      setBusy(false)
+    }
+  }
+  const field = 'mt-1 h-10 w-full rounded-lg border border-ink-300 bg-white px-3 text-sm text-ink-900'
+  return (
+    <div className="mt-4 border-t border-ink-900/[0.06] pt-4">
+      <p className="text-sm font-semibold text-ink-900">Mark the internship complete</p>
+      <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_11rem]">
+        <label className="text-xs font-medium text-ink-700">
+          Supervised by
+          <input value={supervisor} maxLength={120} onChange={(e) => setSupervisor(e.target.value)} placeholder="Name at the company" className={field} />
+        </label>
+        <label className="text-xs font-medium text-ink-700">
+          Ended on
+          <input
+            type="date"
+            value={ended}
+            min={a.started_on ?? undefined}
+            max={todayIso()}
+            onChange={(e) => setEnded(e.target.value)}
+            className={field}
+          />
+        </label>
+      </div>
+      <button
+        type="button"
+        disabled={busy || supervisor.trim().length < 2 || !ended}
+        onClick={() => void complete()}
+        className="press mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+      >
+        {busy ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} Mark Complete
+      </button>
+      <p className="mt-2 text-xs text-ink-500">
+        This confirms it. The student is emailed, and their first confirmed internship adds 20 points to their Global Readiness Score.
+      </p>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>
   )
