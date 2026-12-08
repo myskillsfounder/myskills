@@ -61,14 +61,14 @@ export function useMyMatch(programme: MatchProgramme) {
   return { match, loading, reload }
 }
 
-/** Mentors a student can ask — linked to an account, with a finished profile,
- *  and taking new students (docs/supabase-mentor-portal.sql). */
+/** Mentors a student can ask — a finished profile, and taking new students.
+ *  Since docs/supabase-team-mentor-tools.sql a mentor needn't have an account:
+ *  the team answers their requests and logs their sessions. */
 export async function fetchMatchableMentors(): Promise<Mentor[]> {
   const cols = 'id, full_name, headline, bio, location, expertise, linkedin_url, avatar_url, profile_id'
   const { data, error } = await supabase
     .from('mentors')
     .select(cols)
-    .not('profile_id', 'is', null)
     .eq('ready', true)
     .eq('accepting', true)
     .order('sort_order', { ascending: true })
@@ -128,4 +128,64 @@ export async function decideRequest(matchId: string, accept: boolean, note: stri
 export async function logSession(matchId: string, title: string, heldOn: string): Promise<void> {
   const { error } = await supabase.rpc('log_mentor_session', { p_match: matchId, p_title: title, p_held_on: heldOn })
   if (error) fail(error)
+}
+
+/* -- the team (docs/supabase-team-mentor-tools.sql) ------------------------ */
+
+const TEAM_NOT_READY = 'Run docs/supabase-team-mentor-tools.sql in Supabase to use this.'
+
+function teamFail(error: { message?: string; code?: string }): never {
+  if (error.code === 'PGRST202') throw new Error(TEAM_NOT_READY)
+  fail(error)
+}
+
+export interface TeamSession {
+  title: string
+  held_on: string
+  /** Logged by the team, rather than by the mentor in the portal. */
+  by_team: boolean
+}
+
+export interface TeamMatch {
+  id: string
+  created_at: string
+  decided_at: string | null
+  programme: MatchProgramme
+  status: 'requested' | 'active'
+  student_id: string
+  student_name: string | null
+  student_email: string
+  student_note: string | null
+  mentor_note: string | null
+  mentor_id: string
+  mentor_name: string | null
+  /** The mentor still signs in to the portal and may answer or log themselves. */
+  mentor_has_account: boolean
+  aptitude: MentorSideMatch['aptitude']
+  sessions: TeamSession[]
+}
+
+/** Every open request and match. Null (not an error) until the SQL is run. */
+export async function fetchTeamMatches(): Promise<TeamMatch[] | null> {
+  const { data, error } = await supabase.rpc('admin_mentor_matches')
+  if (error) {
+    if (error.code === 'PGRST202') return null
+    fail(error)
+  }
+  return (data ?? []) as TeamMatch[]
+}
+
+export async function teamDecideRequest(matchId: string, accept: boolean, note: string): Promise<void> {
+  const { error } = await supabase.rpc('admin_decide_mentor_request', { p_match: matchId, p_accept: accept, p_note: note })
+  if (error) teamFail(error)
+}
+
+export async function teamLogSession(matchId: string, title: string, heldOn: string): Promise<void> {
+  const { error } = await supabase.rpc('admin_log_mentor_session', { p_match: matchId, p_title: title, p_held_on: heldOn })
+  if (error) teamFail(error)
+}
+
+export async function teamEndMatch(matchId: string): Promise<void> {
+  const { error } = await supabase.rpc('admin_end_mentor_match', { p_match: matchId })
+  if (error) teamFail(error)
 }

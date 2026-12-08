@@ -18,6 +18,7 @@ export type InboxKind =
   | 'internship-lead'
   | 'cr-lead'
   | 'unlinked-mentor'
+  | 'mentor-request'
   | 'portal-request'
   | 'partner-request'
   | 'internship-role'
@@ -57,6 +58,7 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'internship-lead': { label: 'Internship company', plural: 'Internship companies to contact', to: '/admin/internship-partners' },
   'cr-lead': { label: 'Programme lead', plural: 'Programme leads', to: '/admin/cr-leads' },
   'unlinked-mentor': { label: 'Mentor to link', plural: 'Mentors to link', to: '/admin/mentors' },
+  'mentor-request': { label: 'Mentor request', plural: 'Mentor requests', to: '/admin/mentor-sessions' },
   'portal-request': { label: 'Portal sign-up', plural: 'Portal sign-ups to verify', to: '/admin/partner-verification' },
   'partner-request': { label: 'Partner request', plural: 'Partner requests', to: '/admin/partner-verification' },
   'internship-role': { label: 'Internship role to approve', plural: 'Internship roles to approve', to: '/admin/internships' },

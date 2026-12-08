@@ -110,7 +110,7 @@ export function LiveMentorCard({
               </div>
             </div>
             <p className="mt-3 text-sm text-white/70">
-              Your mentor will arrange sessions with you and log each one here.{' '}
+              The MySkills team will arrange sessions with your mentor, and each one is logged here.{' '}
               <span className="font-semibold text-white">{sessions}</span> {sessions === 1 ? 'session' : 'sessions'} so
               far.
             </p>
