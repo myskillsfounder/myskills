@@ -65,7 +65,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/admin', label: 'Dashboard', icon: BarChart3, exact: true, section: 'any' },
       { to: '/admin/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
       // Beside the Inbox: a partner can do nothing until they are verified.
-      { to: '/admin/partner-verification', label: 'Partners to verify', icon: BadgeCheck, section: 'portal-access', inbox: ['portal-request'] },
+      { to: '/admin/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request', 'portal-request'] },
     ],
   },
   // Who can get in: the internal team, and partners in the Community portal.

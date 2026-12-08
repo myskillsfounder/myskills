@@ -1,9 +1,8 @@
 /**
- * Signing up for the Community portal, and the team verifying it — see
- * docs/supabase-portal-signup.sql. An account on its own opens nothing: the
- * email has to be confirmed, then a member of the team approves the request.
+ * The partner roles, and portal requests from before 8 Dec 2026 (docs/
+ * supabase-portal-signup.sql). Partners no longer sign up: they send a partner
+ * request (lib/partnerRequests.ts) and the team works with them directly.
  */
-import { confirmLandsOn, confirmSignUp, resendCode, signIn, signUp } from './auth'
 import { supabase } from './supabase'
 
 export type PortalRole = 'mentor' | 'wellness' | 'guidance' | 'internships' | 'institutions'
@@ -94,23 +93,6 @@ export const isPortalRole = (v: unknown): v is PortalRole => PORTAL_ROLES.some((
 
 export const roleLabel = (r: PortalRole) => PORTAL_ROLES.find((x) => x.value === r)?.label.replace(/^An? /, '') ?? r
 
-export interface PortalRequestDetails {
-  role: PortalRole | ''
-  organisation: string
-  phone: string
-  message: string
-}
-
-/** What is wrong with the request fields, in plain words, or null. */
-export function requestProblem(d: PortalRequestDetails): string | null {
-  if (!d.role) return 'Choose what you do.'
-  const org = PORTAL_ROLES.find((r) => r.value === d.role)?.organisation
-  if (org && d.organisation.trim().length < 2) return `Add your ${org.toLowerCase()}.`
-  if (d.phone.trim() && !/^[0-9+() -]{7,20}$/.test(d.phone.trim())) {
-    return 'The phone number can only have digits, spaces, + or -.'
-  }
-  return null
-}
 
 function fail(error: { message?: string; code?: string }): never {
   if (error.code === 'PGRST202') {
@@ -119,42 +101,6 @@ function fail(error: { message?: string; code?: string }): never {
   throw new Error(error.message?.trim() || 'Something went wrong.')
 }
 
-/**
- * Creates the account and emails a verification code. What the person asked for is
- * kept with the account and filed as a request once the email is confirmed and
- * they sign in (it can't be filed before: there is no session yet).
- */
-export async function portalSignUp(params: {
-  name: string
-  email: string
-  password: string
-  request: PortalRequestDetails
-}): Promise<void> {
-  await signUp({
-    name: params.name,
-    email: params.email,
-    password: params.password,
-    // The link in the email lands in the portal, signed in, which files the
-    // request from what they typed here (components/mentoring/PortalRequestStatus).
-    redirectTo: confirmLandsOn('/community-portal'),
-    data: {
-      portal_request: {
-        role: params.request.role,
-        organisation: params.request.organisation.trim(),
-        phone: params.request.phone.trim(),
-        message: params.request.message.trim(),
-      },
-    },
-  })
-}
-
-/** Confirms the emailed code and signs them in. */
-export async function portalConfirm(email: string, password: string, code: string): Promise<void> {
-  await confirmSignUp(email, code)
-  await signIn({ email, password })
-}
-
-export const portalResendCode = (email: string) => resendCode(email, confirmLandsOn('/community-portal'))
 
 export type RequestStatus = 'pending' | 'approved' | 'rejected'
 
@@ -168,20 +114,6 @@ export interface MyPortalRequest {
   reviewed_at?: string | null
 }
 
-/**
- * Files the signed-in person's request (from what they typed at sign-up, or the
- * details given) unless they already have one, and returns where it stands.
- */
-export async function submitPortalRequest(details?: PortalRequestDetails): Promise<RequestStatus> {
-  const { data, error } = await supabase.rpc('submit_portal_request', {
-    p_role: details?.role || null,
-    p_organisation: details?.organisation || null,
-    p_phone: details?.phone || null,
-    p_message: details?.message || null,
-  })
-  if (error) fail(error)
-  return data as RequestStatus
-}
 
 export async function fetchMyPortalRequest(): Promise<MyPortalRequest | null> {
   const { data, error } = await supabase.rpc('my_portal_request')

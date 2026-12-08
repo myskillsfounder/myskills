@@ -11,7 +11,6 @@ import {
 } from '@/lib/mentors'
 import { useStaffAccessContext } from '@/lib/staffAccess'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
-import { InviteLink } from '@/components/admin/InviteLink'
 import { MentorEditor } from '@/components/admin/MentorEditor'
 import { PortalRequestsPanel } from '@/components/admin/PortalRequestsPanel'
 import { Alert, Badge, Button, EmptyState, PageHeader, Skeleton } from '@/components/ui'
@@ -64,44 +63,6 @@ function TheRule() {
         </li>
       ))}
     </ol>
-  )
-}
-
-/** Inviting a mentor: the link for someone new, or for someone who already has
- *  an account. Both lead to the same place: the queue at the top of this page. */
-function InviteMentor() {
-  return (
-    <section className="card p-5 sm:p-6">
-      <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink-900">
-        <UserPlus size={18} className="text-brand-700" /> Invite a mentor
-      </h2>
-      <p className="mt-1 text-sm text-ink-600">
-        Nobody is made a mentor directly. Whoever they are, they ask, and you verify them at the top of this page.
-      </p>
-
-      <div className="mt-4 grid gap-6 lg:grid-cols-2">
-        <div>
-          <p className="text-sm font-semibold text-ink-900">They don’t have an account</p>
-          <p className="mt-0.5 text-sm text-ink-600">
-            Send the sign-up link. Once they’ve signed up and confirmed their email, they appear here to verify.
-          </p>
-          <div className="mt-3">
-            <InviteLink role="mentor" />
-          </div>
-        </div>
-
-        <div className="lg:border-l lg:border-ink-900/[0.06] lg:pl-6">
-          <p className="text-sm font-semibold text-ink-900">They already have a MySkills account</p>
-          <p className="mt-0.5 text-sm text-ink-600">
-            Send the portal sign-in. They sign in with the account they have, choose Mentor, and appear here to verify.
-            They can’t sign up again with the same email.
-          </p>
-          <div className="mt-3">
-            <InviteLink existing />
-          </div>
-        </div>
-      </div>
-    </section>
   )
 }
 
@@ -203,7 +164,7 @@ function MentorCard({ mentor, busy, onRemove, onEdited }: { mentor: ListedMentor
 }
 
 /** People who applied through the retired form and never got an answer: not
- *  a way in any more, just a list of who to invite. Gone once there are none. */
+ *  a way in any more, just a list of who to contact. Gone once there are none. */
 function EarlierApplications({ apps }: { apps: MentorApplication[] }) {
   if (apps.length === 0) return null
   return (
@@ -212,7 +173,7 @@ function EarlierApplications({ apps }: { apps: MentorApplication[] }) {
         Applied through the old form · {apps.length}
       </h2>
       <p className="mt-1 text-sm text-ink-600">
-        That form is retired and an application no longer makes anyone a mentor. Email them the sign-up link instead.
+        That form is retired. Contact them directly if you would like to work with them.
       </p>
       <ul className="mt-3 space-y-2">
         {apps.map((a) => (
@@ -220,10 +181,9 @@ function EarlierApplications({ apps }: { apps: MentorApplication[] }) {
             <p className="font-semibold text-ink-900">
               {a.full_name} <span className="font-normal text-ink-500">· {a.headline}</span>
             </p>
-            <p className="break-all text-sm text-ink-600">{a.email}</p>
-            <div className="mt-2.5">
-              <InviteLink role="mentor" email={a.email} />
-            </div>
+            <a href={`mailto:${a.email}`} className="break-all text-sm text-brand-700 hover:underline">
+              {a.email}
+            </a>
           </li>
         ))}
       </ul>
@@ -313,7 +273,6 @@ function MentorsPage() {
         </p>
       )}
 
-      <InviteMentor />
 
       {error && (
         <div className="mt-5">
@@ -336,7 +295,7 @@ function MentorsPage() {
         <EmptyState
           icon={UserCheck}
           title="No mentors yet"
-          description="Invite a mentor above. Once they have asked and you have verified them, they appear here."
+          description="Mentors you have linked to an account appear here. Partner requests come in under Partner requests."
         />
       ) : (
         <div className="space-y-4">

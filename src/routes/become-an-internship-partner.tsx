@@ -27,9 +27,8 @@ function BecomeAnInternshipPartnerPage() {
         <PartnerSignup
           page={page}
           role="internships"
-          title="Create your partner account"
-          body="It takes a few minutes. Every company is verified by the MySkills team before it can post internships, so students know the roles are real."
-          signIn="Already a partner? Sign in"
+          title="Partner with MySkills"
+          body="Send a request in a minute. A real person from the MySkills team gets in touch to understand the internships you can offer."
         />
       </main>
 

@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Building2, Check, Globe, Mail, MapPin, Phone, Search, Send, User, X } from 'lucide-react'
+import { ArrowRight, Building2, Check, Globe, Mail, MapPin, Phone, Search, User, X } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import { setLeadContacted } from '@/lib/adminProgrammes'
 import { reviewPortalRequest } from '@/lib/portalAccess'
 import { revokeCommunityAccess } from '@/lib/communityPortal'
 import { useStaffAccessContext } from '@/lib/staffAccess'
 import type { AdminCompany, CompanyStage } from '@/lib/internships'
-import { InviteLink } from '@/components/admin/InviteLink'
 import { OrgAvatar } from '@/components/admin/OrgAvatar'
 import { Badge, Button, Chip, EmptyState, Textarea } from '@/components/ui'
 import { ExportButton } from '@/components/admin/ExportButton'
@@ -188,7 +187,6 @@ function CompanyRow({ c, active, onOpen }: { c: AdminCompany; active: boolean; o
 
 /** The whole company: who they are, how to reach them, what they do with students, and the next step. */
 function CompanyProfile({ c, canVerify, onChanged }: { c: AdminCompany; canVerify: boolean; onChanged: () => void }) {
-  const [inviting, setInviting] = useState(false)
   const [contacted, setContacted] = useState(Boolean(c.contacted))
   const [busy, setBusy] = useState(false)
   const st = STAGE[c.stage]
@@ -311,27 +309,6 @@ function CompanyProfile({ c, canVerify, onChanged }: { c: AdminCompany; canVerif
             Verifying needs the Portal access &amp; usage section. Ask a super admin, or someone who has it.
           </p>
         ))}
-
-      {(c.stage === 'interested' || c.stage === 'removed') && c.email && (
-        <div className="mt-4 border-t border-ink-900/[0.06] pt-4">
-          {inviting ? (
-            <>
-              <p className="text-sm text-ink-600">
-                {c.has_account
-                  ? 'They already have a MySkills account with this email: send the portal sign-in. They say they are a company, then appear here to verify.'
-                  : 'Send the company sign-up link. They sign up with this email, confirm it, then appear here to verify.'}
-              </p>
-              <div className="mt-2">
-                <InviteLink role="internships" email={c.email} existing={c.has_account} />
-              </div>
-            </>
-          ) : (
-            <Button size="sm" variant="secondary" icon={Send} onClick={() => setInviting(true)}>
-              Invite to the portal
-            </Button>
-          )}
-        </div>
-      )}
     </article>
   )
 }

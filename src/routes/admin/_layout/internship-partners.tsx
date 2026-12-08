@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Briefcase, Mail, Phone, Send } from 'lucide-react'
+import { Briefcase, Mail, Phone } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   fetchInternshipLeadStatus,
@@ -10,8 +10,7 @@ import {
   type LeadPortalStatus,
 } from '@/lib/adminProgrammes'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
-import { InviteLink } from '@/components/admin/InviteLink'
-import { Alert, Badge, Button, EmptyState, PageHeader, Skeleton } from '@/components/ui'
+import { Alert, Badge, EmptyState, PageHeader, Skeleton } from '@/components/ui'
 import { CompaniesList } from '@/components/admin/CompaniesList'
 import { fetchAdminCompanies, type AdminCompany } from '@/lib/internships'
 
@@ -103,7 +102,6 @@ function InternshipPartnersPage() {
   const [error, setError] = useState<string>()
   const [busy, setBusy] = useState<string>()
   const [status, setStatus] = useState<Record<string, LeadPortalStatus>>({})
-  const [inviting, setInviting] = useState<string>()
 
   useEffect(() => {
     let active = true
@@ -198,28 +196,6 @@ function InternshipPartnersPage() {
               </div>
               {l.roles_offered && (
                 <p className="mt-3 whitespace-pre-line rounded-xl bg-ink-100 p-3 text-sm text-ink-700">{l.roles_offered}</p>
-              )}
-              {/* Into the portal from here: the same link as Portal access, already for a company,
-                  and the email addressed to them. They are verified there once they sign up. */}
-              {!status[l.id]?.in_portal && status[l.id]?.request_status !== 'pending' && (
-                <div className="mt-3 border-t border-ink-900/[0.06] pt-3">
-                  {inviting === l.id ? (
-                    <>
-                      <p className="text-sm text-ink-600">
-                        {status[l.id]?.has_account
-                          ? 'They already have a MySkills account with this email: send the portal sign-in. They say they are a company, then appear in Partners to verify.'
-                          : 'Send the company sign-up link. They sign up with this email, confirm it, then appear in Partners to verify.'}
-                      </p>
-                      <div className="mt-2">
-                        <InviteLink role="internships" email={l.email} existing={status[l.id]?.has_account} />
-                      </div>
-                    </>
-                  ) : (
-                    <Button size="sm" variant="secondary" icon={Send} onClick={() => setInviting(l.id)}>
-                      Invite to the portal
-                    </Button>
-                  )}
-                </div>
               )}
             </article>
           ))}

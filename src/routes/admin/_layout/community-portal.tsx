@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { Eye, KeyRound, UserPlus, Users } from 'lucide-react'
+import { createFileRoute } from '@tanstack/react-router'
+import { Eye, KeyRound, Users } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   GRANTED_RESOURCES,
@@ -16,7 +16,6 @@ import {
 } from '@/lib/communityPortal'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { fetchPartnerProfiles, type AdminPartnerProfile } from '@/lib/partnerProfile'
-import { InviteLink, SIGNUP_ROLE } from '@/components/admin/InviteLink'
 import { Alert, Badge, Button, EmptyState, Input, PageHeader, Skeleton } from '@/components/ui'
 
 // Needs the portal-access section (a full admin has it): this decides who can
@@ -30,15 +29,6 @@ export const Route = createFileRoute('/admin/_layout/community-portal')({
 })
 
 const logsSessions = (r: CommunityResource) => r !== 'mentors' && LOGS_SESSIONS[r]
-
-/** What each section's partner is called, for the invite. */
-const PARTNER_WORD: Record<CommunityResource, string> = {
-  mentors: 'mentor',
-  wellness: 'counsellor',
-  guidance: 'career guide',
-  internships: 'company',
-  institutions: 'institution',
-}
 
 function CommunityPortalAdminPage() {
   const [access, setAccess] = useState<AdminCommunityAccess[]>([])
@@ -54,7 +44,6 @@ function CommunityPortalAdminPage() {
   const [formError, setFormError] = useState<string>()
   // The email that turned out to have no account, so the form can offer the invite.
   const [noAccount, setNoAccount] = useState<string>()
-  const [inviteRole, setInviteRole] = useState<CommunityResource>('mentors')
   const [confirm, setConfirm] = useState<string>()
 
   async function load() {
@@ -116,7 +105,7 @@ function CommunityPortalAdminPage() {
       <PageHeader
         eyebrow="Team & access"
         title="Portal access & usage"
-        subtitle="Invite partners, see who can open each part of the Community portal, and which students are using which resource. New sign-ups are verified under Partners to verify."
+        subtitle="Who can open each part of the Community portal, and which students are using which resource. Partners no longer sign up: new ones come in under Partner requests."
       />
 
 
@@ -128,54 +117,6 @@ function CommunityPortalAdminPage() {
         </div>
       )}
 
-      {/* One process for everyone: ask, confirm the email, be verified above. */}
-      <section className="card p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink-900">
-          <UserPlus size={18} className="text-brand-700" /> Invite a partner
-        </h2>
-        <p className="mt-1 text-sm text-ink-600">
-          Everyone becomes a partner the same way: they ask, their email is confirmed, and you verify them under{' '}
-          <Link to="/admin/partner-verification" className="font-semibold text-brand-700 hover:underline">
-            Partners to verify
-          </Link>
-          . Nobody is given a section directly, whether they are new or already have a MySkills account.
-        </p>
-
-        <div className="mt-5 grid gap-6 lg:grid-cols-2">
-          <div>
-            <p className="text-sm font-semibold text-ink-900">They don’t have an account</p>
-            <p className="mt-0.5 text-sm text-ink-600">Send the sign-up link, with what they are already chosen.</p>
-            <label className="mt-3 block text-sm font-medium text-ink-800">
-              They are a…
-              <select
-                value={inviteRole}
-                onChange={(e) => setInviteRole(e.target.value as CommunityResource)}
-                className="field mt-1.5 block w-full sm:max-w-xs"
-              >
-                {(['mentors', ...GRANTED_RESOURCES] as CommunityResource[]).map((r) => (
-                  <option key={r} value={r}>
-                    {PARTNER_WORD[r].replace(/^./, (c) => c.toUpperCase())}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="mt-3">
-              <InviteLink role={SIGNUP_ROLE[inviteRole]} />
-            </div>
-          </div>
-
-          <div className="lg:border-l lg:border-ink-900/[0.06] lg:pl-6">
-            <p className="text-sm font-semibold text-ink-900">They already have a MySkills account</p>
-            <p className="mt-0.5 text-sm text-ink-600">
-              Send the portal sign-in. They sign in with the account they have, say what they do, and appear under
-              Partners to verify. They can’t sign up again with the same email.
-            </p>
-            <div className="mt-3">
-              <InviteLink existing />
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Not a partner: the team's own read-only view across a section. */}
       <section className="card mt-6 p-5 sm:p-6">

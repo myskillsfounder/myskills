@@ -16,14 +16,11 @@ export function PartnerSignup({
   role,
   title,
   body,
-  signIn,
 }: {
   page: PartnerPage
   role: PortalRole
   title: string
   body: string
-  /** "Already a mentor? Sign in", and so on. */
-  signIn: string
 }) {
   return (
     <div id="apply" className="surface-paper scroll-mt-16 border-t border-ink-900/[0.06]">
@@ -58,9 +55,6 @@ export function PartnerSignup({
               >
                 {page.cta}
                 <ArrowRight size={17} />
-              </Link>
-              <Link to="/community-portal/login" className="text-center text-sm font-semibold text-brand-700 hover:underline">
-                {signIn}
               </Link>
             </div>
           </div>

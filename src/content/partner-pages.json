@@ -2,36 +2,63 @@
   "hub": {
     "path": "/community",
     "seoTitle": "Partner with MySkills — Mentors, Institutes & Internships",
-    "seoDescription": "Mentor students, counsel or guide them, list your training institute, or offer internships. Create a partner account and the MySkills team verifies you before any access is given.",
+    "seoDescription": "Mentor students, counsel or guide them, list your training institute, or offer internships. Send a request to partner and the MySkills team works with you directly.",
     "eyebrow": "Partner with MySkills",
     "h1": "Partner with MySkills",
     "h1Accent": "and help students get ready for real work",
-    "intro": "A community of mentors, counsellors, career guides, training institutes and companies, working with students across India who have practised, scored and earned certificates. Join in a few minutes; a real person verifies every partner.",
-    "trust": ["Free to join", "Verified by a real person", "Your own partner portal"],
+    "intro": "A community of mentors, counsellors, career guides, training institutes and companies, working with students across India who have practised, scored and earned certificates. Send a request; a real person from the MySkills team gets in touch.",
+    "trust": [
+      "Free to partner",
+      "A real person replies",
+      "The MySkills team handles the rest"
+    ],
     "boardTitle": "MySkills Community",
-    "boardNote": "Every partner is verified by the MySkills team",
+    "boardNote": "Every partner works directly with the MySkills team",
     "rolesTitle": "Choose how you partner",
-    "rolesIntro": "One community, several ways to be part of it. Pick the one that fits, read how it works, then create your account.",
+    "rolesIntro": "One community, several ways to be part of it. Pick the one that fits, read how it works, then send a request.",
     "communityTitle": "Who is already here",
     "communityIntro": "Verified partners students can find in the MySkills Community today.",
     "proofTitle": "Students arrive with proof, not a blank page",
     "proofIntro": "Every student you meet has already put in the work on MySkills. You see it before you say yes.",
     "proof": [
-      { "title": "An aptitude report", "body": "Strengths, gaps and what they want help with, from a scored assessment." },
-      { "title": "A Global Readiness Score", "body": "Out of 100, built only from verified activity on MySkills." },
-      { "title": "Certificates across 8 skill tracks", "body": "SEO, Google Ads, Meta Ads, analytics and more, earned by practising real scenarios." },
-      { "title": "Mentor-verified projects", "body": "Work a mentor has seen and signed off, with their name on it." }
+      {
+        "title": "An aptitude report",
+        "body": "Strengths, gaps and what they want help with, from a scored assessment."
+      },
+      {
+        "title": "A Global Readiness Score",
+        "body": "Out of 100, built only from verified activity on MySkills."
+      },
+      {
+        "title": "Certificates across 8 skill tracks",
+        "body": "SEO, Google Ads, Meta Ads, analytics and more, earned by practising real scenarios."
+      },
+      {
+        "title": "Mentor-verified projects",
+        "body": "Work a mentor has seen and signed off, with their name on it."
+      }
     ],
     "ctaTitle": "Ready to partner with MySkills?",
-    "ctaBody": "Create your partner account in a few minutes. It is free, and a real person verifies every one.",
+    "ctaBody": "Send a request in a minute. It is free, and a real person from the MySkills team gets in touch.",
     "primaryCta": "Partner with MySkills",
-    "secondaryCta": "Sign in to the portal",
     "howTitle": "How partnering works",
     "howSteps": [
-      { "title": "Create your account", "body": "Choose what you do and tell us a little about you." },
-      { "title": "Confirm your email", "body": "We send a 6-digit code to the address you gave." },
-      { "title": "The team verifies you", "body": "A real person checks every request. We email you the outcome." },
-      { "title": "Your portal opens", "body": "You see only what your role needs, and students only what they choose to share." }
+      {
+        "title": "Send a request",
+        "body": "Tell us who you are and how you would like to work with students."
+      },
+      {
+        "title": "We get in touch",
+        "body": "A real person from the MySkills team reads every request and calls or emails you."
+      },
+      {
+        "title": "We agree how to work together",
+        "body": "We talk through what you offer and what students need."
+      },
+      {
+        "title": "We handle the rest",
+        "body": "The MySkills team runs everything on the platform, so you can focus on the students."
+      }
     ],
     "sections": [
       {
@@ -41,11 +68,11 @@
         "name": "Mentors",
         "tagline": "Guide students one to one",
         "title": "Mentors — guide students one to one",
-        "summary": "Share what you know with students who are just starting out. Accept the students you want to work with, hold sessions your way and vouch for the skills they earn. Every mentor is verified by the team before students see them.",
+        "summary": "Share what you know with students who are just starting out. The MySkills team brings you students who are ready, and you guide them and vouch for the skills they earn. Every mentor works directly with the team.",
         "bullets": [
           "See a student's aptitude report before you say yes",
           "Sessions on your schedule — pause new requests any time",
-          "Award skill badges and verify projects with your name on them"
+          "Vouch for the skills students earn and the projects they do"
         ],
         "cta": "Become a mentor",
         "role": "mentor",
@@ -104,8 +131,14 @@
         "cta": "Partner as a counsellor or guide",
         "joinCta": "Partner as a counsellor or guide",
         "joins": [
-          { "role": "wellness", "label": "Partner as a counsellor" },
-          { "role": "guidance", "label": "Partner as a career guide" }
+          {
+            "role": "wellness",
+            "label": "Partner as a counsellor"
+          },
+          {
+            "role": "guidance",
+            "label": "Partner as a career guide"
+          }
         ]
       }
     ],
@@ -116,26 +149,26 @@
       },
       {
         "q": "Does it cost anything to apply?",
-        "a": "No. Creating a partner account is free, and there is nothing to pay at any step. We review every request by hand and reply by email."
+        "a": "No. Partnering with MySkills is free, and there is nothing to pay at any step. We read every request by hand and reply by phone or email."
       },
       {
         "q": "Who are the students?",
         "a": "Students and early-career learners across India working through the MySkills Digital Marketing Programme and Global Leadership Programme."
       },
       {
-        "q": "What happens after I create a partner account?",
-        "a": "You confirm your email with a 6-digit code, then the MySkills team verifies your request. Until they approve it you can't see any student and no student sees you. Once approved, the Community portal opens with only what your role needs."
+        "q": "What happens after I send a request?",
+        "a": "A real person from the MySkills team reads it and calls or emails you. If it is a fit, we agree how to work together and the team handles everything on the platform."
       },
       {
-        "q": "I already filled in an application form. Do I still need an account?",
-        "a": "Yes. The application tells us about you; the account is how you sign in. Use the same email address and the team will match them, so verification is quicker."
+        "q": "Do I need a MySkills account?",
+        "a": "No. Partners work directly with the MySkills team, so there is no account to create. Just send a request."
       }
     ]
   },
   "mentors": {
     "path": "/become-a-mentor",
     "seoTitle": "Become an Online Mentor for Students in India | MySkills",
-    "seoDescription": "Mentor students in digital marketing and career skills. See their aptitude report, run sessions your own way and award skill badges. Create your mentor account in minutes; the team verifies every mentor.",
+    "seoDescription": "Mentor students in digital marketing and career skills. See where a student starts, guide them, and vouch for the skills they earn. Send a request and the MySkills team gets in touch.",
     "eyebrow": "For mentors",
     "h1": "Become a mentor and help students build real skills",
     "intro": "MySkills students practise digital marketing and career-readiness skills with AI, then work with a real mentor who knows the field. If you've done the work, a little of your time changes how a student starts their career.",
@@ -155,17 +188,32 @@
         "body": "Award a skill badge when a student has earned it in practice, and record projects you've seen them complete. Both appear on their profile with your name."
       },
       {
-        "title": "A profile and a portal of your own",
-        "body": "A MySkills mentor profile with your photo, expertise and LinkedIn link, and a private portal to manage requests, students and sessions."
+        "title": "A profile students can trust",
+        "body": "A MySkills mentor profile with your photo, expertise and LinkedIn link, set up and kept up to date by the MySkills team."
       }
     ],
     "stepsTitle": "How it works",
     "steps": [
-      { "title": "Create your account", "body": "Sign up as a mentor and tell us a little about your experience. It takes a few minutes." },
-      { "title": "Confirm your email", "body": "Enter the 6-digit code we send to the address you signed up with." },
-      { "title": "The team verifies you", "body": "A real person checks every mentor before they are one, and emails you the outcome." },
-      { "title": "Set up your profile", "body": "Sign in to the Community portal and finish your profile. Students can find you once it is complete." },
-      { "title": "Meet your students", "body": "Accept requests, hold sessions your way and log each one." }
+      {
+        "title": "Send a request",
+        "body": "Tell us about your experience, and a LinkedIn link if you have one."
+      },
+      {
+        "title": "We get in touch",
+        "body": "A real person from the MySkills team reads every request and calls or emails you."
+      },
+      {
+        "title": "We agree how to work together",
+        "body": "We talk through what you offer and what students need."
+      },
+      {
+        "title": "We handle the rest",
+        "body": "The MySkills team runs everything on the platform, so you can focus on the students."
+      },
+      {
+        "title": "Meet your students",
+        "body": "The team introduces students who are ready, and keeps track of every session."
+      }
     ],
     "lookingForTitle": "Who we're looking for",
     "lookingFor": [
@@ -177,7 +225,7 @@
     "faqs": [
       {
         "q": "How do I become a mentor?",
-        "a": "Create a mentor account, confirm your email with the code we send, and the MySkills team verifies you. There is no separate application form: nobody is listed as a mentor until their email is confirmed and the team has verified them."
+        "a": "Send a request to partner as a mentor. A real person from the MySkills team reads it, gets in touch, and checks your experience. If it is a fit, the team sets up your mentor profile and introduces you to students."
       },
       {
         "q": "Who are the students?",
@@ -189,22 +237,22 @@
       },
       {
         "q": "What happens in a session?",
-        "a": "Whatever helps the student most — reviewing their practice work, answering questions or coaching them toward their goals. You arrange the sessions yourselves and log each one in the Community portal."
+        "a": "Whatever helps the student most: reviewing their practice work, answering questions or coaching them toward their goals. You arrange the sessions together, and the MySkills team keeps the record."
       },
       {
         "q": "What do students see about me?",
         "a": "Your name, photo, title, bio, areas of expertise and LinkedIn link. Your phone number and email stay private and are used only by the MySkills team to reach you."
       },
       {
-        "q": "What happens after I sign up?",
-        "a": "The team verifies every mentor by hand and emails you. Once verified, your Community portal opens and you finish your profile there. Students see you when it is complete."
+        "q": "What happens after I send a request?",
+        "a": "The team reads every request by hand and contacts you. If it is a fit, we set up your profile and students can find you."
       }
     ]
   },
   "institutions": {
     "path": "/become-a-partner-institution",
     "seoTitle": "Partner Your Training Institute with MySkills | Get Listed",
-    "seoDescription": "Run digital marketing or career-skills courses? Become a verified MySkills partner institute and get listed for students looking for classroom learning. Apply in minutes.",
+    "seoDescription": "Run digital marketing or career-skills courses? Partner with MySkills and get listed for students looking for classroom learning. Send a request in a minute.",
     "eyebrow": "For institutions",
     "h1": "Partner your institution with MySkills",
     "intro": "MySkills students learn online first, and many want a classroom, a teacher in the room and an institute they can visit. Partner institutions are verified and listed in the MySkills Community, so those students can find you.",
@@ -230,11 +278,26 @@
     ],
     "stepsTitle": "How it works",
     "steps": [
-      { "title": "Create your partner account", "body": "Sign up as an institution: your institution, the courses you run and who to contact. It takes a few minutes." },
-      { "title": "Confirm your email", "body": "Enter the 6-digit code we send to the address you signed up with." },
-      { "title": "We verify", "body": "We check your details — legal name, years in education, website and Google profile — before anything goes live." },
-      { "title": "Get listed", "body": "Your partner listing appears in the MySkills Community for signed-in students." },
-      { "title": "Hear from students", "body": "Interested students send enquiries through MySkills." }
+      {
+        "title": "Send a request",
+        "body": "Your institution, the courses you run and who to contact."
+      },
+      {
+        "title": "We get in touch",
+        "body": "A real person from the MySkills team calls or emails you."
+      },
+      {
+        "title": "We check",
+        "body": "We look at your legal name, years in education, website and Google profile before anything goes live."
+      },
+      {
+        "title": "Get listed",
+        "body": "The team publishes your listing in the MySkills Community for signed-in students."
+      },
+      {
+        "title": "Hear from students",
+        "body": "Students who are interested come to you through the MySkills team."
+      }
     ],
     "lookingForTitle": "Who we're looking for",
     "lookingFor": [
@@ -257,12 +320,12 @@
         "a": "Verified partners are listed in the MySkills Community, where signed-in students can see your courses and city, rate your institution and send an enquiry."
       },
       {
-        "q": "What do you need from us to sign up?",
+        "q": "What do you need from us?",
         "a": "Your institution's name and city, the courses you offer, how many years you have been teaching, your website and Google profile, and a contact person."
       },
       {
-        "q": "What happens after we sign up?",
-        "a": "We review every partner account by hand and email you. If it's a fit, we verify the details and publish your listing."
+        "q": "What happens after we send a request?",
+        "a": "We read every request by hand and contact you. If it is a fit, we check the details and publish your listing."
       }
     ]
   },
@@ -295,10 +358,22 @@
     ],
     "stepsTitle": "How it works",
     "steps": [
-      { "title": "Create your partner account", "body": "Sign up as an internship partner: your company, the internships you can offer and who to contact." },
-      { "title": "Confirm your email", "body": "Enter the 6-digit code we send to the address you signed up with." },
-      { "title": "We get in touch", "body": "A real person reviews every partner account and reaches out to understand the roles." },
-      { "title": "Meet students who've shown their skills", "body": "Interns come from students with a track record on MySkills, not a blank page." }
+      {
+        "title": "Send a request",
+        "body": "Your company, the internships you can offer and who to contact."
+      },
+      {
+        "title": "We get in touch",
+        "body": "A real person from the MySkills team reads every request and calls or emails you."
+      },
+      {
+        "title": "We agree how to work together",
+        "body": "We talk through what you offer and what students need."
+      },
+      {
+        "title": "Meet students who've shown their skills",
+        "body": "The MySkills team shortlists students with a track record on MySkills and introduces them to you."
+      }
     ],
     "lookingForTitle": "Who we're looking for",
     "lookingFor": [
@@ -321,7 +396,7 @@
       },
       {
         "q": "Do we need a MySkills account?",
-        "a": "Yes, a free partner account. It is how you tell us about your company and sign in to the Community portal; the team verifies it before you can post internships."
+        "a": "No. Send a request and the MySkills team works with you directly: we agree the internships with you, review every application and share the students we shortlist."
       },
       {
         "q": "What happens after we submit?",

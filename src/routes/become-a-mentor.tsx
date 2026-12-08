@@ -27,9 +27,8 @@ function BecomeAMentorPage() {
         <PartnerSignup
           page={page}
           role="mentor"
-          title="Create your mentor account"
-          body="It takes a few minutes. Every mentor is verified by the MySkills team before students can see them, so students know the person on the card is real."
-          signIn="Already a mentor? Sign in"
+          title="Become a mentor with MySkills"
+          body="Send a request in a minute. A real person from the MySkills team gets in touch, checks your experience and sets everything up with you."
         />
       </main>
 
