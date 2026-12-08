@@ -52,16 +52,15 @@ function raise(error: { message?: string; hint?: string | null } | null): never 
 }
 
 /**
- * The mentors students (and the public pages) are shown: an account behind
- * the listing, and a profile the mentor has finished. A mentor the team has
- * just verified isn't shown until they've written their profile in the portal.
+ * The mentors students (and the public pages) are shown: a finished profile.
+ * Since docs/supabase-team-mentor-tools.sql the team lists mentors itself, so
+ * a mentor needn't have an account.
  */
 export async function fetchMentors(): Promise<Mentor[]> {
   const cols = 'id, full_name, headline, bio, location, expertise, linkedin_url, avatar_url, profile_id'
   const { data, error } = await supabase
     .from('mentors')
     .select(`${cols}, accepting`)
-    .not('profile_id', 'is', null)
     .eq('ready', true)
     .order('sort_order', { ascending: true })
     .order('created_at', { ascending: true })

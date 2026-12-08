@@ -89,6 +89,7 @@ import { Route as AdminLayoutPracticeRouteImport } from './routes/admin/_layout/
 import { Route as AdminLayoutPartnerVerificationRouteImport } from './routes/admin/_layout/partner-verification'
 import { Route as AdminLayoutModulesRouteImport } from './routes/admin/_layout/modules'
 import { Route as AdminLayoutMentorsRouteImport } from './routes/admin/_layout/mentors'
+import { Route as AdminLayoutMentorSessionsRouteImport } from './routes/admin/_layout/mentor-sessions'
 import { Route as AdminLayoutMentorReviewsRouteImport } from './routes/admin/_layout/mentor-reviews'
 import { Route as AdminLayoutLiveSessionsRouteImport } from './routes/admin/_layout/live-sessions'
 import { Route as AdminLayoutInternshipsRouteImport } from './routes/admin/_layout/internships'
@@ -528,6 +529,12 @@ const AdminLayoutMentorsRoute = AdminLayoutMentorsRouteImport.update({
   path: '/mentors',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
+const AdminLayoutMentorSessionsRoute =
+  AdminLayoutMentorSessionsRouteImport.update({
+    id: '/mentor-sessions',
+    path: '/mentor-sessions',
+    getParentRoute: () => AdminLayoutRoute,
+  } as any)
 const AdminLayoutMentorReviewsRoute =
   AdminLayoutMentorReviewsRouteImport.update({
     id: '/mentor-reviews',
@@ -762,6 +769,7 @@ export interface FileRoutesByFullPath {
   '/admin/internships': typeof AdminLayoutInternshipsRoute
   '/admin/live-sessions': typeof AdminLayoutLiveSessionsRoute
   '/admin/mentor-reviews': typeof AdminLayoutMentorReviewsRoute
+  '/admin/mentor-sessions': typeof AdminLayoutMentorSessionsRoute
   '/admin/mentors': typeof AdminLayoutMentorsRoute
   '/admin/modules': typeof AdminLayoutModulesRoute
   '/admin/partner-verification': typeof AdminLayoutPartnerVerificationRoute
@@ -869,6 +877,7 @@ export interface FileRoutesByTo {
   '/admin/internships': typeof AdminLayoutInternshipsRoute
   '/admin/live-sessions': typeof AdminLayoutLiveSessionsRoute
   '/admin/mentor-reviews': typeof AdminLayoutMentorReviewsRoute
+  '/admin/mentor-sessions': typeof AdminLayoutMentorSessionsRoute
   '/admin/mentors': typeof AdminLayoutMentorsRoute
   '/admin/modules': typeof AdminLayoutModulesRoute
   '/admin/partner-verification': typeof AdminLayoutPartnerVerificationRoute
@@ -980,6 +989,7 @@ export interface FileRoutesById {
   '/admin/_layout/internships': typeof AdminLayoutInternshipsRoute
   '/admin/_layout/live-sessions': typeof AdminLayoutLiveSessionsRoute
   '/admin/_layout/mentor-reviews': typeof AdminLayoutMentorReviewsRoute
+  '/admin/_layout/mentor-sessions': typeof AdminLayoutMentorSessionsRoute
   '/admin/_layout/mentors': typeof AdminLayoutMentorsRoute
   '/admin/_layout/modules': typeof AdminLayoutModulesRoute
   '/admin/_layout/partner-verification': typeof AdminLayoutPartnerVerificationRoute
@@ -1092,6 +1102,7 @@ export interface FileRouteTypes {
     | '/admin/internships'
     | '/admin/live-sessions'
     | '/admin/mentor-reviews'
+    | '/admin/mentor-sessions'
     | '/admin/mentors'
     | '/admin/modules'
     | '/admin/partner-verification'
@@ -1199,6 +1210,7 @@ export interface FileRouteTypes {
     | '/admin/internships'
     | '/admin/live-sessions'
     | '/admin/mentor-reviews'
+    | '/admin/mentor-sessions'
     | '/admin/mentors'
     | '/admin/modules'
     | '/admin/partner-verification'
@@ -1309,6 +1321,7 @@ export interface FileRouteTypes {
     | '/admin/_layout/internships'
     | '/admin/_layout/live-sessions'
     | '/admin/_layout/mentor-reviews'
+    | '/admin/_layout/mentor-sessions'
     | '/admin/_layout/mentors'
     | '/admin/_layout/modules'
     | '/admin/_layout/partner-verification'
@@ -1960,6 +1973,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutMentorsRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/mentor-sessions': {
+      id: '/admin/_layout/mentor-sessions'
+      path: '/mentor-sessions'
+      fullPath: '/admin/mentor-sessions'
+      preLoaderRoute: typeof AdminLayoutMentorSessionsRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
     '/admin/_layout/mentor-reviews': {
       id: '/admin/_layout/mentor-reviews'
       path: '/mentor-reviews'
@@ -2228,6 +2248,7 @@ interface AdminLayoutRouteChildren {
   AdminLayoutInternshipsRoute: typeof AdminLayoutInternshipsRoute
   AdminLayoutLiveSessionsRoute: typeof AdminLayoutLiveSessionsRoute
   AdminLayoutMentorReviewsRoute: typeof AdminLayoutMentorReviewsRoute
+  AdminLayoutMentorSessionsRoute: typeof AdminLayoutMentorSessionsRoute
   AdminLayoutMentorsRoute: typeof AdminLayoutMentorsRoute
   AdminLayoutModulesRoute: typeof AdminLayoutModulesRoute
   AdminLayoutPartnerVerificationRoute: typeof AdminLayoutPartnerVerificationRoute
@@ -2267,6 +2288,7 @@ const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
   AdminLayoutInternshipsRoute: AdminLayoutInternshipsRoute,
   AdminLayoutLiveSessionsRoute: AdminLayoutLiveSessionsRoute,
   AdminLayoutMentorReviewsRoute: AdminLayoutMentorReviewsRoute,
+  AdminLayoutMentorSessionsRoute: AdminLayoutMentorSessionsRoute,
   AdminLayoutMentorsRoute: AdminLayoutMentorsRoute,
   AdminLayoutModulesRoute: AdminLayoutModulesRoute,
   AdminLayoutPartnerVerificationRoute: AdminLayoutPartnerVerificationRoute,

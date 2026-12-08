@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { BadgeCheck, Check, Mail, MailCheck, Pencil, ShieldCheck, Trash2, UserCheck, UserPlus } from 'lucide-react'
+import { CalendarCheck, Check, Mail, MessageSquare, Pencil, ShieldCheck, Trash2, UserCheck, UserPlus } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   fetchListedMentors,
@@ -9,19 +9,18 @@ import {
   type ListedMentor,
   type MentorApplication,
 } from '@/lib/mentors'
-import { useStaffAccessContext } from '@/lib/staffAccess'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { MentorEditor } from '@/components/admin/MentorEditor'
-import { PortalRequestsPanel } from '@/components/admin/PortalRequestsPanel'
-import { Alert, Badge, Button, EmptyState, PageHeader, Skeleton } from '@/components/ui'
+import { Alert, Badge, Button, ButtonLink, EmptyState, PageHeader, Skeleton } from '@/components/ui'
 import { ExportButton } from '@/components/admin/ExportButton'
 import { csvDate } from '@/lib/csv'
 
 /**
- * Mentors — and the one way to become one. A mentor is an account with a
- * confirmed email that the team has verified (docs/supabase-mentors-verified-only.sql).
- * This page is where that verification happens and where mentors are looked
- * after; there is no application to approve and no listing to link any more.
+ * Mentors, run by the team. MySkills has no external partners in the portal
+ * (Paul, 8 Dec 2026): the team agrees to work with a mentor, adds them here
+ * (no account needed, docs/supabase-team-mentor-tools.sql), and handles their
+ * students' requests and sessions under Requests & sessions. Mentors who
+ * signed up before then keep their account and portal for now.
  */
 export const Route = createFileRoute('/admin/_layout/mentors')({
   component: () => (
@@ -39,13 +38,13 @@ const MISSING_LABEL: Record<string, string> = {
   phone: 'a phone number',
 }
 
-/** The only route to being a mentor, so nobody has to remember it. */
+/** How a mentor works with MySkills now, so nobody has to remember it. */
 function TheRule() {
   const steps = [
-    { icon: UserPlus, title: 'Signs up', body: 'At the Community portal, as a mentor.' },
-    { icon: MailCheck, title: 'Confirms their email', body: 'With the code we send them.' },
-    { icon: ShieldCheck, title: 'Verified by the team', body: 'Here. This is what makes them a mentor.' },
-    { icon: BadgeCheck, title: 'Finishes their profile', body: 'Then students can see and ask them.' },
+    { icon: MessageSquare, title: 'Asks to partner', body: 'Through the partner request form, or the team asks them.' },
+    { icon: ShieldCheck, title: 'Agreed with the team', body: 'You talk to them and decide to work together.' },
+    { icon: UserPlus, title: 'Added here', body: 'With a full profile: bio, skills, LinkedIn and phone. Then students see them.' },
+    { icon: CalendarCheck, title: 'The team runs it', body: 'Answer requests and log sessions under Requests & sessions.' },
   ]
   return (
     <ol className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -69,7 +68,7 @@ function TheRule() {
 function MentorCard({ mentor, busy, onRemove, onEdited }: { mentor: ListedMentor; busy: boolean; onRemove: () => void; onEdited: () => void }) {
   const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
-  const live = mentor.linked && mentor.ready && mentor.accepting !== false
+  const live = mentor.ready && mentor.accepting !== false
 
   return (
     <article className="card p-5 sm:p-6">
@@ -84,9 +83,8 @@ function MentorCard({ mentor, busy, onRemove, onEdited }: { mentor: ListedMentor
           )}
         </div>
         <div className="flex flex-wrap items-center justify-end gap-1.5">
-          {!mentor.linked ? (
-            <Badge tone="danger">No account · not shown to students</Badge>
-          ) : live ? (
+          {!mentor.linked && <Badge tone="neutral">Run by the team</Badge>}
+          {live ? (
             <Badge tone="success" icon={Check}>
               Live for students
             </Badge>
@@ -98,21 +96,14 @@ function MentorCard({ mentor, busy, onRemove, onEdited }: { mentor: ListedMentor
         </div>
       </div>
 
-      {!mentor.linked ? (
-        <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-900">
-          Left over from the old way of adding mentors: nobody has signed up as this person, so students no longer see
-          them. Remove this, then invite them to sign up.
+      {mentor.ready === false && (
+        <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+          Students can’t see them yet. Their profile still needs{' '}
+          {mentor.missing && mentor.missing.length > 0
+            ? mentor.missing.map((k) => MISSING_LABEL[k] ?? k).join(', ')
+            : 'the rest of its details'}
+          : use Edit Profile.
         </p>
-      ) : (
-        mentor.ready === false && (
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-            Verified, but students can’t see them yet. They still need to add{' '}
-            {mentor.missing && mentor.missing.length > 0
-              ? mentor.missing.map((k) => MISSING_LABEL[k] ?? k).join(', ')
-              : 'the rest of their profile'}{' '}
-            in their Community portal.
-          </p>
-        )
       )}
 
       {mentor.expertise.length > 0 && (
@@ -137,7 +128,7 @@ function MentorCard({ mentor, busy, onRemove, onEdited }: { mentor: ListedMentor
       ) : confirming ? (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-red-50 p-3">
           <p className="min-w-0 flex-1 text-sm text-red-900">
-            Remove {mentor.full_name} as a mentor? Their card and their mentor section go; their account stays. This
+            Remove {mentor.full_name} as a mentor? Their card goes{mentor.linked ? '; their account stays' : ''}. This
             can’t be undone.
           </p>
           <Button size="sm" variant="danger" disabled={busy} onClick={onRemove}>
@@ -149,11 +140,9 @@ function MentorCard({ mentor, busy, onRemove, onEdited }: { mentor: ListedMentor
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap gap-2 border-t border-ink-900/[0.06] pt-4">
-          {mentor.linked && (
-            <Button size="sm" variant="secondary" icon={Pencil} onClick={() => setEditing(true)}>
-              Edit profile
-            </Button>
-          )}
+          <Button size="sm" variant="secondary" icon={Pencil} onClick={() => setEditing(true)}>
+            Edit Profile
+          </Button>
           <Button size="sm" variant="ghost" icon={Trash2} onClick={() => setConfirming(true)}>
             Remove
           </Button>
@@ -192,10 +181,7 @@ function EarlierApplications({ apps }: { apps: MentorApplication[] }) {
 }
 
 function MentorsPage() {
-  const { isAdmin, sections } = useStaffAccessContext()
-  // Verifying a sign-up belongs to Portal access & usage; show it here too for anyone who has both.
-  const canVerify = isAdmin === true || (sections?.includes('portal-access') ?? false)
-
+  const [adding, setAdding] = useState(false)
   const [mentors, setMentors] = useState<ListedMentor[]>([])
   const [apps, setApps] = useState<MentorApplication[]>([])
   const [loading, setLoading] = useState(true)
@@ -232,18 +218,25 @@ function MentorsPage() {
     }
   }
 
-  // The ones needing something first: no account, then an unfinished profile.
-  const rank = (m: ListedMentor) => (!m.linked ? 0 : m.ready === false ? 1 : 2)
+  // The ones needing something first: an unfinished profile.
+  const rank = (m: ListedMentor) => (m.ready === false ? 0 : 1)
   const ordered = [...mentors].sort((a, b) => rank(a) - rank(b))
-  const live = mentors.filter((m) => m.linked && m.ready && m.accepting !== false).length
+  const live = mentors.filter((m) => m.ready && m.accepting !== false).length
 
   return (
     <>
       <PageHeader
         eyebrow="Mentors"
         title="Mentors"
-        subtitle="A mentor is someone with a confirmed email whom the team has verified. Nothing else makes a mentor."
+        subtitle="Mentors the team has agreed to work with. Students see a mentor once their profile is complete."
         actions={
+          <>
+          <ButtonLink to="/admin/mentor-sessions" variant="secondary" size="sm" icon={CalendarCheck}>
+            Requests &amp; Sessions
+          </ButtonLink>
+          <Button size="sm" icon={UserPlus} onClick={() => setAdding(true)} disabled={adding}>
+            Add a Mentor
+          </Button>
           <ExportButton<ListedMentor>
             name="mentors"
             rows={mentors}
@@ -259,18 +252,23 @@ function MentorsPage() {
               { header: 'Listed on', value: (m) => csvDate(m.created_at) },
             ]}
           />
+          </>
         }
       />
 
       <TheRule />
 
-      {canVerify ? (
-        <PortalRequestsPanel only="mentor" onChanged={() => void load()} />
-      ) : (
-        <p className="mb-6 rounded-xl bg-ink-100 p-3 text-sm text-ink-700">
-          Mentors who have signed up are verified under Partners &gt; Portal access &amp; usage, which isn’t part of your
-          access.
-        </p>
+      {adding && (
+        <div className="mb-6">
+          <MentorEditor
+            mentorId={null}
+            onCancel={() => setAdding(false)}
+            onSaved={() => {
+              setAdding(false)
+              void load()
+            }}
+          />
+        </div>
       )}
 
 
@@ -295,7 +293,7 @@ function MentorsPage() {
         <EmptyState
           icon={UserCheck}
           title="No mentors yet"
-          description="Mentors you have linked to an account appear here. Partner requests come in under Partner requests."
+          description="Add a mentor once the team has agreed to work with them. Partner requests come in under Partner requests."
         />
       ) : (
         <div className="space-y-4">

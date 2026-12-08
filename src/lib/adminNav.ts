@@ -132,6 +132,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Mentors',
     items: [
       { to: '/admin/mentors', label: 'Mentors', icon: UserCheck, section: 'mentors', inbox: ['mentor-application', 'unlinked-mentor'] },
+      { to: '/admin/mentor-sessions', label: 'Requests & sessions', icon: CalendarCheck, section: 'mentors', inbox: ['mentor-request'] },
     ],
   },
   // The institutions themselves, then the students they have interested.
