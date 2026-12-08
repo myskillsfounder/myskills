@@ -240,6 +240,8 @@ export async function fetchMyRoles(): Promise<CompanyRole[]> {
 
 export interface RoleDraft extends RoleDetails {
   id: string | null
+  /** The company, when the MySkills team posts the role for it (docs/supabase-team-internship-tools.sql). */
+  company?: string
 }
 
 export async function saveRole(d: RoleDraft): Promise<void> {
@@ -350,12 +352,53 @@ export interface AdminRole extends RoleDetails {
   review_note: string | null
   applicants: number
   interning: number
+  /** Posted by the team for a company, which has no account (`company_email` is then the team member's).
+   *  Absent before docs/supabase-team-internship-tools.sql. */
+  by_team?: boolean
 }
 
 export async function fetchAdminRoles(): Promise<AdminRole[]> {
   const { data, error } = await supabase.rpc('admin_internship_roles')
   if (error) fail(error)
   return (data ?? []) as AdminRole[]
+}
+
+const TOOLS_NOT_READY = 'This isn’t ready yet: run docs/supabase-team-internship-tools.sql in Supabase.'
+const toolsFail = (error: { code?: string; message?: string }): never =>
+  error.code === 'PGRST202' ? fail({ message: TOOLS_NOT_READY }) : fail(error)
+
+/** The team posts a role for a company by name, or edits one it posted. It goes live at once. */
+export async function adminSaveRole(d: RoleDraft): Promise<void> {
+  const { error } = await supabase.rpc('admin_save_internship_role', {
+    p_id: d.id,
+    p_company: d.company ?? '',
+    p_title: d.title,
+    p_description: d.description,
+    p_skills: d.skills,
+    p_mode: d.mode,
+    p_location: d.location,
+    p_duration_weeks: d.duration_weeks,
+    p_stipend: d.stipend,
+    p_openings: d.openings,
+    p_apply_by: d.apply_by,
+  })
+  if (error) toolsFail(error)
+}
+
+/** The team closes a role; anyone still waiting is told it didn't go through. */
+export async function adminCloseRole(id: string): Promise<void> {
+  const { error } = await supabase.rpc('admin_close_internship_role', { p_id: id })
+  if (error) toolsFail(error)
+}
+
+/** The team marks an internship complete, which confirms it (the first one adds 20 points). */
+export async function adminCompleteInternship(applicationId: string, supervisor: string, endedOn: string): Promise<void> {
+  const { error } = await supabase.rpc('admin_complete_internship', {
+    p_application: applicationId,
+    p_supervisor: supervisor,
+    p_ended_on: endedOn,
+  })
+  if (error) toolsFail(error)
 }
 
 export async function reviewRole(id: string, decision: 'live' | 'rejected' | 'closed', note?: string): Promise<void> {
