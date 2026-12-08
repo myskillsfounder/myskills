@@ -59,7 +59,7 @@ function MentorLoginPage() {
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="font-display text-2xl font-semibold tracking-tight text-ink-900">MySkills</span>
           <h1 className="mt-3 font-display text-xl font-semibold text-ink-900">Community Portal sign in</h1>
-          <p className="mt-1 text-sm text-ink-600">Your profile, student requests and sessions, in one place.</p>
+          <p className="mt-1 text-sm text-ink-600">For the MySkills team, and partners already working with us.</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="card space-y-4 p-6 shadow-sm">
@@ -94,16 +94,11 @@ function MentorLoginPage() {
             Forgot your password?
           </Link>
         </p>
+        {/* No partner sign-up: MySkills works with partners directly (Paul, 8 Dec 2026). */}
         <p className="mt-4 text-center text-sm text-ink-600">
-          New here?{' '}
+          Want to partner with MySkills?{' '}
           <Link to="/community-portal/signup" className="font-semibold text-brand-700 hover:underline">
-            Request access
-          </Link>
-        </p>
-        <p className="mt-2 text-center text-xs text-ink-500">
-          Not a partner yet?{' '}
-          <Link to="/community" search={{ partners: true }} className="font-medium text-brand-700 hover:underline">
-            Partner with MySkills
+            Send a request
           </Link>
         </p>
       </div>

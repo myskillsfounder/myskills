@@ -181,12 +181,6 @@ function HubHero({ mentors, institutions }: { mentors: Mentor[]; institutions: I
               {hubPage.primaryCta}
               <ArrowRight size={16} />
             </Link>
-            <Link
-              to="/community-portal/login"
-              className="text-center text-sm font-medium text-white/65 transition-colors hover:text-white"
-            >
-              Already a partner? <span className="font-semibold text-white underline-offset-4 hover:underline">Sign in</span>
-            </Link>
           </div>
 
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
@@ -244,7 +238,7 @@ function WaysToPartner() {
                   ))}
                 </ul>
 
-                {/* Every way in is the same sign-up and the same verification: the role only presets its first step. */}
+                {/* Every way in is the same partner request: the role only presets the choice. */}
                 <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-ink-900/[0.06] pt-5">
                   {joins.map((j) => (
                     <Link key={j.role} to="/community-portal/signup" search={{ role: j.role as PortalRole }} className={brandButton}>
@@ -392,7 +386,7 @@ function AlreadyHere({ mentors, institutions }: { mentors: Mentor[]; institution
 
 /* -------------------------------------------------- what students bring */
 
-/** What a partner sees of a student in their portal. An illustration, and
+/** What a MySkills student brings to a partner. An illustration, and
  *  labelled as one: no real student is shown on a public page. */
 function ExampleStudent() {
   const score = 72
@@ -401,7 +395,7 @@ function ExampleStudent() {
   return (
     <div className="card-glass-dark p-5 sm:p-6">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-wide text-brand-200">In your partner portal</p>
+        <p className="font-mono text-[11px] font-bold uppercase tracking-wide text-brand-200">What a student brings</p>
         <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/70">Example</span>
       </div>
 
@@ -530,9 +524,6 @@ function ClosingCta() {
           <Link to="/community-portal/signup" className={whiteButton}>
             {hubPage.primaryCta}
             <ArrowRight size={16} />
-          </Link>
-          <Link to="/community-portal/login" className="text-center text-sm font-semibold text-white/75 transition-colors hover:text-white">
-            {hubPage.secondaryCta}
           </Link>
         </div>
       </div>
