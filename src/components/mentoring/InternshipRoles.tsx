@@ -36,6 +36,10 @@ const BLANK: RoleDraft = {
   apply_by: null,
 }
 
+
+/** What a company is told about applicants: the MySkills team reviews them first (Paul, 8 Dec 2026). */
+const SHORTLIST_NOTE = 'The MySkills team reviews everyone who applies and shortlists students for you here. You’re emailed when they do.'
+
 /** Write a role, or change one. Either way the team reads it before students do. */
 function RoleForm({ initial, onSaved, onCancel }: { initial: RoleDraft; onSaved: () => void; onCancel: () => void }) {
   const [d, setD] = useState<RoleDraft>(initial)
@@ -240,9 +244,7 @@ export function ApplicantRow({
             </a>
           )}
         </div>
-      ) : (
-        a.status === 'applied' && <p className="mt-2 text-xs text-ink-500">Their email and phone show once you shortlist or make an offer.</p>
-      )}
+      ) : null}
 
       {a.status === 'accepted' && a.signoff_note && (
         <div className="mt-3">
@@ -252,14 +254,10 @@ export function ApplicantRow({
         </div>
       )}
 
-      {(a.status === 'applied' || a.status === 'shortlisted' || a.status === 'offered') && (
+      {/* The MySkills team shortlists (docs/supabase-internships-team-screens.sql); the company offers or declines. */}
+      {(a.status === 'shortlisted' || a.status === 'offered') && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          {a.status === 'applied' && (
-            <Button size="sm" variant="secondary" disabled={busy} onClick={() => void run(() => decideApplication(a.id, 'shortlist'))}>
-              Shortlist
-            </Button>
-          )}
-          {a.status !== 'offered' && (
+          {a.status === 'shortlisted' && (
             <Button size="sm" icon={Check} disabled={busy} onClick={() => void run(() => decideApplication(a.id, 'offer'))}>
               Offer the internship
             </Button>
@@ -357,9 +355,9 @@ function Applicants({
 
   if (error) return <p className="mt-3 text-sm text-red-700">{error}</p>
   if (rows === null) return <Skeleton className="mt-3 h-24 w-full" />
-  if (rows.length === 0) return <p className="mt-3 text-sm text-ink-500">No one has applied yet.</p>
+  if (rows.length === 0) return <p className="mt-3 text-sm text-ink-500">{SHORTLIST_NOTE}</p>
   const shown = internsElsewhere ? rows.filter((a) => !INTERNING.includes(a.status)) : rows
-  if (shown.length === 0) return <p className="mt-3 text-sm text-ink-500">Everyone who applied is under Your interns, above.</p>
+  if (shown.length === 0) return <p className="mt-3 text-sm text-ink-500">Everyone shortlisted is under Your interns, above.</p>
   return (
     <ul className="mt-3 space-y-3">
       {shown.map((a) => (
@@ -396,8 +394,10 @@ function RoleCard({
   const [error, setError] = useState<string>()
   // Students stop seeing a live role once its apply-by date has passed; say so here too.
   const expired = role.status === 'live' && role.apply_by != null && role.apply_by < today()
-  const s = expired ? { label: 'Apply-by date passed', tone: 'neutral' as const } : ROLE_STATUS[role.status]
-
+  const s = expired ? { label: 'Apply-by date passed', tone: 'neutral' as const } : ROLE_STATUS[role.status]
+
+
+
   async function close() {
     setBusy(true)
     try {
@@ -442,8 +442,8 @@ function RoleCard({
           aria-expanded={open}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700"
         >
-          {role.applicants} {role.applicants === 1 ? 'applicant' : 'applicants'}
-          {role.waiting > 0 && <span className="rounded-full bg-brand-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">{role.waiting} new</span>}
+          {role.applicants} shortlisted
+          {role.waiting > 0 && <span className="rounded-full bg-brand-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">{role.waiting} to review</span>}
           <ChevronDown size={15} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
         {role.interning > 0 && <span className="text-sm text-ink-600">{role.interning} interning now</span>}
@@ -480,7 +480,7 @@ function RoleCard({
 
 /**
  * A company's internship roles: post one, see where each stands with the team,
- * and work through the students who applied, from shortlist to sign-off. It
+ * and work through the students the MySkills team shortlists, to sign-off. It
  * sits above the "Interning now" list, which fills as offers are accepted.
  */
 export function InternshipRoles({

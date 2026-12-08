@@ -48,7 +48,7 @@ export function InternshipsWorkspace({ organisation }: { organisation: string | 
     <div className="space-y-10">
       <p className="max-w-2xl text-sm leading-relaxed text-ink-600">
         {organisation && <span className="font-semibold text-ink-900">{organisation}. </span>}
-        Post a role, choose from the students who apply, and mark each internship complete when it ends. MySkills
+        Post a role, choose from the students MySkills shortlists for you, and mark each internship complete when it ends. MySkills
         confirms it with you, and the student’s first confirmed internship adds 20 points to their Global Readiness
         Score.
       </p>

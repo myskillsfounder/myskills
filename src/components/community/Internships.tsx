@@ -44,9 +44,9 @@ export function useInternships() {
 export function nextStep(status: ApplicationStatus, organisation: string): string {
   switch (status) {
     case 'applied':
-      return `${organisation} can see your score, certificates and note. You’ll hear by email.`
+      return `The MySkills team is reviewing your application for ${organisation}. You’ll hear by email.`
     case 'shortlisted':
-      return `${organisation} shortlisted you. They can now see your email and phone, and may get in touch.`
+      return `You’re shortlisted for ${organisation}. They can now see your profile, email and phone, and may get in touch.`
     case 'offered':
       return `${organisation} has offered you this internship. Accept to start, or decline.`
     case 'accepted':
@@ -268,8 +268,8 @@ function ApplyForm({ role, onApplied }: { role: OpenRole; onApplied: () => void 
       <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-600">
         <ShieldCheck size={14} className="mt-0.5 shrink-0 text-brand-600" />
         <span>
-          When you apply, {role.organisation} sees your name, headline, Global Readiness Score, certificates and this
-          note. Your email and phone are shared only if they shortlist you.
+          The MySkills team reviews your application first. If you’re shortlisted, {role.organisation} sees your name,
+          headline, Global Readiness Score, certificates, this note, and your email and phone.
         </span>
       </p>
       {error && <p className="mt-3 text-sm text-red-700">{error}</p>}

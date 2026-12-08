@@ -255,8 +255,9 @@ export function PortalHome({
     if (company) {
       const { roles, pipeline } = company
       const live = roles.filter(isOpen).length
+      // Shortlisted by the MySkills team, for the company to decide on: it never sees a plain application.
       const newApplicants = pipeline
-        ? pipeline.filter((a) => a.status === 'applied').length
+        ? pipeline.filter((a) => a.status === 'shortlisted').length
         : roles.reduce((n, r) => n + r.waiting, 0)
       const interns = pipeline
         ? pipeline.filter((a) => a.status === 'accepted' || a.status === 'signoff_pending').length
@@ -272,7 +273,7 @@ export function PortalHome({
         waiting: 0,
         line: [
           plural(live, 'live role'),
-          newApplicants > 0 ? `${newApplicants} new ${newApplicants === 1 ? 'applicant' : 'applicants'}` : null,
+          newApplicants > 0 ? `${newApplicants} shortlisted for you` : null,
         ]
           .filter(Boolean)
           .join(' · '),
@@ -287,16 +288,16 @@ export function PortalHome({
         })
       }
       if (pipeline) {
-        // New applicants, a line per role, flagged once the first has waited 3 days.
+        // Students the team shortlisted, a line per role, flagged once the first has waited 3 days.
         const byRole = new Map<string, PipelineApplication[]>()
-        for (const a of pipeline.filter((x) => x.status === 'applied')) {
+        for (const a of pipeline.filter((x) => x.status === 'shortlisted')) {
           byRole.set(a.role_id, [...(byRole.get(a.role_id) ?? []), a])
         }
         for (const [roleId, list] of byRole) {
-          const oldest = Math.max(...list.map((a) => daysSince(a.applied_on)))
+          const oldest = Math.max(...list.map((a) => daysSince(a.updated_at)))
           attention.push({
             key: `apps-${roleId}`,
-            text: `${plural(list.length, 'new applicant')} for “${list[0].role_title}”${
+            text: `${plural(list.length, 'student')} shortlisted for “${list[0].role_title}”${
               oldest >= 3 ? `, the first ${plural(oldest, 'day')} ago` : ''
             }`,
             to: INTERNSHIPS,
@@ -338,7 +339,7 @@ export function PortalHome({
         for (const r of roles.filter((x) => x.waiting > 0)) {
           attention.push({
             key: `apps-${r.id}`,
-            text: `${plural(r.waiting, 'new applicant')} for “${r.title}”`,
+            text: `${plural(r.waiting, 'student')} shortlisted for “${r.title}”`,
             to: INTERNSHIPS,
             tone: 'info',
           })
@@ -399,9 +400,9 @@ export function PortalHome({
       const toChange = roles.filter((r) => r.status === 'rejected').length
       const live = roles.filter(isOpen).length
       const fresh = pipeline
-        ? pipeline.filter((a) => a.status === 'applied').length
+        ? pipeline.filter((a) => a.status === 'shortlisted').length
         : roles.reduce((n, r) => n + r.waiting, 0)
-      const inPlay = pipeline ? pipeline.filter((a) => a.status === 'shortlisted' || a.status === 'offered').length : 0
+      const inPlay = pipeline ? pipeline.filter((a) => a.status === 'offered').length : 0
       const interns = pipeline
         ? pipeline.filter((a) => a.status === 'accepted' || a.status === 'signoff_pending').length
         : roles.reduce((n, r) => n + r.interning, 0)
@@ -426,10 +427,10 @@ export function PortalHome({
         {
           key: 'applicants',
           icon: UserPlus,
-          label: 'New applicants',
+          label: 'Shortlisted for you',
           value: fresh,
           tone: 'text-amber-700 bg-amber-50',
-          hint: fresh > 0 ? 'Waiting for you to look' : inPlay > 0 ? `${inPlay} shortlisted or offered` : 'Nothing waiting',
+          hint: fresh > 0 ? 'Offer or decline' : inPlay > 0 ? `${inPlay} ${inPlay === 1 ? 'offer' : 'offers'} out` : 'MySkills reviews applicants first',
         },
         {
           key: 'interns',
@@ -467,7 +468,7 @@ export function PortalHome({
             {summaries.some((s) => s.overview)
               ? 'Where students are across the Community right now.'
               : isCompany && summaries.length === 1
-                ? 'Your roles, applicants and interns, and what needs you next.'
+                ? 'Your roles, the students MySkills shortlists for you, and your interns.'
                 : 'Where your students are right now.'}
           </p>
         </div>

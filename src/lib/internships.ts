@@ -6,7 +6,8 @@ import { sessionUser } from './sessionUser'
  * Internships through MySkills (docs/supabase-internships.sql).
  *
  * A verified company posts a role; the team approves it; a student applies;
- * the company shortlists and offers; the student accepts; when it ends the
+ * the MySkills team reviews it and shortlists; the company offers (the team
+ * can too); the student accepts; when it ends the
  * company signs it off and the team confirms. Only that last step reaches the
  * Global Readiness Score. Every rule is enforced on the server: these are the
  * calls, and the words for each state.
@@ -217,7 +218,9 @@ export interface CompanyRole extends RoleDetails {
   status: RoleStatus
   review_note: string | null
   applicants: number
-  /** Applied, and not yet looked at. */
+  /** Shortlisted by the team, waiting for the company to decide
+   *  (docs/supabase-internships-team-screens.sql). `applicants` counts only
+   *  students shared with the company. */
   waiting: number
   interning: number
 }
@@ -321,7 +324,8 @@ export function expectedEnd(startedOn: string | null, weeks: number): string | n
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-export async function decideApplication(applicationId: string, action: 'shortlist' | 'offer' | 'reject'): Promise<void> {
+/** The company's decision on a student the team shortlisted. */
+export async function decideApplication(applicationId: string, action: 'offer' | 'reject'): Promise<void> {
   const { error } = await supabase.rpc('decide_internship_application', { p_application: applicationId, p_action: action })
   if (error) fail(error)
 }
