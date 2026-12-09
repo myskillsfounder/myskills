@@ -16,6 +16,7 @@ import {
   type ApplicationStatus,
   type IndiaCourseDraft,
 } from '@/lib/studyIndia'
+import { DeskEnquiries, useDeskEnquiries } from '@/components/admin/DeskEnquiries'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { Markdown } from '@/components/admin/programme/Markdown'
 import { THEMES } from '@/components/studyAbroad/Cards'
@@ -309,7 +310,7 @@ function ApplicationRow({ a, onSaved }: { a: AdminIndiaApplication; onSaved: () 
 function StudyInIndiaAdmin() {
   const [data, setData] = useState<{ courses: AdminIndiaCourse[]; applications: AdminIndiaApplication[] } | null>()
   const [error, setError] = useState<string>()
-  const [tab, setTab] = useState<'applications' | 'courses'>('applications')
+  const [tab, setTab] = useState<'applications' | 'courses' | 'enquiries'>('applications')
   const [editing, setEditing] = useState<IndiaCourseDraft | null>(null)
   const [course, setCourse] = useState('all')
 
@@ -318,6 +319,7 @@ function StudyInIndiaAdmin() {
   }, [])
   useEffect(load, [load])
 
+  const desk = useDeskEnquiries('study-india')
   const newCount = data?.applications.filter((a) => a.status === 'applied').length ?? 0
   const apps = (data?.applications ?? []).filter((a) => course === 'all' || a.course_id === course)
 
@@ -371,6 +373,16 @@ function StudyInIndiaAdmin() {
                 {t === 'applications' && newCount > 0 && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{newCount} new</span>}
               </button>
             ))}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'enquiries'}
+              onClick={() => setTab('enquiries')}
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === 'enquiries' ? 'bg-ink-900 text-white' : 'text-ink-600 hover:bg-ink-100'}`}
+            >
+              Enquiries <span className="opacity-60">{desk.enquiries?.length ?? 0}</span>
+              {desk.open > 0 && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{desk.open} open</span>}
+            </button>
           </div>
 
           {tab === 'courses' &&
@@ -410,6 +422,8 @@ function StudyInIndiaAdmin() {
                 ))}
               </ul>
             ))}
+
+          {tab === 'enquiries' && <DeskEnquiries enquiries={desk.enquiries} onSaved={desk.reload} />}
 
           {tab === 'applications' && (
             <>

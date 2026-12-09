@@ -20,6 +20,8 @@ export type InboxKind =
   | 'unlinked-mentor'
   | 'mentor-request'
   | 'agent-enquiry'
+  | 'india-enquiry'
+  | 'abroad-enquiry'
   | 'portal-request'
   | 'partner-request'
   | 'internship-role'
@@ -61,6 +63,9 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'unlinked-mentor': { label: 'Mentor to link', plural: 'Mentors to link', to: '/admin/mentors' },
   'mentor-request': { label: 'Mentor request', plural: 'Mentor requests', to: '/admin/mentor-sessions' },
   'agent-enquiry': { label: 'Enquiry for an agent', plural: 'Enquiries for agents', to: '/admin/agents' },
+  // Agents' institutions, routed by where they are (docs/supabase-enquiry-routing.sql).
+  'india-enquiry': { label: 'Study in India enquiry', plural: 'Study in India enquiries', to: '/admin/study-in-india' },
+  'abroad-enquiry': { label: 'Study abroad enquiry', plural: 'Study abroad enquiries', to: '/admin/study-abroad' },
   'portal-request': { label: 'Portal sign-up', plural: 'Portal sign-ups to verify', to: '/admin/partner-verification' },
   'partner-request': { label: 'Partner request', plural: 'Partner requests', to: '/admin/partner-verification' },
   'internship-role': { label: 'Internship role to approve', plural: 'Internship roles to approve', to: '/admin/internships' },
