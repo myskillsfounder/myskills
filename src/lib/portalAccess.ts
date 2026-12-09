@@ -100,7 +100,7 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     perks: [
       'The MySkills team brings students to you',
       'What you discuss stays private',
-      'One MySkills team to work with',
+      'The MySkills team works with you directly',
     ],
   },
   {
@@ -112,7 +112,7 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     perks: [
       'The MySkills team brings students to you',
       'See a student’s score and progress to guide them well',
-      'One MySkills team to work with',
+      'The MySkills team works with you directly',
     ],
   },
 ]
