@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { Briefcase, Mail, Phone } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
-  fetchInternshipLeadStatus,
   fetchInternshipLeads,
   setLeadContacted,
   type InternshipLead,
-  type LeadPortalStatus,
 } from '@/lib/adminProgrammes'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
-import { Alert, Badge, EmptyState, PageHeader, Skeleton } from '@/components/ui'
+import { Alert, EmptyState, PageHeader, Skeleton } from '@/components/ui'
 import { CompaniesList } from '@/components/admin/CompaniesList'
 import { fetchAdminCompanies, type AdminCompany } from '@/lib/internships'
 
@@ -46,8 +44,7 @@ function CompaniesPage() {
   }, [load])
 
   if (rows === null) return <InternshipPartnersPage />
-  const toVerify = (rows ?? []).filter((r) => r.stage === 'signed_up').length
-  const inPortal = (rows ?? []).filter((r) => r.stage === 'in_portal').length
+  const working = (rows ?? []).filter((r) => r.stage === 'in_portal').length
   const fresh = (rows ?? []).filter((r) => r.stage === 'interested' && !r.contacted).length
   return (
     <>
@@ -56,8 +53,8 @@ function CompaniesPage() {
         title="Companies"
         subtitle={
           rows
-            ? `Every company, from the website form or the portal. ${inPortal} in the portal · ${toVerify} to verify · ${fresh} not contacted yet.`
-            : 'Every company, from the website form or the portal.'
+            ? `Every company we work with or have heard from. ${working} working with us · ${fresh} not contacted yet.`
+            : 'Every company we work with or have heard from.'
         }
       />
       {error && (
@@ -67,33 +64,12 @@ function CompaniesPage() {
           </Alert>
         </div>
       )}
-      {rows === undefined ? <Skeleton className="h-64 w-full" /> : <CompaniesList rows={rows} onChanged={() => void load()} />}
+      {rows === undefined ? <Skeleton className="h-64 w-full" /> : <CompaniesList rows={rows} />}
     </>
   )
 }
 
 const fmtDate = (v: string) => new Date(v).toLocaleDateString()
-
-/**
- * Where a company's email stands with the Community portal, so the team can
- * see who still needs inviting and who is waiting to be verified. Matched on
- * the email they gave; someone who signed up with another address shows as
- * not yet in.
- */
-function PortalStanding({ s }: { s: LeadPortalStatus | undefined }) {
-  if (!s) return null
-  if (s.in_portal) return <Badge tone="success">In the portal</Badge>
-  if (s.request_status === 'pending') {
-    return (
-      <Link to="/hq/partner-verification" className="inline-flex">
-        <Badge tone="warning">Signed up · verify in Partners to verify</Badge>
-      </Link>
-    )
-  }
-  if (s.request_status === 'rejected') return <Badge tone="neutral">Portal sign-up turned down</Badge>
-  if (s.has_account) return <Badge tone="brand">Has a MySkills account</Badge>
-  return <Badge tone="neutral">Not invited yet</Badge>
-}
 
 /** Before the SQL: companies that filled in "post internships with MySkills", newest first. */
 function InternshipPartnersPage() {
@@ -101,7 +77,6 @@ function InternshipPartnersPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string>()
   const [busy, setBusy] = useState<string>()
-  const [status, setStatus] = useState<Record<string, LeadPortalStatus>>({})
 
   useEffect(() => {
     let active = true
@@ -109,8 +84,6 @@ function InternshipPartnersPage() {
       .then((r) => active && setRows(r))
       .catch((e) => active && setError(errorMessage(e)))
       .finally(() => active && setLoading(false))
-    // Extra: without it (before the SQL) each lead still offers the invite.
-    void fetchInternshipLeadStatus().then((s) => active && setStatus(s))
     return () => {
       active = false
     }
@@ -134,16 +107,13 @@ function InternshipPartnersPage() {
   }
 
   const waiting = rows.filter((r) => !r.contacted).length
-  const inPortal = rows.filter((r) => status[r.id]?.in_portal).length
 
   return (
     <>
       <PageHeader
         eyebrow="Internships"
         title="Companies"
-        subtitle={`Companies interested in posting internships. ${waiting} not contacted yet${
-          Object.keys(status).length > 0 ? ` · ${inPortal} in the portal` : ''
-        }.`}
+        subtitle={`Companies interested in posting internships. ${waiting} not contacted yet.`}
       />
       {error && (
         <div className="mb-5">
@@ -164,7 +134,6 @@ function InternshipPartnersPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-display text-lg font-semibold text-ink-900">{l.company}</h2>
-                    <PortalStanding s={status[l.id]} />
                   </div>
                   <p className="text-sm text-ink-700">
                     {l.contact_name}

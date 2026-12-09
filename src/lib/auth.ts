@@ -87,13 +87,13 @@ function mapAuthError(error: SupabaseAuthError): AuthError {
  * home page. The address must be allowed in Supabase (Authentication > URL
  * Configuration > Redirect URLs).
  */
-export const confirmLandsOn = (path: '/onboarding' | '/hq/partner') => `${window.location.origin}${path}`
+export const confirmLandsOn = (path: '/onboarding') => `${window.location.origin}${path}`
 
 export async function signUp(params: {
   name: string
   email: string
   password: string
-  /** Extra details kept with the account (a partner login: partner_login). */
+  /** Extra details kept with the account. */
   data?: Record<string, unknown>
   /** Where the email's confirm link lands (see confirmLandsOn). */
   redirectTo?: string

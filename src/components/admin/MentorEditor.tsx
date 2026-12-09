@@ -40,7 +40,6 @@ export function MentorEditor({
   onCancel: () => void
 }) {
   const [form, setForm] = useState<MentorFormInput>(EMPTY)
-  const [linked, setLinked] = useState(false)
   const [loading, setLoading] = useState(mentorId !== null)
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -53,7 +52,6 @@ export function MentorEditor({
     fetchMentorDetails(mentorId)
       .then((d) => {
         if (!active || !d) return
-        setLinked(d.linked)
         setForm({
           full_name: d.full_name,
           headline: d.headline,
@@ -116,12 +114,6 @@ export function MentorEditor({
         </button>
       </div>
 
-      {linked && (
-        <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-          This mentor has a MySkills account, so they manage their own profile in the Community portal. What you save here
-          is what the listing holds; their own profile can still show over it on the Community page.
-        </p>
-      )}
 
       <div className="mt-4 flex items-center gap-4">
         <Avatar name={form.full_name || '?'} src={form.avatar || undefined} size={64} />
@@ -204,8 +196,8 @@ export function MentorEditor({
       </div>
 
       <p className="mt-3 text-xs text-ink-500">
-        Students are only offered a mentor who has a bio, skills, a LinkedIn link and a phone number, and a linked
-        MySkills account. Anything missing just keeps them out of that list.
+        Students are only offered a mentor who has a bio, skills, a LinkedIn link and a phone number.
+        Anything missing just keeps them out of that list.
       </p>
 
       {error && (

@@ -1,14 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Building2, Check, Globe, Mail, MapPin, Phone, Search, User, X } from 'lucide-react'
-import { errorMessage } from '@/lib/errors'
+import { ArrowRight, Building2, Globe, Mail, MapPin, Phone, Search, User } from 'lucide-react'
 import { setLeadContacted } from '@/lib/adminProgrammes'
-import { reviewPortalRequest } from '@/lib/portalAccess'
-import { revokeCommunityAccess } from '@/lib/communityPortal'
-import { useStaffAccessContext } from '@/lib/staffAccess'
 import type { AdminCompany, CompanyStage } from '@/lib/internships'
 import { OrgAvatar } from '@/components/admin/OrgAvatar'
-import { Badge, Button, Chip, EmptyState, Textarea } from '@/components/ui'
+import { Badge, Chip, EmptyState } from '@/components/ui'
 import { ExportButton } from '@/components/admin/ExportButton'
 import { csvDate } from '@/lib/csv'
 
@@ -18,124 +14,14 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 
 /** Where a company is, in the order the team moves it along. */
 const STAGE: Record<CompanyStage, { label: string; tone: 'neutral' | 'brand' | 'success' | 'warning'; what: string }> = {
-  signed_up: { label: 'Signed up · to verify', tone: 'warning', what: 'Asked for the portal and is waiting for you to verify them.' },
-  interested: { label: 'Interested', tone: 'brand', what: 'Filled in the form on the website. Not in the portal yet.' },
-  in_portal: { label: 'In the portal', tone: 'success', what: 'Verified: they can post roles.' },
-  turned_down: { label: 'Turned down', tone: 'neutral', what: 'Their portal sign-up was refused.' },
-  removed: { label: 'Access removed', tone: 'neutral', what: 'Was verified; their portal access has since been taken away.' },
+  signed_up: { label: 'Old sign-up', tone: 'neutral', what: 'Signed up under the old process. Contact them directly.' },
+  interested: { label: 'Interested', tone: 'brand', what: 'Filled in the form on the website.' },
+  in_portal: { label: 'Working with us', tone: 'success', what: 'A company we work with.' },
+  turned_down: { label: 'Turned down', tone: 'neutral', what: 'We decided not to go ahead.' },
+  removed: { label: 'No longer active', tone: 'neutral', what: 'We used to work with them.' },
 }
 
 type Filter = 'all' | CompanyStage
-
-/** Verify a company's portal sign-up here, or turn it down with a reason they are shown. */
-function Verify({ c, onChanged }: { c: AdminCompany; onChanged: () => void }) {
-  const [busy, setBusy] = useState(false)
-  const [refusing, setRefusing] = useState(false)
-  const [note, setNote] = useState('')
-  const [error, setError] = useState<string>()
-
-  async function run(fn: () => Promise<void>) {
-    setBusy(true)
-    setError(undefined)
-    try {
-      await fn()
-      onChanged()
-    } catch (e) {
-      setError(errorMessage(e))
-      setBusy(false)
-    }
-  }
-
-  if (!c.request_id) return null
-  return (
-    <div className="mt-3 border-t border-ink-900/[0.06] pt-3">
-      {refusing ? (
-        <div className="space-y-2">
-          <Textarea
-            label="Why (they are shown this, and it is emailed to them)"
-            rows={2}
-            maxLength={1000}
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="For example: we couldn’t confirm the company. Reply with its website."
-          />
-          <div className="flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              variant="secondary"
-              disabled={busy || note.trim().length < 3}
-              onClick={() => void run(() => reviewPortalRequest(c.request_id!, 'rejected', { note }))}
-            >
-              Turn down
-            </Button>
-            <Button size="sm" variant="secondary" disabled={busy} onClick={() => setRefusing(false)}>
-              Cancel
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" icon={Check} disabled={busy} onClick={() => void run(() => reviewPortalRequest(c.request_id!, 'approved'))}>
-            Verify: open their portal
-          </Button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => setRefusing(true)}
-            className="inline-flex h-9 items-center gap-1.5 px-2 text-sm font-medium text-ink-600 hover:text-ink-900"
-          >
-            <X size={14} /> Turn down
-          </button>
-        </div>
-      )}
-      {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
-    </div>
-  )
-}
-
-/** Take a company out of the portal: its roles stop showing to students. */
-function RemoveAccess({ c, onChanged }: { c: AdminCompany; onChanged: () => void }) {
-  const [confirming, setConfirming] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string>()
-  if (!c.user_id) return null
-  return (
-    <div className="mt-3">
-      {confirming ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-red-50 p-3">
-          <p className="min-w-0 flex-1 text-sm text-red-900">
-            Remove {c.organisation} from the portal? Their roles stop showing to students and they can’t sign in to the
-            portal. Students already interning keep their internship.
-          </p>
-          <Button
-            size="sm"
-            variant="danger"
-            disabled={busy}
-            onClick={() => {
-              setBusy(true)
-              void revokeCommunityAccess(c.user_id!, 'internships')
-                .then(onChanged)
-                .catch((e) => {
-                  setError(errorMessage(e))
-                  setBusy(false)
-                })
-            }}
-          >
-            {busy ? 'Removing…' : 'Yes, remove'}
-          </Button>
-          <Button size="sm" variant="ghost" disabled={busy} onClick={() => setConfirming(false)}>
-            Keep
-          </Button>
-        </div>
-      ) : (
-        <button type="button" onClick={() => setConfirming(true)} className="text-sm font-medium text-ink-500 hover:text-red-700">
-          Remove their portal access
-        </button>
-      )}
-      {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
-    </div>
-  )
-}
 
 /** A number and what it counts, for a company's profile. */
 function Stat({ n, label, tone = 'text-ink-900' }: { n: number; label: string; tone?: string }) {
@@ -186,7 +72,7 @@ function CompanyRow({ c, active, onOpen }: { c: AdminCompany; active: boolean; o
 }
 
 /** The whole company: who they are, how to reach them, what they do with students, and the next step. */
-function CompanyProfile({ c, canVerify, onChanged }: { c: AdminCompany; canVerify: boolean; onChanged: () => void }) {
+function CompanyProfile({ c }: { c: AdminCompany }) {
   const [contacted, setContacted] = useState(Boolean(c.contacted))
   const [busy, setBusy] = useState(false)
   const st = STAGE[c.stage]
@@ -230,9 +116,7 @@ function CompanyProfile({ c, canVerify, onChanged }: { c: AdminCompany; canVerif
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">About</h3>
           <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink-800">{c.about}</p>
         </div>
-      ) : (
-        c.stage === 'in_portal' && <p className="mt-5 text-sm text-ink-500">They haven’t written about the company in the portal yet.</p>
-      )}
+      ) : null}
 
       {c.stage === 'in_portal' && (
         <div className="mt-5">
@@ -299,16 +183,6 @@ function CompanyProfile({ c, canVerify, onChanged }: { c: AdminCompany; canVerif
         </label>
       )}
 
-      {c.stage === 'in_portal' && canVerify && <RemoveAccess c={c} onChanged={onChanged} />}
-
-      {c.stage === 'signed_up' &&
-        (canVerify ? (
-          <Verify c={c} onChanged={onChanged} />
-        ) : (
-          <p className="mt-3 border-t border-ink-900/[0.06] pt-3 text-sm text-ink-600">
-            Verifying needs the Portal access &amp; usage section. Ask a super admin, or someone who has it.
-          </p>
-        ))}
     </article>
   )
 }
@@ -321,9 +195,7 @@ const STAGE_ORDER: CompanyStage[] = ['signed_up', 'in_portal', 'interested', 're
  * a portal sign-up, or access given by the team. The list on the left; the
  * company you pick, in full, on the right (under its row on a narrow screen).
  */
-export function CompaniesList({ rows, onChanged }: { rows: AdminCompany[]; onChanged: () => void }) {
-  const { isAdmin, sections } = useStaffAccessContext()
-  const canVerify = isAdmin === true || (sections?.includes('portal-access') ?? false)
+export function CompaniesList({ rows }: { rows: AdminCompany[] }) {
   const counts = useMemo(() => {
     const c: Record<Filter, number> = { all: rows.length, signed_up: 0, interested: 0, in_portal: 0, turned_down: 0, removed: 0 }
     for (const r of rows) c[r.stage] += 1
@@ -349,7 +221,7 @@ export function CompaniesList({ rows, onChanged }: { rows: AdminCompany[]; onCha
       <EmptyState
         icon={Building2}
         title="No companies yet"
-        description="Companies appear here when they fill in the form on the website, or sign up in the Community portal."
+        description="Companies appear here when they fill in the form on the website, or the team adds them."
       />
     )
   }
@@ -409,7 +281,7 @@ export function CompaniesList({ rows, onChanged }: { rows: AdminCompany[]; onCha
                 <CompanyRow c={c} active={current?.key === c.key} onOpen={() => setOpen(c.key)} />
                 {current?.key === c.key && (
                   <div className="border-t border-ink-900/[0.06] bg-ink-50 p-3 lg:hidden">
-                    <CompanyProfile key={c.key} c={c} canVerify={canVerify} onChanged={onChanged} />
+                    <CompanyProfile key={c.key} c={c} />
                   </div>
                 )}
               </li>
@@ -417,7 +289,7 @@ export function CompaniesList({ rows, onChanged }: { rows: AdminCompany[]; onCha
           </ul>
           {current && (
             <div className="sticky top-24 hidden lg:block">
-              <CompanyProfile key={current.key} c={current} canVerify={canVerify} onChanged={onChanged} />
+              <CompanyProfile key={current.key} c={current} />
             </div>
           )}
         </div>

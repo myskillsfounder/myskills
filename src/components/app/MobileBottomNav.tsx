@@ -52,8 +52,8 @@ const HIDE_EXACT = new Set([
   '/aptitude-assessment',
   '/foundation-assessment',
 ])
-// /community-portal and /mentor-portal only forward to Headquarters now; /hq has its own header.
-const HIDE_PREFIX = ['/blog', '/hq', '/admin', '/hq/partner', '/mentor-portal', '/mentoring']
+// /hq has its own header.
+const HIDE_PREFIX = ['/blog', '/hq', '/admin']
 
 /** Row height in px. Labels + icon, comfortably above the 44px touch minimum. */
 export const BOTTOM_NAV_H = 60

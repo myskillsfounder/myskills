@@ -272,7 +272,7 @@ function DashboardPage() {
         <Kpi label="Companies" value={num(interns.companies_interested ?? interns.companies_posting)} icon={Building2}>
           {interns.companies_in_portal !== undefined && (
             <Sub>
-              {num(interns.companies_in_portal)} in the portal · {num(interns.companies_new ?? 0)} not contacted
+              {num(interns.companies_in_portal)} working with us · {num(interns.companies_new ?? 0)} not contacted
             </Sub>
           )}
         </Kpi>

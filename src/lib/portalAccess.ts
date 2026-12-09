@@ -1,9 +1,8 @@
 /**
- * The partner roles, and portal requests from before 8 Dec 2026 (docs/
- * supabase-portal-signup.sql). Partners no longer sign up: they send a partner
- * request (lib/partnerRequests.ts) and the team works with them directly.
+ * The kinds of partner someone can ask to be, for the "Partner with us"
+ * request form (lib/partnerRequests.ts). Partners don't sign up or sign in:
+ * the team works with them directly.
  */
-import { supabase } from './supabase'
 
 export type PortalRole = 'mentor' | 'wellness' | 'guidance' | 'internships' | 'institutions'
 
@@ -92,81 +91,3 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
 export const isPortalRole = (v: unknown): v is PortalRole => PORTAL_ROLES.some((r) => r.value === v)
 
 export const roleLabel = (r: PortalRole) => PORTAL_ROLES.find((x) => x.value === r)?.label.replace(/^An? /, '') ?? r
-
-
-function fail(error: { message?: string; code?: string }): never {
-  if (error.code === 'PGRST202') {
-    throw new Error('Portal sign-up isn’t set up yet — run docs/supabase-portal-signup.sql in Supabase.')
-  }
-  throw new Error(error.message?.trim() || 'Something went wrong.')
-}
-
-
-export type RequestStatus = 'pending' | 'approved' | 'rejected'
-
-export interface MyPortalRequest {
-  status: RequestStatus
-  role: PortalRole
-  organisation: string | null
-  created_at: string
-  note: string | null
-  /** When the team decided. Absent until docs/supabase-portal-profile.sql is run. */
-  reviewed_at?: string | null
-}
-
-
-export async function fetchMyPortalRequest(): Promise<MyPortalRequest | null> {
-  const { data, error } = await supabase.rpc('my_portal_request')
-  if (error) {
-    if (error.code === 'PGRST202') return null
-    fail(error)
-  }
-  return ((data as MyPortalRequest[] | null) ?? [])[0] ?? null
-}
-
-/* -- the team -------------------------------------------------------------- */
-
-export interface AdminPortalRequest {
-  id: string
-  created_at: string
-  user_id: string
-  full_name: string | null
-  email: string
-  role: PortalRole
-  organisation: string | null
-  phone: string | null
-  message: string | null
-  status: RequestStatus
-  note: string | null
-  reviewed_at: string | null
-  /** An application with the same email: mentor/institution pending|approved|rejected, company new|contacted.
-   *  Absent until docs/supabase-portal-signup-links.sql is run. */
-  application_status?: string | null
-  application_on?: string | null
-  /** For a mentor: the listing their approved application created. */
-  suggested_mentor?: string | null
-}
-
-/** Null (not an error) until the SQL is run. */
-export async function fetchPortalRequests(): Promise<AdminPortalRequest[] | null> {
-  const { data, error } = await supabase.rpc('admin_portal_requests')
-  if (error) {
-    if (error.code === 'PGRST202') return null
-    fail(error)
-  }
-  return (data ?? []) as AdminPortalRequest[]
-}
-
-export async function reviewPortalRequest(
-  id: string,
-  decision: 'approved' | 'rejected',
-  opts: { mentorId?: string; note?: string } = {},
-): Promise<void> {
-  const { error } = await supabase.rpc('admin_review_portal_request', {
-    p_id: id,
-    p_decision: decision,
-    p_mentor: opts.mentorId ?? null,
-    p_note: opts.note ?? null,
-  })
-  if (error) fail(error)
-}

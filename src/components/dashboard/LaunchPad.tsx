@@ -35,7 +35,6 @@ import { KeyMeasures } from '@/components/dashboard/KeyMeasures'
 import { FirstRunPath } from '@/components/dashboard/FirstRunPath'
 import { FindMentorCard } from '@/components/dashboard/FindMentorCard'
 import { PhoneLaunchPad } from '@/components/dashboard/PhoneLaunchPad'
-import { PartnerRequests } from '@/components/community/PartnerRequests'
 import { isPhone } from '@/lib/device'
 import { useInternshipDone } from '@/lib/internships'
 import { useActivity } from '@/lib/activity'
@@ -350,7 +349,6 @@ export function LaunchPad() {
   if (isPhone()) {
     return (
       <>
-        <PartnerRequests pendingOnly className="mb-5" />
         <PhoneLaunchPad
           greeting={`${greet()}, ${name}`}
           // Wait for the first-run answer too: a new account would otherwise
@@ -375,8 +373,6 @@ export function LaunchPad() {
 
   return (
     <div className="space-y-6">
-      {/* A partner asking to see this student's record is answered before anything else. */}
-      <PartnerRequests pendingOnly />
       {/* Order is deliberate: the score (where you stand), then the
           programme (the structured way to raise it), then everything else. */}
       {profileLoading || !readiness ? (
