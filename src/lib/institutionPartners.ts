@@ -224,3 +224,110 @@ export async function rateInstitutionPartner(
   )
   if (error) raise(error)
 }
+
+/* ========================================================================== */
+/* THE TEAM ADDS OR EDITS A LISTING                                           */
+/* ========================================================================== */
+
+/** What the team fills in to list an institute directly, without an
+ *  application (Paul, 9 Dec 2026: the Study in India desk handles every
+ *  institute). The table's policy lets anyone with 'institution-partners'
+ *  write it (docs/supabase-staff-permissions.sql), so no new SQL. */
+export interface InstitutionDraft {
+  legal_name: string
+  city: string
+  years_in_education: string
+  /** One per line: "Digital Marketing, 3 months" (the duration is optional). */
+  courses: string
+  google_rating: string
+  google_profile_url: string
+  website_url: string
+  logo_url: string
+  verified: boolean
+}
+
+export function institutionDraftOf(p?: InstitutionPartner, courses?: InstitutionPartnerCourse[]): InstitutionDraft {
+  const lines = courses?.length
+    ? courses.map((c) => (c.duration ? `${c.name}, ${c.duration}` : c.name))
+    : (p?.courses_offered ?? [])
+  return {
+    legal_name: p?.legal_name ?? '',
+    city: p?.city ?? '',
+    years_in_education: p && p.years_in_education > 0 ? String(p.years_in_education) : '',
+    courses: lines.join('\n'),
+    google_rating: p?.google_rating != null ? String(p.google_rating) : '',
+    google_profile_url: p?.google_profile_url ?? '',
+    website_url: p?.website_url ?? '',
+    logo_url: p?.logo_url ?? '',
+    verified: p?.verified ?? true,
+  }
+}
+
+/** "Name, duration" per line; the last comma splits off the duration. */
+export function parseCourses(text: string): { name: string; duration: string | null }[] {
+  return text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(0, 15)
+    .map((l) => {
+      const i = l.lastIndexOf(',')
+      const name = (i > 0 ? l.slice(0, i) : l).trim().slice(0, 120)
+      const duration = i > 0 ? l.slice(i + 1).trim().slice(0, 40) || null : null
+      return { name, duration }
+    })
+}
+
+const httpsOrBlank = (v: string) => !v.trim() || /^https:\/\//i.test(v.trim())
+
+export function institutionProblem(d: InstitutionDraft): string | null {
+  if (d.legal_name.trim().length < 2) return 'Enter the institute’s name.'
+  if (!d.city.trim()) return 'Enter the city.'
+  if (parseCourses(d.courses).length === 0) return 'Add at least one course.'
+  const years = d.years_in_education.trim()
+  if (years && !(/^\d{1,3}$/.test(years) && Number(years) <= 150)) return 'Years in education should be a whole number.'
+  const rating = d.google_rating.trim()
+  if (rating && !(/^\d(\.\d)?$/.test(rating) && Number(rating) <= 5)) return 'The Google rating should be between 0 and 5, like 4.7.'
+  if (!httpsOrBlank(d.google_profile_url) || !httpsOrBlank(d.website_url) || !httpsOrBlank(d.logo_url))
+    return 'Links should start with https://'
+  return null
+}
+
+/** Adds or updates the listing, then replaces its course list. */
+export async function saveInstitution(id: string | null, d: InstitutionDraft): Promise<string> {
+  const courses = parseCourses(d.courses)
+  const row = {
+    legal_name: d.legal_name.trim(),
+    city: d.city.trim(),
+    years_in_education: Number(d.years_in_education.trim() || 0),
+    courses_offered: courses.map((c) => c.name),
+    google_rating: d.google_rating.trim() ? Number(d.google_rating) : null,
+    google_profile_url: blankToNull(d.google_profile_url),
+    website_url: blankToNull(d.website_url),
+    logo_url: blankToNull(d.logo_url),
+    verified: d.verified,
+  }
+  let instId = id
+  if (instId) {
+    const { error } = await supabase.from('institution_partners').update(row).eq('id', instId)
+    if (error) raise(error)
+  } else {
+    const { data, error } = await supabase.from('institution_partners').insert(row).select('id').single()
+    if (error) raise(error)
+    instId = (data as { id: string }).id
+  }
+  const { error: delError } = await supabase.from('institution_partner_courses').delete().eq('institution_id', instId)
+  if (delError) raise(delError)
+  const { error: insError } = await supabase
+    .from('institution_partner_courses')
+    .insert(courses.map((c, i) => ({ institution_id: instId, name: c.name, duration: c.duration, sort_order: i })))
+  if (insError) raise(insError)
+  return instId
+}
+
+/** Takes the institute off the site. Its courses and students' ratings go
+ *  with it; its leads are kept, without the link. */
+export async function removeInstitution(id: string): Promise<void> {
+  const { error } = await supabase.from('institution_partners').delete().eq('id', id)
+  if (error) raise(error)
+}

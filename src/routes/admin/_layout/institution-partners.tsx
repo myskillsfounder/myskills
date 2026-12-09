@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { errorMessage } from '@/lib/errors'
 import { createFileRoute } from '@tanstack/react-router'
-import { Award, Check, ExternalLink, Globe, Inbox, Mail, MapPin, Phone, School, Search, Star, X } from 'lucide-react'
+import { Award, BadgeCheck, Check, ExternalLink, Globe, Inbox, Mail, MapPin, Pencil, Phone, Plus, School, Search, Star, X } from 'lucide-react'
 import {
   approveInstitutionPartnerApplication,
   fetchInstitutionCourses,
@@ -21,6 +21,7 @@ import { OrgAvatar } from '@/components/admin/OrgAvatar'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { Alert, Badge, Button, Chip, EmptyState, PageHeader, Skeleton, Textarea } from '@/components/ui'
 import { ExportButton } from '@/components/admin/ExportButton'
+import { InstitutionForm } from '@/components/admin/InstitutionForm'
 
 export const Route = createFileRoute('/admin/_layout/institution-partners')({
   component: () => (
@@ -222,9 +223,11 @@ function ListedCard({
   courses,
   rating,
   leads,
+  onEdit,
 }: {
   p: InstitutionPartner
   courses: string[]
+  onEdit: () => void
   rating: { avg: number; n: number } | undefined
   leads: { total: number; open: number; enrolled: number } | undefined
 }) {
@@ -233,7 +236,10 @@ function ListedCard({
       <div className="flex items-start gap-3">
         <OrgAvatar name={p.legal_name} logo={p.logo_url} />
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-lg font-semibold leading-tight text-ink-900">{p.legal_name}</h2>
+          <h2 className="font-display text-lg font-semibold leading-tight text-ink-900">
+            {p.legal_name}
+            {p.verified !== false && <BadgeCheck size={16} className="ml-1.5 inline text-brand-600" aria-label="Checked by our team" />}
+          </h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-ink-600">
             {p.city && (
               <span className="inline-flex items-center gap-1">
@@ -296,13 +302,16 @@ function ListedCard({
             <ExternalLink size={13} /> Google profile
           </a>
         )}
+        <button type="button" onClick={onEdit} className="ml-auto inline-flex items-center gap-1 font-medium text-ink-600 hover:text-ink-900">
+          <Pencil size={13} /> Edit
+        </button>
       </div>
     </article>
   )
 }
 
 /** Every institution students can see, with its numbers. */
-function ListedInstitutions() {
+function ListedInstitutions({ onChanged }: { onChanged: () => void }) {
   const { isAdmin, sections } = useStaffAccessContext()
   const canLeads = isAdmin === true || (sections?.includes('demo-requests') ?? false)
   const [partners, setPartners] = useState<InstitutionPartner[] | undefined>(undefined)
@@ -311,6 +320,7 @@ function ListedInstitutions() {
   const [leads, setLeads] = useState<InstitutionLead[] | null>(null)
   const [error, setError] = useState<string>()
   const [q, setQ] = useState('')
+  const [editing, setEditing] = useState<InstitutionPartner>()
 
   useEffect(() => {
     let active = true
@@ -360,6 +370,16 @@ function ListedInstitutions() {
     return m
   }, [leads])
 
+  if (editing) {
+    return (
+      <InstitutionForm
+        partner={editing}
+        courses={courses.filter((c) => c.institution_id === editing.id)}
+        onCancel={() => setEditing(undefined)}
+        onSaved={onChanged}
+      />
+    )
+  }
   if (partners === undefined) {
     return (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -388,7 +408,7 @@ function ListedInstitutions() {
         <EmptyState
           icon={School}
           title="No institutions listed yet"
-          description="An institution is listed for students once its application is approved."
+          description="Add one with “Add an Institute”, or approve an application."
         />
       ) : (
         <>
@@ -441,6 +461,7 @@ function ListedInstitutions() {
                     courses={coursesFor.get(p.id) ?? p.courses_offered}
                     rating={r ? { avg: r.sum / r.n, n: r.n } : undefined}
                     leads={leads ? (leadsFor.get(p.id) ?? { total: 0, open: 0, enrolled: 0 }) : undefined}
+                    onEdit={() => setEditing(p)}
                   />
                 )
               })}
@@ -545,6 +566,7 @@ function InstitutionsPage() {
   const [listed, setListed] = useState<number>()
   const [pending, setPending] = useState<number>()
   const [stamp, setStamp] = useState(0)
+  const [adding, setAdding] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -560,8 +582,33 @@ function InstitutionsPage() {
       <PageHeader
         eyebrow="Institutions"
         title="Institutions"
-        subtitle="Every institution listed for students, with how students rate them and the leads they bring. Approve an application to list a new one."
+        subtitle="Every training institute listed for students, with how students rate them and the leads they bring. Add one yourself, or approve an application."
+        actions={
+          adding ? undefined : (
+            <Button
+              icon={Plus}
+              onClick={() => {
+                setView('listed')
+                setAdding(true)
+              }}
+            >
+              Add an Institute
+            </Button>
+          )
+        }
       />
+
+      {adding && (
+        <div className="mb-6">
+          <InstitutionForm
+            onCancel={() => setAdding(false)}
+            onSaved={() => {
+              setAdding(false)
+              setStamp((s) => s + 1)
+            }}
+          />
+        </div>
+      )}
 
       <div className="mb-6 inline-flex rounded-xl border border-ink-200 bg-white p-1" role="tablist" aria-label="View">
         {(
@@ -591,7 +638,7 @@ function InstitutionsPage() {
         ))}
       </div>
 
-      {view === 'listed' ? <ListedInstitutions key={stamp} /> : <Applications onDecided={() => setStamp((s) => s + 1)} />}
+      {view === 'listed' ? <ListedInstitutions key={stamp} onChanged={() => setStamp((s) => s + 1)} /> : <Applications onDecided={() => setStamp((s) => s + 1)} />}
     </>
   )
 }
