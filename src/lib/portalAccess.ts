@@ -4,7 +4,10 @@
  * the team works with them directly.
  */
 
-export type PortalRole = 'mentor' | 'wellness' | 'guidance' | 'internships' | 'institutions'
+export type PortalRole = 'college' | 'consultant' | 'internships' | 'mentor' | 'institutions' | 'wellness' | 'guidance'
+
+/** Where a college is: it decides the desk (Study in India or Study abroad). */
+export type PartnerDestination = 'india' | 'abroad'
 
 export interface PortalRoleInfo {
   value: PortalRole
@@ -25,6 +28,45 @@ export interface PortalRoleInfo {
 /** What someone can ask to be. Same keys as the portal's sections. */
 export const PORTAL_ROLES: PortalRoleInfo[] = [
   {
+    value: 'college',
+    label: 'A college or university',
+    short: 'College',
+    blurb: 'Reach students who want to study with you, in India or abroad.',
+    organisation: 'College or university name',
+    introHint: 'The courses you offer, your city and country, and your website.',
+    perks: [
+      'Your courses shown to students looking to study in India or abroad',
+      'The MySkills team handles enquiries and passes on students who are a fit',
+      'One person at MySkills to work with',
+    ],
+  },
+  {
+    value: 'consultant',
+    label: 'An education consultant',
+    short: 'Education consultant',
+    blurb: 'Work with MySkills to help students choose and join the right college.',
+    organisation: 'Consultancy name',
+    introHint: 'The countries and colleges you work with, how long you have done it, and your website.',
+    perks: [
+      'The MySkills team works with you directly',
+      'Students’ enquiries about the colleges you work with reach you through the team',
+      'One person at MySkills to work with',
+    ],
+  },
+  {
+    value: 'internships',
+    label: 'A company offering internships',
+    short: 'Company',
+    blurb: 'Offer internships to students who can show what they’ve done.',
+    organisation: 'Company name',
+    introHint: 'What the company does, the kinds of roles you could offer, and your website.',
+    perks: [
+      'Meet students who have practised real scenarios and earned a score',
+      'See each student’s Global Readiness Score and certificates',
+      'A signed-off internship earns the student points in their score',
+    ],
+  },
+  {
     value: 'mentor',
     label: 'A mentor',
     short: 'Mentor',
@@ -34,6 +76,19 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
       'See a student’s aptitude report before you say yes',
       'Sessions on your schedule; pause new requests any time',
       'Award skill badges and verify projects with your name on them',
+    ],
+  },
+  {
+    value: 'institutions',
+    label: 'A training institute',
+    short: 'Training institute',
+    blurb: 'Be listed for students looking for classroom learning.',
+    organisation: 'Institute name',
+    introHint: 'The courses you run, your city, and your website or Google listing.',
+    perks: [
+      'A verified partner listing that students can find',
+      'Keep track of the students enrolled with you',
+      'Student ratings that build trust with future students',
     ],
   },
   {
@@ -58,32 +113,6 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
       'The MySkills team assigns students to you',
       'See a student’s score, certificates and progress to guide them well',
       'Log each session by date, nothing more',
-    ],
-  },
-  {
-    value: 'internships',
-    label: 'A company offering internships',
-    short: 'Company',
-    blurb: 'Offer internships to students who can show what they’ve done.',
-    organisation: 'Company name',
-    introHint: 'What the company does, the kinds of roles you could offer, and your website.',
-    perks: [
-      'Meet students who have practised real scenarios and earned a score',
-      'See each student’s Global Readiness Score and certificates',
-      'A signed-off internship earns the student points in their score',
-    ],
-  },
-  {
-    value: 'institutions',
-    label: 'A training institution',
-    short: 'Institution',
-    blurb: 'Be listed for students looking for classroom learning.',
-    organisation: 'Institution name',
-    introHint: 'The courses you run, your city, and your website or Google listing.',
-    perks: [
-      'A verified partner listing that students can find',
-      'Keep track of the students enrolled with you',
-      'Student ratings that build trust with future students',
     ],
   },
 ]

@@ -11,7 +11,9 @@ import {
   Compass,
   FileBadge,
   Gauge,
+  Globe,
   GraduationCap,
+  Landmark,
   MapPin,
   Plus,
   ShieldCheck,
@@ -30,6 +32,8 @@ import type { PortalRole } from '@/lib/portalAccess'
 type IconType = ComponentType<{ size?: number; className?: string }>
 
 const ICONS: Record<string, IconType> = {
+  colleges: Landmark,
+  consultants: Globe,
   mentors: GraduationCap,
   institutions: Building2,
   companies: Briefcase,

@@ -7,13 +7,15 @@ import {
   Check,
   CheckCircle2,
   Compass,
+  Globe,
   GraduationCap,
   HeartHandshake,
+  Landmark,
   Loader2,
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import { isPortalRole, PORTAL_ROLES, type PortalRole } from '@/lib/portalAccess'
+import { isPortalRole, PORTAL_ROLES, type PartnerDestination, type PortalRole } from '@/lib/portalAccess'
 import { submitPartnerRequest } from '@/lib/partnerRequests'
 import { errorMessage } from '@/lib/errors'
 import { Input, Textarea } from '@/components/ui'
@@ -21,13 +23,13 @@ import { Input, Textarea } from '@/components/ui'
 /**
  * Partner with MySkills: a request, not an account (Paul, 8 Dec 2026:
  * "Everything is handled by us … They can send us a request to partner with
- * us initially"). A mentor, counsellor, career guide, company or institution
- * says who they are; the MySkills team contacts them and works with them
- * directly. Partners only get a login when the team adds them (Partner logins).
+ * us initially"). The partner says who they are, and the request goes to the
+ * desk that works with them (Paul, 9 Dec: with Study in India and Study abroad,
+ * colleges and education consultants are partners too): a college picks
+ * whether it is in India or abroad, which decides the desk
+ * (docs/supabase-partner-desks.sql).
  *
- * Until the Community portal was retired (9 Dec 2026) this was
- * /community-portal/signup, which still forwards here. `?role=` only presets
- * the choice; nothing personal is ever put in the address.
+ * `?role=` only presets the choice; nothing personal is ever put in the address.
  */
 export const Route = createFileRoute('/partner-with-us')({
   validateSearch: (s: Record<string, unknown>): { role?: PortalRole } => ({
@@ -37,6 +39,8 @@ export const Route = createFileRoute('/partner-with-us')({
 })
 
 const ROLE_ICONS: Record<PortalRole, LucideIcon> = {
+  college: Landmark,
+  consultant: Globe,
   mentor: GraduationCap,
   wellness: HeartHandshake,
   guidance: Compass,
@@ -52,11 +56,17 @@ const NEXT_STEPS = [
   'If it’s a fit, we work with you directly and handle the rest.',
 ]
 
-type Errors = Partial<Record<'role' | 'name' | 'organisation' | 'email' | 'phone', string>>
+const WHERE: { value: PartnerDestination; label: string }[] = [
+  { value: 'india', label: 'In India' },
+  { value: 'abroad', label: 'Outside India' },
+]
+
+type Errors = Partial<Record<'role' | 'destination' | 'name' | 'organisation' | 'email' | 'phone', string>>
 
 function PartnerRequestPage() {
   const preset = Route.useSearch().role
   const [role, setRole] = useState<PortalRole | ''>(preset ?? '')
+  const [destination, setDestination] = useState<PartnerDestination | null>(null)
   const [name, setName] = useState('')
   const [organisation, setOrganisation] = useState('')
   const [email, setEmail] = useState('')
@@ -75,6 +85,7 @@ function PartnerRequestPage() {
     e.preventDefault()
     const next: Errors = {}
     if (!role) next.role = 'Choose how you would like to work with us.'
+    if (role === 'college' && !destination) next.destination = 'Choose where your college is.'
     if (!name.trim()) next.name = 'Enter your name.'
     if (info?.organisation && !organisation.trim()) next.organisation = `Enter the ${info.organisation.toLowerCase()}.`
     if (!EMAIL_RE.test(email.trim())) next.email = 'Enter a valid email address.'
@@ -84,7 +95,7 @@ function PartnerRequestPage() {
     if (Object.keys(next).length > 0 || !role) return
     setBusy(true)
     try {
-      await submitPartnerRequest({ role, name, organisation: info?.organisation ? organisation : '', email, phone, message })
+      await submitPartnerRequest({ role, destination: role === 'college' ? destination : null, name, organisation: info?.organisation ? organisation : '', email, phone, message })
       setSent(true)
       window.scrollTo({ top: 0 })
     } catch (err) {
@@ -109,7 +120,7 @@ function PartnerRequestPage() {
           <p className="mt-3 hidden max-w-md text-sm leading-relaxed text-ink-300 sm:block">
             {info
               ? info.blurb
-              : 'Mentors, counsellors, career guides, companies and institutions work with MySkills to help students who have practised, scored and earned certificates.'}
+              : 'Colleges and universities in India and abroad, education consultants, companies, mentors, training institutes, counsellors and career guides work with MySkills to help students study, intern and grow.'}
           </p>
         </div>
 
@@ -182,6 +193,36 @@ function PartnerRequestPage() {
                 </div>
                 {errors.role && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.role}</p>}
               </fieldset>
+
+              {/* A college's place decides its desk: Study in India or Study abroad. */}
+              {role === 'college' && (
+                <fieldset>
+                  <legend className="mb-2 text-sm font-medium text-ink-800">Where is your college?</legend>
+                  <div className="grid grid-cols-2 gap-2">
+                    {WHERE.map((w) => {
+                      const chosen = destination === w.value
+                      return (
+                        <button
+                          key={w.value}
+                          type="button"
+                          aria-pressed={chosen}
+                          onClick={() => {
+                            setDestination(w.value)
+                            clear('destination')
+                          }}
+                          className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-colors ${
+                            chosen ? 'border-brand-500 bg-brand-50 text-brand-800 ring-2 ring-brand-500/20' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300'
+                          }`}
+                        >
+                          {w.label}
+                          {chosen && <Check size={16} strokeWidth={3} className="shrink-0" />}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {errors.destination && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.destination}</p>}
+                </fieldset>
+              )}
 
               <Input label="Your name" required value={name} onChange={(e) => (setName(e.target.value), clear('name'))} error={errors.name} autoComplete="name" />
               {info?.organisation && (

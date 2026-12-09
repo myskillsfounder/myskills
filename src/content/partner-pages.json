@@ -1,12 +1,12 @@
 {
   "hub": {
     "path": "/community",
-    "seoTitle": "Partner with MySkills — Mentors, Institutes & Internships",
-    "seoDescription": "Mentor students, counsel or guide them, list your training institute, or offer internships. Send a request to partner and the MySkills team works with you directly.",
+    "seoTitle": "Partner with MySkills — Colleges, Consultants, Mentors & Internships",
+    "seoDescription": "List your college in India or abroad, work with us as an education consultant, offer internships, mentor, counsel or guide students. Send a request and the MySkills team works with you directly.",
     "eyebrow": "Partner with MySkills",
     "h1": "Partner with MySkills",
     "h1Accent": "and help students get ready for real work",
-    "intro": "A community of mentors, counsellors, career guides, training institutes and companies, working with students across India who have practised, scored and earned certificates. Send a request; a real person from the MySkills team gets in touch.",
+    "intro": "A community of colleges and universities, education consultants, companies, mentors, training institutes, counsellors and career guides, working with students across India who want to study, intern and grow. Send a request; a real person from the MySkills team gets in touch.",
     "trust": [
       "Free to partner",
       "A real person replies",
@@ -61,6 +61,40 @@
       }
     ],
     "sections": [
+      {
+        "key": "colleges",
+        "anchor": "colleges",
+        "eyebrow": "For colleges and universities",
+        "name": "Colleges & universities",
+        "tagline": "In India or abroad",
+        "title": "Colleges & universities — reach students who want to study with you",
+        "summary": "Students on MySkills plan where to study next, in India and abroad. Tell us about your courses, and the MySkills team helps the students who are a fit to apply.",
+        "bullets": [
+          "Your courses shown to students looking to study in India or abroad",
+          "The MySkills team handles enquiries and passes on students who are a fit",
+          "One person at MySkills to work with"
+        ],
+        "cta": "Partner as a college",
+        "role": "college",
+        "joinCta": "Partner as a college or university"
+      },
+      {
+        "key": "consultants",
+        "anchor": "consultants",
+        "eyebrow": "For education consultants",
+        "name": "Education consultants",
+        "tagline": "Help students join the right college",
+        "title": "Education consultants — help students join the right college",
+        "summary": "If you help students choose and join colleges in India or abroad, work with the MySkills team. We talk through the colleges you work with and how we can help students together.",
+        "bullets": [
+          "The MySkills team works with you directly",
+          "Students' enquiries about the colleges you work with reach you through the team",
+          "One person at MySkills to work with"
+        ],
+        "cta": "Partner as an education consultant",
+        "role": "consultant",
+        "joinCta": "Partner as an education consultant"
+      },
       {
         "key": "mentors",
         "anchor": "mentors",
@@ -145,7 +179,7 @@
     "faqs": [
       {
         "q": "Who can partner with MySkills?",
-        "a": "Mentors who want to guide students, counsellors and career guides who support them, training institutes that teach digital marketing or related career skills, and companies that can offer internships."
+        "a": "Colleges and universities in India and abroad, education consultants who help students join them, companies that can offer internships, mentors, training institutes, and counsellors and career guides who support students."
       },
       {
         "q": "Does it cost anything to apply?",

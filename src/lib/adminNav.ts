@@ -38,6 +38,12 @@ import type { ReviewProgramme } from './mentorReview'
 import type { StaffSection } from './staffAccess'
 import type { InboxKind } from './adminInbox'
 
+/** The partner-request kinds, one per desk (lib/adminInbox.ts PARTNER_KINDS). */
+const PARTNER_KINDS = ['partner-india', 'partner-abroad', 'partner-agents', 'partner-internships', 'partner-mentoring', 'partner-wellness'] as const
+
+/** Who can open Partner requests: every desk (each sees its own), and 'portal-access' (all). */
+export const PARTNER_SECTIONS: StaffSection[] = ['portal-access', 'study-india', 'study-abroad', 'leads', 'agents', 'partner-leads', 'mentors', 'wellness']
+
 export type NavItem = {
   to: string
   /** For a page that serves several items (mentor reviews, one per programme). */
@@ -67,7 +73,8 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/hq', label: 'Dashboard', icon: BarChart3, exact: true, section: 'any' },
       { to: '/hq/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
       // Beside the Inbox: a partner can do nothing until they are verified.
-      { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request'] },
+      // Every desk sees its own partner requests here; 'portal-access' sees them all.
+      { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: PARTNER_SECTIONS, inbox: [...PARTNER_KINDS] },
     ],
   },
   // Who can get in: the internal team.
