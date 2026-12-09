@@ -1,55 +1,60 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { Eye, KeyRound, Users } from 'lucide-react'
+import { KeyRound, Send, Users } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
-import {
-  GRANTED_RESOURCES,
-  LOGS_SESSIONS,
-  RESOURCE_LABEL,
-  fetchAdminCommunityAccess,
-  fetchCommunityUsage,
-  grantCommunityAccess,
-  revokeCommunityAccess,
-  type AdminCommunityAccess,
-  type CommunityResource,
-  type CommunityUsage,
-} from '@/lib/communityPortal'
-import { RequireSection } from '@/components/admin/AdminSectionGate'
+import { fetchCommunityUsage, type CommunityUsage } from '@/lib/communityPortal'
+import { fetchListedMentors, type ListedMentor } from '@/lib/mentors'
 import { fetchPartnerProfiles, type AdminPartnerProfile } from '@/lib/partnerProfile'
+import {
+  ADDABLE_KINDS,
+  PARTNER_DESK,
+  addPartnerLogin,
+  fetchPartnerLogins,
+  removePartnerLogin,
+  type PartnerKind,
+  type PartnerLogin,
+} from '@/lib/partnerDesk'
+import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { Alert, Badge, Button, EmptyState, Input, PageHeader, Skeleton } from '@/components/ui'
 
-// Needs the portal-access section (a full admin has it): this decides who can
-// open which part of the Community portal, and shows which students use what.
-export const Route = createFileRoute('/hq/_layout/community-portal')({
+/**
+ * Partner logins (Paul, 9 Dec 2026): the team gives each partner a login to
+ * their own desk in Headquarters. Nobody signs themselves up. Add the
+ * partner's email here; if they already have an account they can sign in at
+ * once, otherwise they're emailed a link to set up their login (/hq/setup).
+ * See docs/supabase-partner-logins.sql. Needs the portal-access section.
+ */
+export const Route = createFileRoute('/hq/_layout/partner-logins')({
   component: () => (
     <RequireSection section="portal-access">
-      <CommunityPortalAdminPage />
+      <PartnerLoginsPage />
     </RequireSection>
   ),
 })
 
-const logsSessions = (r: CommunityResource) => r !== 'mentors' && LOGS_SESSIONS[r]
+const keyOf = (l: PartnerLogin) => `${l.kind}:${l.user_id ?? ''}:${l.mentor_id ?? ''}:${l.invite_id ?? ''}`
 
-function CommunityPortalAdminPage() {
-  const [access, setAccess] = useState<AdminCommunityAccess[]>([])
+function PartnerLoginsPage() {
+  const [logins, setLogins] = useState<PartnerLogin[]>([])
   const [usage, setUsage] = useState<CommunityUsage[]>([])
-  // What each partner has told us about themselves in the portal.
   const [profiles, setProfiles] = useState<Record<string, AdminPartnerProfile>>({})
+  const [mentors, setMentors] = useState<ListedMentor[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string>()
 
+  const [kind, setKind] = useState<PartnerKind>('internships')
   const [email, setEmail] = useState('')
-  const [resource, setResource] = useState<CommunityResource>('mentors')
+  const [organisation, setOrganisation] = useState('')
+  const [mentorId, setMentorId] = useState('')
   const [busy, setBusy] = useState(false)
   const [formError, setFormError] = useState<string>()
-  // The email that turned out to have no account, so the form can offer the invite.
-  const [noAccount, setNoAccount] = useState<string>()
+  const [done, setDone] = useState<string>()
   const [confirm, setConfirm] = useState<string>()
 
   async function load() {
     try {
-      const [a, u, p] = await Promise.all([fetchAdminCommunityAccess(), fetchCommunityUsage(), fetchPartnerProfiles()])
-      setAccess(a)
+      const [l, u, p] = await Promise.all([fetchPartnerLogins(), fetchCommunityUsage().catch(() => []), fetchPartnerProfiles()])
+      setLogins(l)
       setUsage(u)
       setProfiles(p)
       setError(undefined)
@@ -62,33 +67,46 @@ function CommunityPortalAdminPage() {
 
   useEffect(() => {
     void load()
+    // Choosing a mentor needs the mentor listings (the Mentors section).
+    fetchListedMentors().then(setMentors, () => setMentors(null))
   }, [])
 
-  async function grant() {
+  const needsOrg = kind === 'internships' || kind === 'institutions'
+  const canAdd =
+    /^\S+@\S+\.\S+$/.test(email.trim()) && (kind !== 'mentor' || Boolean(mentorId)) && (!needsOrg || Boolean(organisation.trim()))
+
+  async function add() {
     setBusy(true)
     setFormError(undefined)
-    setNoAccount(undefined)
+    setDone(undefined)
     try {
-      // Only ever the team's overview. A partner's own section comes from being
-      // verified after they ask for it, the same way for everyone.
-      await grantCommunityAccess(email, resource, '', true)
+      const result = await addPartnerLogin({
+        email: email.trim(),
+        kind,
+        organisation: needsOrg ? organisation.trim() : undefined,
+        mentorId: kind === 'mentor' ? mentorId : undefined,
+      })
+      setDone(
+        result === 'active'
+          ? `${email.trim()} already had an account, so their desk is open now. We emailed them to say so.`
+          : `We emailed ${email.trim()} a link to set up their login. Their desk opens the first time they sign in.`,
+      )
       setEmail('')
+      setOrganisation('')
+      setMentorId('')
       await load()
     } catch (e) {
-      const message = errorMessage(e)
-      // Not a dead end: say what to do next, whatever wording the database used.
-      if (/no account uses/i.test(message)) setNoAccount(email.trim())
-      else setFormError(message)
+      setFormError(errorMessage(e))
     } finally {
       setBusy(false)
     }
   }
 
-  async function revoke(a: AdminCommunityAccess) {
+  async function remove(l: PartnerLogin) {
     setBusy(true)
     setFormError(undefined)
     try {
-      await revokeCommunityAccess(a.user_id, a.resource)
+      await removePartnerLogin(l)
       await load()
     } catch (e) {
       setFormError(errorMessage(e))
@@ -98,114 +116,120 @@ function CommunityPortalAdminPage() {
     }
   }
 
-  const canGrant = /^\S+@\S+\.\S+$/.test(email.trim())
+  const unlinked = (mentors ?? []).filter((m) => !m.linked)
 
   return (
     <>
       <PageHeader
         eyebrow="Team & access"
-        title="Portal access & usage"
-        subtitle="Who can open each part of the Community portal, and which students are using which resource. Partners no longer sign up: new ones come in under Partner requests."
+        title="Partner logins"
+        subtitle="Mentors, counsellors, companies and colleges sign in at myskills.org.in/hq/login to their own desk, where they see only their own students. Nobody signs themselves up: add them here."
       />
-
 
       {error && (
         <div className="mb-5">
-          <Alert tone="danger" title="Couldn’t load this page">
+          <Alert tone="danger" title="Couldn’t load partner logins">
             <p>{error}</p>
           </Alert>
         </div>
       )}
 
-
-      {/* Not a partner: the team's own read-only view across a section. */}
-      <section className="card mt-6 p-5 sm:p-6">
+      <section className="card p-5 sm:p-6">
         <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink-900">
-          <Eye size={18} className="text-gold-600" /> Team overview
+          <KeyRound size={18} className="text-brand-600" /> Give a partner a login
         </h2>
-        <p className="mt-1 text-sm text-ink-600">
-          For someone on the MySkills team, not a partner: a read-only view of every student in a section, whoever they
-          are working with. Each section is given separately.
-        </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Input label="Their email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@myskills.org.in" />
           <label className="block text-sm font-medium text-ink-800">
-            Section to oversee
-            <select
-              value={resource}
-              onChange={(e) => setResource(e.target.value as CommunityResource)}
-              className="field mt-1.5 block w-full"
-            >
-              {(['mentors', ...GRANTED_RESOURCES] as CommunityResource[]).map((r) => (
-                <option key={r} value={r}>
-                  {RESOURCE_LABEL[r]}
+            They are
+            <select value={kind} onChange={(e) => setKind(e.target.value as PartnerKind)} className="field mt-1.5 block w-full">
+              {ADDABLE_KINDS.map((k) => (
+                <option key={k} value={k}>
+                  {PARTNER_DESK[k].what}
                 </option>
               ))}
             </select>
           </label>
+          <Input label="Their email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" />
+          {kind === 'mentor' ? (
+            <label className="block text-sm font-medium text-ink-800">
+              Mentor listing
+              <select value={mentorId} onChange={(e) => setMentorId(e.target.value)} className="field mt-1.5 block w-full" disabled={!mentors}>
+                <option value="">{mentors ? (unlinked.length ? 'Choose…' : 'Every listing has a login') : 'Needs the Mentors section'}</option>
+                {unlinked.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.full_name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : needsOrg ? (
+            <Input
+              label={kind === 'internships' ? 'Company' : 'College or institute'}
+              value={organisation}
+              onChange={(e) => setOrganisation(e.target.value)}
+            />
+          ) : (
+            <div className="hidden lg:block" />
+          )}
           <div className="flex items-end">
-            <Button icon={Eye} disabled={busy || !canGrant} onClick={() => void grant()}>
-              {busy ? 'Saving…' : 'Give overview'}
+            <Button icon={Send} disabled={busy || !canAdd} onClick={() => void add()}>
+              {busy ? 'Adding…' : 'Add and email them'}
             </Button>
           </div>
         </div>
-        {noAccount && (
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-            {noAccount} doesn’t have an account yet. A team member needs one first; then give the overview again.
-          </p>
-        )}
+        {done && <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{done}</p>}
         {formError && <p className="mt-3 text-sm text-red-700">{formError}</p>}
       </section>
 
       <section className="mt-6">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Who has access</h2>
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Partners with a login</h2>
         {loading ? (
           <Skeleton className="mt-3 h-32 w-full" />
-        ) : access.length === 0 ? (
+        ) : logins.length === 0 ? (
           <div className="mt-3">
-            <EmptyState icon={KeyRound} title="Nobody yet" description="Counsellors, career guides, companies and institutions you verify appear here." />
+            <EmptyState icon={KeyRound} title="No partner logins yet" description="Partners you add appear here, with whether they have set up their login." />
           </div>
         ) : (
           <div className="card mt-3 overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="border-b border-ink-200 text-xs uppercase tracking-wide text-ink-500">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Person</th>
-                  <th className="px-4 py-3 font-semibold">Resource</th>
+                  <th className="px-4 py-3 font-semibold">Partner</th>
+                  <th className="px-4 py-3 font-semibold">Desk</th>
+                  <th className="px-4 py-3 font-semibold">Login</th>
                   <th className="px-4 py-3 font-semibold">Students now</th>
-                  <th className="px-4 py-3 font-semibold">Sessions logged</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
-                {access.map((a) => {
-                  const key = `${a.user_id}:${a.resource}`
-                  const prof = profiles[a.user_id]
+                {logins.map((l) => {
+                  const key = keyOf(l)
+                  const prof = l.user_id ? profiles[l.user_id] : undefined
+                  const look = PARTNER_DESK[l.kind]
                   return (
                     <tr key={key}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-ink-900">{prof?.display_name || a.organisation || a.full_name || '—'}</p>
-                        {prof?.title && <p className="text-xs font-medium text-brand-700">{prof.title}</p>}
+                        <p className="font-medium text-ink-900">{prof?.display_name || l.organisation || l.full_name || l.email}</p>
                         <p className="text-xs text-ink-500">
-                          {a.email}
-                          {prof?.contact_name ? ` · ${prof.contact_name}` : ''}
+                          {l.email}
                           {prof?.phone ? ` · ${prof.phone}` : ''}
                           {prof?.city ? ` · ${prof.city}` : ''}
                         </p>
-                        {/* A partner (not the team's overview) who hasn't filled theirs in yet. */}
-                        {!prof && !a.sees_all && <p className="text-xs text-amber-700">Profile not filled in yet</p>}
                       </td>
                       <td className="px-4 py-3">
-                        <Badge tone="brand">{RESOURCE_LABEL[a.resource]}</Badge>
-                        {a.sees_all && <span className="ml-2 text-xs font-medium text-ink-500">sees everything</span>}
+                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${look.tint}`}>
+                          <look.icon size={12} /> {look.name}
+                        </span>
                       </td>
-                      <td className="px-4 py-3 tabular-nums text-ink-800">{a.sees_all ? '—' : a.active}</td>
-                      <td className="px-4 py-3 tabular-nums text-ink-800">{logsSessions(a.resource) && !a.sees_all ? a.sessions : '—'}</td>
+                      <td className="px-4 py-3">
+                        {l.status === 'active' ? <Badge tone="success">Set up</Badge> : <Badge tone="warning">Waiting for them</Badge>}
+                      </td>
+                      <td className="px-4 py-3 tabular-nums text-ink-800">{l.status === 'active' ? l.active : '—'}</td>
                       <td className="px-4 py-3 text-right">
                         {confirm === key ? (
                           <span className="inline-flex items-center gap-2 text-xs text-ink-700">
-                            Remove access?
-                            <button type="button" disabled={busy} onClick={() => void revoke(a)} className="font-semibold text-red-700 hover:underline">
+                            {l.status === 'waiting' ? 'Withdraw?' : 'Close their desk?'}
+                            <button type="button" disabled={busy} onClick={() => void remove(l)} className="font-semibold text-red-700 hover:underline">
                               Yes
                             </button>
                             <button type="button" onClick={() => setConfirm(undefined)} className="font-medium text-ink-500 hover:underline">
@@ -214,7 +238,7 @@ function CommunityPortalAdminPage() {
                           </span>
                         ) : (
                           <button type="button" onClick={() => setConfirm(key)} className="text-xs font-semibold text-ink-600 hover:text-red-700">
-                            Remove
+                            {l.status === 'waiting' ? 'Withdraw' : 'Remove'}
                           </button>
                         )}
                       </td>
@@ -232,7 +256,7 @@ function CommunityPortalAdminPage() {
           What students are using
         </h2>
         <p className="mt-1 text-sm text-ink-600">
-          One row per student using at least one Community resource. Counselling and guidance show only whether it is
+          One row per student working with at least one partner. Counselling and guidance show only whether it is
           under way and how many sessions were logged — never what was discussed.
         </p>
         {loading ? (

@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
+import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
 import { AuthError, signIn } from '@/lib/auth'
 import { requireGuestForStaff } from '@/lib/guards'
 import { TextField } from '@/components/auth/TextField'
 import { Button } from '@/components/ui'
 
 /**
- * A dedicated sign-in page for /admin — deliberately not the main site's
- * /login. Staff accounts (created directly in Supabase, see
- * docs/supabase-staff-permissions.sql) never need the student sign-up flow,
- * Google OAuth, or the onboarding wizard; this page only does email +
- * password and lands straight on /admin.
+ * Headquarters' own sign-in, deliberately not the main site's /login: for the
+ * team (their @myskills.org.in accounts) and for partners (a login the team
+ * added, set up at /hq/setup). Neither needs the student sign-up, Google
+ * OAuth or onboarding; this page only does email + password. /hq then sends
+ * each person to their desk: a team desk, or a partner's own.
  */
 export const Route = createFileRoute('/hq/login')({
   beforeLoad: requireGuestForStaff,
@@ -60,7 +60,7 @@ function AdminLoginPage() {
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="font-display text-2xl font-semibold tracking-tight text-ink-900">MySkills</span>
           <h1 className="mt-3 font-display text-xl font-semibold text-ink-900">Headquarters sign in</h1>
-          <p className="mt-1 text-sm text-ink-600">Sign in to the MySkills staff area.</p>
+          <p className="mt-1 text-sm text-ink-600">For the MySkills team and our partners.</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="card space-y-4 p-6 shadow-sm">
@@ -89,6 +89,20 @@ function AdminLoginPage() {
             {submitting ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
+
+        <div className="mt-6 space-y-2 text-center text-sm text-ink-600">
+          <p>
+            <Link to="/forgot-password" className="font-semibold text-brand-700 hover:text-brand-800">
+              Forgot your password?
+            </Link>
+          </p>
+          <p>
+            A partner signing in for the first time?{' '}
+            <Link to="/hq/setup" className="font-semibold text-brand-700 hover:text-brand-800">
+              Set up your login
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   )

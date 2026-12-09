@@ -84,7 +84,7 @@ export function StudentRecord({ studentId }: { studentId: string }) {
 
   const back = (
     <Link
-      to="/community-portal"
+      to="/hq/partner"
       className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-ink-900"
     >
       <ArrowLeft size={16} /> Back to Home

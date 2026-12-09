@@ -36,24 +36,25 @@ const onboardingPath = (): '/onboarding' => '/onboarding'
 type Session = NonNullable<Awaited<ReturnType<typeof currentSession>>>
 
 /**
- * An account made through the Community portal's sign-up (a mentor, counsellor,
- * career guide, company or institution), which has never done the student
- * onboarding. It belongs in the portal: wherever it lands in the student app
- * (the confirm link sent to the site's address, the student sign-in, a link
- * to /community), it is taken there, never to "find your starting point".
+ * A partner's login (a mentor, counsellor, company or college), set up at
+ * /hq/setup, or made through the old Community portal sign-up, which has never
+ * done the student onboarding. It belongs on their partner desk: wherever it
+ * lands in the student app (the confirm link, the student sign-in, a link to
+ * /community), it is taken there, never to "find your starting point".
  */
 const isPartnerAccount = (s: Session) =>
-  s.user.user_metadata?.onboarded !== true && Boolean(s.user.user_metadata?.portal_request)
+  s.user.user_metadata?.onboarded !== true &&
+  Boolean(s.user.user_metadata?.portal_request || s.user.user_metadata?.partner_login)
 
-/** Where a signed-in account that hasn't onboarded is sent: the portal for a partner, onboarding for a student. */
-const notOnboardedPath = (s: Session): '/community-portal' | '/onboarding' =>
-  isPartnerAccount(s) ? '/community-portal' : onboardingPath()
+/** Where a signed-in account that hasn't onboarded is sent: the desk for a partner, onboarding for a student. */
+const notOnboardedPath = (s: Session): '/hq/partner' | '/onboarding' =>
+  isPartnerAccount(s) ? '/hq/partner' : onboardingPath()
 
 /** Signed-in required (/onboarding). */
 export async function requireSession(): Promise<void> {
   const session = await currentSession()
   if (!session) throw redirect({ to: '/login' })
-  if (isPartnerAccount(session)) throw redirect({ to: '/community-portal' })
+  if (isPartnerAccount(session)) throw redirect({ to: '/hq/partner' })
 }
 
 /** Where signing in lands (lib/device.ts), and the LaunchPad's old address,
@@ -133,7 +134,7 @@ export async function glimpseOrOnboarded(ctx?: GuardContext): Promise<{ guest: b
  */
 export async function requirePhoneWelcome(): Promise<void> {
   const session = await currentSession()
-  if (session && isPartnerAccount(session)) throw redirect({ to: '/community-portal' })
+  if (session && isPartnerAccount(session)) throw redirect({ to: '/hq/partner' })
   if (!isPhone()) throw redirect({ to: session ? homePath() : '/' })
   if (session) throw redirect({ to: session.user.user_metadata?.onboarded === true ? homePath() : onboardingPath() })
 }
@@ -148,7 +149,7 @@ export async function requirePhoneWelcome(): Promise<void> {
 export async function homeEntry(): Promise<void> {
   // A partner's confirm link can land here (the site's own address): on into the portal.
   const session = await currentSession()
-  if (session && isPartnerAccount(session)) throw redirect({ to: '/community-portal' })
+  if (session && isPartnerAccount(session)) throw redirect({ to: '/hq/partner' })
   if (isPhone()) throw redirect({ to: session ? homePath() : '/welcome' })
   if (!session && siteMode() === 'ai' && !isBot()) throw redirect({ to: '/start' })
 }
@@ -186,19 +187,4 @@ export async function requireStaffSession(): Promise<void> {
  *  /hq itself decides which sections, if any, they actually see. */
 export async function requireGuestForStaff(): Promise<void> {
   if (await currentSession()) throw redirect({ to: '/hq' })
-}
-
-/**
- * The mentor portal (/community-portal) is its own sign-in, like /admin: a mentor
- * never needs the student sign-up, Google OAuth or onboarding wizard. Whether
- * the signed-in account is actually a linked mentor is decided by the portal
- * itself, which shows a clear message if it isn't.
- */
-export async function requireMentorSession(): Promise<void> {
-  if (!(await currentSession())) throw redirect({ to: '/community-portal/login' })
-}
-
-/** Guest-only for /community-portal/login: someone already signed in goes straight in. */
-export async function requireGuestForMentor(): Promise<void> {
-  if (await currentSession()) throw redirect({ to: '/community-portal' })
 }

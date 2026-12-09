@@ -18,7 +18,7 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
   {
     label: 'Team & access',
     sections: [
-      { id: 'portal-access', label: 'Portal access & usage', opens: 'Verifying partners and giving them Community portal access' },
+      { id: 'portal-access', label: 'Partner logins', opens: 'Partner requests, and giving partners a login to their desk' },
     ],
   },
   {

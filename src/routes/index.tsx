@@ -118,7 +118,7 @@ function HomePage() {
                   student would only reach the portal's "no access" page. */}
               {!signedIn && (
                 <Link
-                  to="/community-portal/signup"
+                  to="/partner-with-us"
                   onClick={() => trackEvent('home_cta', { cta: 'partner', place: 'hero' })}
                   className={`${secondaryCta} h-14 px-8 text-lg`}
                 >

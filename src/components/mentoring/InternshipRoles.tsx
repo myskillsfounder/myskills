@@ -228,7 +228,7 @@ export function ApplicantRow({
           <p className="font-display text-base font-semibold text-ink-900">
             {canOpen ? (
               <Link
-                to="/community-portal/student/$id"
+                to="/hq/partner/student/$id"
                 params={{ id: a.student_id }}
                 className="hover:text-brand-700 hover:underline"
               >

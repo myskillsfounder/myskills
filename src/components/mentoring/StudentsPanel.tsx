@@ -349,7 +349,7 @@ function StudentCard({ m, onDone }: { m: MentorSideMatch; onDone: () => void }) 
           <Avatar name={m.student_name || m.student_email} size={40} />
           <div className="min-w-0">
             <h3 className="truncate font-display text-lg font-semibold text-ink-900">
-              <Link to="/community-portal/student/$id" params={{ id: m.student_id }} className="hover:text-brand-700 hover:underline">
+              <Link to="/hq/partner/student/$id" params={{ id: m.student_id }} className="hover:text-brand-700 hover:underline">
                 {m.student_name || 'Student'}
               </Link>
             </h3>
