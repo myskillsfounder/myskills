@@ -48,7 +48,7 @@ export type NavItem = {
   exact?: boolean
   /** 'any' = every staff member (the Inbox lists only what their sections allow);
    *  null = full admins only. */
-  section: StaffSection | null | 'any'
+  section: StaffSection | StaffSection[] | null | 'any'
   /** Hidden from anyone who also has this section (it has a fuller page at the same address). */
   hideWith?: StaffSection
   /** The Inbox items this page deals with, so the Dashboard can say what waits where. */
@@ -119,7 +119,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Admissions',
     items: [
       { to: '/admin/cr-leads', label: 'Programme leads', icon: Users, section: 'leads', inbox: ['cr-lead'] },
-      { to: '/admin/study-abroad', label: 'Study abroad', icon: Plane, section: 'leads' },
+      { to: '/admin/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'] },
     ],
   },
   // Internships end to end, under one section: every company however it came,
@@ -181,7 +181,7 @@ export function visibleGroups(isAdmin: boolean, sections: StaffSection[]) {
           ? true
           : t.section === null
             ? isAdmin
-            : isAdmin || sections.includes(t.section),
+            : isAdmin || (Array.isArray(t.section) ? t.section : [t.section]).some((s) => sections.includes(s)),
     ),
   })).filter((g) => g.items.length > 0)
 }

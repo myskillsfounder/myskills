@@ -37,6 +37,9 @@ export const STAFF_SECTIONS = [
   // their own. Linking an agent's login grants it.
   'agents',
   'agent-listings',
+  // Study abroad on its own, for the Study abroad desk (docs/supabase-team-desks.sql).
+  // 'leads' still opens it too, as it always has.
+  'study-abroad',
 ] as const
 
 export type StaffSection = (typeof STAFF_SECTIONS)[number]

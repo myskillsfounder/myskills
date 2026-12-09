@@ -24,10 +24,11 @@ import { Alert, Badge, Button, EmptyState, PageHeader, Skeleton } from '@/compon
 
 // Admissions: study-abroad programmes by country, and the students applying
 // (docs/supabase-study-abroad.sql). The 'leads' section, as Global
-// Leadership leads.
+// Leadership leads, or 'study-abroad' for the Study abroad desk alone
+// (docs/supabase-team-desks.sql).
 export const Route = createFileRoute('/admin/_layout/study-abroad')({
   component: () => (
-    <RequireSection section="leads">
+    <RequireSection section={['leads', 'study-abroad']}>
       <StudyAbroadAdmin />
     </RequireSection>
   ),
