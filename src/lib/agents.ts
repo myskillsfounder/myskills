@@ -14,6 +14,24 @@ function fail(error: { message?: string; code?: string }): never {
 
 export type ListingKind = 'institution' | 'product'
 
+/** Where an institution is; it decides which desk follows up its enquiries
+ *  (docs/supabase-enquiry-routing.sql). Products have none. */
+export type Destination = 'india' | 'abroad'
+
+export const DESTINATION_LABEL: Record<Destination, string> = {
+  india: 'In India',
+  abroad: 'Abroad',
+}
+
+/** Who follows up an enquiry. */
+export type EnquiryDesk = 'agents' | 'study-india' | 'study-abroad'
+
+export const DESK_LABEL: Record<EnquiryDesk, string> = {
+  agents: 'Agent',
+  'study-india': 'Study in India desk',
+  'study-abroad': 'Study abroad desk',
+}
+
 export const KIND_LABEL: Record<ListingKind, { one: string; many: string }> = {
   institution: { one: 'Institution', many: 'Institutions' },
   product: { one: 'Product', many: 'Products' },
@@ -126,6 +144,8 @@ export async function saveAgent(id: string | null, d: AgentDraft): Promise<strin
 
 export interface AdminListing extends Listing {
   agent_id: string
+  /** Null for products, and until docs/supabase-enquiry-routing.sql is run. */
+  destination?: Destination | null
   published: boolean
   created_at: string
 }
@@ -138,6 +158,8 @@ export async function fetchAgentListings(agentId: string): Promise<AdminListing[
 
 export interface ListingDraft {
   kind: ListingKind
+  /** Institutions only. */
+  destination: Destination | null
   title: string
   provider: string
   category: string
@@ -155,6 +177,7 @@ export interface ListingDraft {
 export const SUMMARY_MAX = 240
 
 export function listingProblem(d: ListingDraft): string | null {
+  if (d.kind === 'institution' && !d.destination) return 'Choose whether the institution is in India or abroad.'
   if (d.title.trim().length < 2) return 'Enter the name.'
   const s = d.summary.trim().length
   if (s < 10) return 'Write a short description (at least 10 characters).'
@@ -184,6 +207,7 @@ export async function saveListing(id: string | null, agentId: string, d: Listing
     p_link: d.link,
     p_image: d.image_url,
     p_published: d.published,
+    p_destination: d.kind === 'institution' ? d.destination : null,
   })
   if (error) teamFail(error)
   return data as string
@@ -209,6 +233,8 @@ export interface Enquiry {
   listing_id: string | null
   listing_title: string
   listing_kind: ListingKind
+  /** Who follows it up; 'agents' until docs/supabase-enquiry-routing.sql is run. */
+  desk?: EnquiryDesk
   agent_id: string | null
   agent_name: string | null
   agent_phone: string | null

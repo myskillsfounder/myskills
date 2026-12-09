@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Building2, ChevronDown, Eye, EyeOff, Mail, MapPin, Package, Pencil, Phone, Plus, Store, Trash2 } from 'lucide-react'
+import { Building2, ChevronDown, Eye, EyeOff, Landmark, Mail, MapPin, Package, Pencil, Phone, Plane, Plus, Store, Trash2 } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   deleteListing,
+  DESK_LABEL,
+  DESTINATION_LABEL,
   ENQUIRY_STATUS,
   fetchAgentListings,
   KIND_LABEL,
@@ -14,6 +16,7 @@ import {
   type AdminListing,
   type Agent,
   type AgentDraft,
+  type Destination,
   type Enquiry,
   type EnquiryStatus,
   type ListingDraft,
@@ -117,6 +120,7 @@ export function AgentForm({ agent, onSaved, onCancel }: { agent?: Agent; onSaved
 
 const draftOf = (kind: ListingKind, l?: AdminListing): ListingDraft => ({
   kind: l?.kind ?? kind,
+  destination: l?.destination ?? null,
   title: l?.title ?? '',
   provider: l?.provider ?? '',
   category: l?.category ?? '',
@@ -173,6 +177,25 @@ function ListingForm({
           </Chip>
         ))}
       </div>
+      {inst && (
+        <div>
+          <p className="text-sm font-medium text-ink-800">Where is it?</p>
+          <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Where is it?">
+            {(['india', 'abroad'] as const satisfies readonly Destination[]).map((x) => (
+              <Chip key={x} active={d.destination === x} icon={x === 'india' ? Landmark : Plane} onClick={() => setD((v) => ({ ...v, destination: x }))}>
+                {DESTINATION_LABEL[x]}
+              </Chip>
+            ))}
+          </div>
+          <p className="mt-1.5 text-xs text-ink-500">
+            {d.destination === 'india'
+              ? 'Students’ enquiries go to the Study in India desk.'
+              : d.destination === 'abroad'
+                ? 'Students’ enquiries go to the Study abroad desk.'
+                : 'This decides which desk follows up students’ enquiries.'}
+          </p>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label={inst ? 'Institution name' : 'Product name'} value={d.title} onChange={set('title')} maxLength={140} />
         <Input
@@ -269,6 +292,11 @@ function ListingRow({ l, onEdit, onChanged }: { l: AdminListing; onEdit: () => v
           <Badge tone="brand" icon={l.kind === 'institution' ? Building2 : Package}>
             {KIND_LABEL[l.kind].one}
           </Badge>
+          {l.kind === 'institution' && l.destination && (
+            <Badge tone="neutral" icon={l.destination === 'india' ? Landmark : Plane}>
+              {DESTINATION_LABEL[l.destination]}
+            </Badge>
+          )}
           {l.published ? (
             <Badge tone="success" icon={Eye}>
               Shown
@@ -487,7 +515,14 @@ export function EnquiryCard({ e, onSaved }: { e: Enquiry; onSaved: () => void })
             {day(e.created_at)}
           </p>
         </div>
-        <Badge tone={ENQUIRY_STATUS[e.status].tone}>{ENQUIRY_STATUS[e.status].label}</Badge>
+        <span className="flex flex-wrap items-center gap-1.5">
+          {e.desk && e.desk !== 'agents' && (
+            <Badge tone="neutral" icon={e.desk === 'study-india' ? Landmark : Plane}>
+              {DESK_LABEL[e.desk]}
+            </Badge>
+          )}
+          <Badge tone={ENQUIRY_STATUS[e.status].tone}>{ENQUIRY_STATUS[e.status].label}</Badge>
+        </span>
       </div>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         <a href={`mailto:${e.email}`} className="inline-flex items-center gap-1.5 text-brand-700 hover:underline">
