@@ -17,7 +17,7 @@ import { useInboxItems } from '@/lib/adminInbox'
 import { requireStaffSession } from '@/lib/guards'
 import { StaffAccessContext, useStaffAccess, type StaffSection } from '@/lib/staffAccess'
 import { ADMIN_GROUPS as GROUPS, visibleGroups, type NavItem } from '@/lib/adminNav'
-import { DESKS, deskHome, deskItems, deskOfPath, homeDesk, isChief, myDesks, rememberDesk, type Desk } from '@/lib/desks'
+import { DESKS, deskHome, deskItems, deskOfPath, homeDesk, isChief, myDesks, rememberDesk, superAdminGroups, type Desk } from '@/lib/desks'
 import { EmptyState, Skeleton } from '@/components/ui'
 
 /**
@@ -292,7 +292,7 @@ function AdminLayout() {
     <StaffAccessContext.Provider value={access}>
       <StaffShell isAdmin={isAdmin} desk={desk} chief={chief}>
         <div className="lg:flex lg:gap-8">
-          <AdminNav groups={desk ? deskGroups(desk, desks, isAdmin, sections) : visibleGroups(isAdmin, sections)} />
+          <AdminNav groups={desk ? deskGroups(desk, desks, isAdmin, sections) : chief ? superAdminGroups() : visibleGroups(isAdmin, sections)} />
           <div className="min-w-0 flex-1">
             <Outlet />
           </div>

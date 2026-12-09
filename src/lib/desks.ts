@@ -48,11 +48,11 @@ export const DESKS: Desk[] = [
   {
     id: 'study-abroad',
     name: 'Study abroad',
-    purpose: 'Programmes to study in another country, the students applying, and enquiries about colleges abroad.',
+    purpose: 'Programmes to study in another country, the students applying, enquiries about colleges abroad, and programme leads.',
     icon: Plane,
     bar: 'bg-[#86198f]',
     tint: 'bg-fuchsia-50 text-fuchsia-800',
-    pages: ['/hq/study-abroad', PARTNERS],
+    pages: ['/hq/study-abroad', '/hq/cr-leads', PARTNERS],
     partnerKind: 'partner-abroad',
   },
   {
@@ -158,4 +158,27 @@ export function rememberDesk(id: DeskId) {
 export function homeDesk(desks: Desk[]): Desk | undefined {
   const last = lastDesk()
   return desks.find((d) => d.id === last) ?? desks[0]
+}
+
+/**
+ * The super admin's menu (Paul, 10 Dec 2026): six areas. Desk work is reached
+ * through each desk's home; everything else that isn't one desk's is here.
+ */
+export function superAdminGroups(): { label: string; items: NavItem[] }[] {
+  const all = ADMIN_GROUPS.flatMap((g) => g.items)
+  const pick = (...tos: string[]) => tos.flatMap((to) => all.filter((t) => t.to === to && !t.hideWith).slice(0, 1))
+  return [
+    { label: 'Dashboard, Inbox & Requests', items: pick('/hq', '/hq/inbox', PARTNERS) },
+    { label: 'Team & Roles', items: pick('/hq/team', '/hq/activity') },
+    {
+      label: 'Partner desks',
+      items: DESKS.map((d) => ({ to: deskHome(d), label: d.name, icon: d.icon, exact: true, section: 'any' as const, inbox: deskInboxKinds(d) })),
+    },
+    { label: 'Students', items: pick('/hq/users', '/hq/verification', '/hq/aptitude', '/hq/practice', '/hq/foundation', '/hq/certificates') },
+    {
+      label: 'Workbook & AI agents',
+      items: pick('/hq/programmes', '/hq/mentor-reviews', '/hq/modules', '/hq/live-sessions', '/hq/question-health', '/hq/ai-agents', '/hq/agent-work'),
+    },
+    { label: 'Blog & feedback', items: pick('/hq/blog', '/hq/feedback') },
+  ]
 }
