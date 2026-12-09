@@ -3,6 +3,7 @@ import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
 import { AuthError, signIn } from '@/lib/auth'
 import { requireGuestForStaff } from '@/lib/guards'
 import { TextField } from '@/components/auth/TextField'
+import { ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui'
 
 /**
@@ -54,49 +55,64 @@ function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ink-50 px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 flex flex-col items-center text-center">
-          <span className="font-display text-2xl font-semibold tracking-tight text-ink-900">MySkills</span>
-          <h1 className="mt-3 font-display text-xl font-semibold text-ink-900">Headquarters sign in</h1>
-          <p className="mt-1 text-sm text-ink-600">Sign in to the MySkills team area.</p>
-        </div>
+    <div className="flex min-h-screen flex-col bg-ink-50">
+      <header className="mx-auto flex w-full max-w-6xl items-center gap-2.5 px-6 py-5">
+        <span className="font-display text-xl font-semibold tracking-tight text-ink-900">MySkills</span>
+        <span className="rounded-full bg-ink-900 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">Headquarters</span>
+      </header>
 
-        <form onSubmit={handleSubmit} noValidate className="card space-y-4 p-6 shadow-sm">
-          <TextField
-            label="Email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={errors.email}
-          />
-          <TextField
-            label="Password"
-            passwordToggle
-            autoComplete="current-password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            error={errors.password}
-          />
+      <main className="flex flex-1 items-center justify-center px-4 pb-16 pt-4">
+        <div className="w-full max-w-md">
+          <section className="card p-8 shadow-e2 sm:p-10">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <ShieldCheck size={22} />
+            </span>
+            <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink-900">Sign in to Headquarters</h1>
+            <p className="mt-2 text-sm leading-relaxed text-ink-600">For the MySkills team. Use your @myskills.org.in email.</p>
 
-          {formError && <p className="text-sm text-red-500">{formError}</p>}
+            <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+              <TextField
+                label="Work email"
+                type="email"
+                autoComplete="email"
+                placeholder="name@myskills.org.in"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                error={errors.email}
+              />
+              <div>
+                <TextField
+                  label="Password"
+                  passwordToggle
+                  autoComplete="current-password"
+                  placeholder="Your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  error={errors.password}
+                />
+                <div className="mt-2 text-right">
+                  <Link to="/forgot-password" className="text-sm font-medium text-brand-700 hover:text-brand-800">
+                    Forgot your password?
+                  </Link>
+                </div>
+              </div>
 
-          <Button type="submit" disabled={submitting} size="lg" full>
-            {submitting ? 'Signing in…' : 'Sign in'}
-          </Button>
-        </form>
+              {formError && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{formError}</p>}
 
-        <div className="mt-6 space-y-2 text-center text-sm text-ink-600">
-          <p>
-            <Link to="/forgot-password" className="font-semibold text-brand-700 hover:text-brand-800">
-              Forgot your password?
+              <Button type="submit" disabled={submitting} size="lg" full>
+                {submitting ? 'Signing in…' : 'Sign in'}
+              </Button>
+            </form>
+          </section>
+
+          <p className="mt-6 text-center text-sm text-ink-500">
+            Not on the MySkills team?{' '}
+            <Link to="/" className="font-medium text-ink-700 hover:text-ink-900">
+              Go to myskills.org.in
             </Link>
           </p>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
