@@ -6,11 +6,10 @@ import { TextField } from '@/components/auth/TextField'
 import { Button } from '@/components/ui'
 
 /**
- * Headquarters' own sign-in, deliberately not the main site's /login: for the
- * team (their @myskills.org.in accounts) and for partners (a login the team
- * added, set up at /hq/setup). Neither needs the student sign-up, Google
- * OAuth or onboarding; this page only does email + password. /hq then sends
- * each person to their desk: a team desk, or a partner's own.
+ * Headquarters' own sign-in, deliberately not the main site's /login: the
+ * team's accounts never need the student sign-up, Google OAuth or
+ * onboarding. This page only does email + password; /hq then sends each
+ * person to their desk.
  */
 export const Route = createFileRoute('/hq/login')({
   beforeLoad: requireGuestForStaff,
@@ -60,7 +59,7 @@ function AdminLoginPage() {
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="font-display text-2xl font-semibold tracking-tight text-ink-900">MySkills</span>
           <h1 className="mt-3 font-display text-xl font-semibold text-ink-900">Headquarters sign in</h1>
-          <p className="mt-1 text-sm text-ink-600">For the MySkills team and our partners.</p>
+          <p className="mt-1 text-sm text-ink-600">Sign in to the MySkills team area.</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="card space-y-4 p-6 shadow-sm">
@@ -94,12 +93,6 @@ function AdminLoginPage() {
           <p>
             <Link to="/forgot-password" className="font-semibold text-brand-700 hover:text-brand-800">
               Forgot your password?
-            </Link>
-          </p>
-          <p>
-            A partner signing in for the first time?{' '}
-            <Link to="/hq/setup" className="font-semibold text-brand-700 hover:text-brand-800">
-              Set up your login
             </Link>
           </p>
         </div>

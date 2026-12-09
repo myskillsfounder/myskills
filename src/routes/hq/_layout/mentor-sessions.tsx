@@ -186,7 +186,6 @@ function MatchCard({ m, onChanged }: { m: TeamMatch; onChanged: () => void }) {
         </div>
         <div className="flex flex-wrap items-center justify-end gap-1.5">
           {m.status === 'requested' ? <Badge tone="warning">Waiting for an answer</Badge> : <Badge tone="success">Working together</Badge>}
-          {m.mentor_has_account && <Badge tone="neutral">Mentor can also answer in the portal</Badge>}
         </div>
       </div>
       <p className="mt-2 text-xs text-ink-500">

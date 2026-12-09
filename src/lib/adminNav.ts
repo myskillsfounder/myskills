@@ -22,7 +22,6 @@ import {
   GraduationCap,
   HeartHandshake,
   Inbox,
-  KeyRound,
   Landmark,
   Layers,
   MessageSquare,
@@ -69,15 +68,14 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/hq', label: 'Dashboard', icon: BarChart3, exact: true, section: 'any' },
       { to: '/hq/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
       // Beside the Inbox: a partner can do nothing until they are verified.
-      { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request', 'portal-request'] },
+      { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request'] },
     ],
   },
-  // Who can get in: the internal team, and partners (each to their own desk).
+  // Who can get in: the internal team.
   {
     label: 'Team & access',
     items: [
       { to: '/hq/team', label: 'Team & roles', icon: UserCog, section: null },
-      { to: '/hq/partner-logins', label: 'Partner logins', icon: KeyRound, section: 'portal-access' },
       { to: '/hq/activity', label: 'Activity log', icon: History, section: null },
       { to: '/hq/ai-agents', label: 'AI agents', icon: Bot, section: null },
     ],

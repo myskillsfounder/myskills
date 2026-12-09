@@ -63,7 +63,7 @@ function RequestCard({ r, onSaved }: { r: PartnerRequest; onSaved: () => void })
           </p>
           <p className="mt-0.5 text-sm text-ink-600">
             {roleName(r.role)} · {day(r.created_at)}
-            {r.source !== 'form' && <span className="text-ink-500"> · from a portal sign-up</span>}
+            {r.source !== 'form' && <span className="text-ink-500"> · from the old sign-up</span>}
           </p>
         </div>
         <Badge tone={PARTNER_STATUS[r.status].tone}>{PARTNER_STATUS[r.status].label}</Badge>

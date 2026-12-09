@@ -33,28 +33,11 @@ export async function requireGuest(): Promise<void> {
  *  too: /onboarding asks nothing now, it sets the account up and goes on. */
 const onboardingPath = (): '/onboarding' => '/onboarding'
 
-type Session = NonNullable<Awaited<ReturnType<typeof currentSession>>>
-
-/**
- * A partner's login (a mentor, counsellor, company or college), set up at
- * /hq/setup, or made through the old Community portal sign-up, which has never
- * done the student onboarding. It belongs on their partner desk: wherever it
- * lands in the student app (the confirm link, the student sign-in, a link to
- * /community), it is taken there, never to "find your starting point".
- */
-const isPartnerAccount = (s: Session) =>
-  s.user.user_metadata?.onboarded !== true &&
-  Boolean(s.user.user_metadata?.portal_request || s.user.user_metadata?.partner_login)
-
-/** Where a signed-in account that hasn't onboarded is sent: the desk for a partner, onboarding for a student. */
-const notOnboardedPath = (s: Session): '/hq/partner' | '/onboarding' =>
-  isPartnerAccount(s) ? '/hq/partner' : onboardingPath()
 
 /** Signed-in required (/onboarding). */
 export async function requireSession(): Promise<void> {
   const session = await currentSession()
   if (!session) throw redirect({ to: '/login' })
-  if (isPartnerAccount(session)) throw redirect({ to: '/hq/partner' })
 }
 
 /** Where signing in lands (lib/device.ts), and the LaunchPad's old address,
@@ -76,7 +59,7 @@ export async function requireOnboarded(ctx?: GuardContext): Promise<void> {
   const session = await currentSession()
   if (!session) throw redirect({ to: '/login' })
   if (session.user.user_metadata?.onboarded !== true) {
-    throw redirect({ to: notOnboardedPath(session) })
+    throw redirect({ to: onboardingPath() })
   }
   if (isPhone() && ctx && !inPhoneApp(ctx.location.pathname)) throw redirect({ to: homePath() })
   // A test answered before signing up is scored first: signing in (email or
@@ -100,7 +83,7 @@ export async function requireOnboarded(ctx?: GuardContext): Promise<void> {
 export async function guestOrOnboarded(): Promise<void> {
   const session = await currentSession()
   if (session && session.user.user_metadata?.onboarded !== true) {
-    throw redirect({ to: notOnboardedPath(session) })
+    throw redirect({ to: onboardingPath() })
   }
   await ensureLiveContent()
 }
@@ -113,7 +96,7 @@ export async function guestOrOnboarded(): Promise<void> {
 export async function glimpseOr(href: string): Promise<void> {
   const session = await currentSession()
   if (!session) return
-  if (session.user.user_metadata?.onboarded !== true) throw redirect({ to: notOnboardedPath(session) })
+  if (session.user.user_metadata?.onboarded !== true) throw redirect({ to: onboardingPath() })
   throw redirect({ href })
 }
 
@@ -134,7 +117,6 @@ export async function glimpseOrOnboarded(ctx?: GuardContext): Promise<{ guest: b
  */
 export async function requirePhoneWelcome(): Promise<void> {
   const session = await currentSession()
-  if (session && isPartnerAccount(session)) throw redirect({ to: '/hq/partner' })
   if (!isPhone()) throw redirect({ to: session ? homePath() : '/' })
   if (session) throw redirect({ to: session.user.user_metadata?.onboarded === true ? homePath() : onboardingPath() })
 }
@@ -149,7 +131,6 @@ export async function requirePhoneWelcome(): Promise<void> {
 export async function homeEntry(): Promise<void> {
   // A partner's confirm link can land here (the site's own address): on into the portal.
   const session = await currentSession()
-  if (session && isPartnerAccount(session)) throw redirect({ to: '/hq/partner' })
   if (isPhone()) throw redirect({ to: session ? homePath() : '/welcome' })
   if (!session && siteMode() === 'ai' && !isBot()) throw redirect({ to: '/start' })
 }

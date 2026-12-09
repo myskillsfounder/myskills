@@ -17,7 +17,7 @@ import {
   type RoleDraft,
 } from '@/lib/internships'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
-import { RoleForm } from '@/components/mentoring/InternshipRoles'
+import { RoleForm } from '@/components/admin/RoleForm'
 import { ApplicationRow, InternshipPipeline, stuckReason } from '@/components/admin/InternshipPipeline'
 import { Alert, Badge, Button, Chip, EmptyState, PageHeader, Skeleton, Textarea } from '@/components/ui'
 import { ExportButton } from '@/components/admin/ExportButton'

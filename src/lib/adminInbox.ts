@@ -25,7 +25,6 @@ export type InboxKind =
   | 'india-application'
   | 'abroad-application'
   | 'internship-application'
-  | 'portal-request'
   | 'partner-request'
   | 'internship-role'
   | 'internship-signoff'
@@ -73,7 +72,6 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'india-application': { label: 'Study in India application', plural: 'Study in India applications', to: '/hq/study-in-india' },
   'abroad-application': { label: 'Study abroad application', plural: 'Study abroad applications', to: '/hq/study-abroad' },
   'internship-application': { label: 'Internship application', plural: 'Internship applications to screen', to: '/hq/internships' },
-  'portal-request': { label: 'Portal sign-up', plural: 'Portal sign-ups to verify', to: '/hq/partner-verification' },
   'partner-request': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
   'internship-role': { label: 'Internship role to approve', plural: 'Internship roles to approve', to: '/hq/internships' },
   'internship-signoff': { label: 'Internship to confirm', plural: 'Internships to confirm', to: '/hq/internships' },

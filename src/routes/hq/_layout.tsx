@@ -1,10 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { createFileRoute, Link, Navigate, Outlet, useRouter, useRouterState } from '@tanstack/react-router'
+import { createFileRoute, Link, Outlet, useRouter, useRouterState } from '@tanstack/react-router'
 import {
   ArrowLeftRight,
   ChevronDown,
   Crown,
-  ExternalLink,
   House,
   Inbox,
   LayoutGrid,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react'
 import { signOut } from '@/lib/auth'
 import { useAuthUser } from '@/lib/useAuth'
-import { isPartner, loadPartnerDesk } from '@/lib/partnerDesk'
 import { useInboxItems } from '@/lib/adminInbox'
 import { requireStaffSession } from '@/lib/guards'
 import { StaffAccessContext, useStaffAccess, type StaffSection } from '@/lib/staffAccess'
@@ -187,37 +185,16 @@ function deskGroups(desk: Desk, desks: Desk[], isAdmin: boolean, sections: Staff
   return groups
 }
 
-/** Whether this account also has a partner desk (a team member who is also a
- *  mentor, say), so the header can offer the way across, and a partner who
- *  isn't on the team can be sent to theirs. Null while it is being checked;
- *  quietly false if anything fails. */
-function usePartnerDesk(enabled: boolean): boolean | null {
-  const [has, setHas] = useState<boolean | null>(null)
-  useEffect(() => {
-    if (!enabled) return
-    let active = true
-    loadPartnerDesk().then(
-      (d) => active && setHas(isPartner(d)),
-      () => active && setHas(false),
-    )
-    return () => {
-      active = false
-    }
-  }, [enabled])
-  return has
-}
-
 /**
  * Its own shell, deliberately NOT the shared AppShell — this is a staff tool,
  * not a student surface. The bar says which desk this is (or the control
  * centre), who is signed in and with what access, because one person can
- * hold several sign-ins. A partner's desk has its own shell (../partner.tsx).
+ * hold several sign-ins.
  */
 function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; isAdmin?: boolean | null; desk?: Desk; chief?: boolean }) {
   const router = useRouter()
   const { user } = useAuthUser()
   const known = isAdmin !== undefined && isAdmin !== null
-  const portal = usePartnerDesk(known)
 
   async function handleSignOut() {
     await signOut()
@@ -264,14 +241,6 @@ function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; i
                 <ArrowLeftRight size={13} /> Control centre
               </Link>
             )}
-            {portal && (
-              <Link
-                to="/hq/partner"
-                className="hidden items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 sm:inline-flex"
-              >
-                My partner desk <ExternalLink size={13} />
-              </Link>
-            )}
             <button
               type="button"
               onClick={() => void handleSignOut()}
@@ -285,26 +254,6 @@ function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; i
       </header>
       <main className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-8">{children}</main>
     </div>
-  )
-}
-
-/** Signed in, but not on the team: a partner is sent to their desk; anyone
- *  else is told this isn't for them. */
-function NotTeam() {
-  const partner = usePartnerDesk(true)
-  if (partner) return <Navigate to="/hq/partner" replace />
-  return (
-    <StaffShell>
-      {partner === null ? (
-        <Skeleton className="h-40 w-full" />
-      ) : (
-        <EmptyState
-          icon={ShieldAlert}
-          title="Not available"
-          description="Headquarters is for the MySkills team and the partners we work with. If the team has added you as a partner, set up your login with the email they used."
-        />
-      )}
-    </StaffShell>
   )
 }
 
@@ -332,8 +281,11 @@ function AdminLayout() {
   }
 
   if (!isAdmin && sections.length === 0) {
-    // Not on the team: a partner goes to their own desk.
-    return <NotTeam />
+    return (
+      <StaffShell>
+        <EmptyState icon={ShieldAlert} title="Not available" description="Headquarters is for the MySkills team." />
+      </StaffShell>
+    )
   }
 
   return (
