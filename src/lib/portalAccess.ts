@@ -70,12 +70,12 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     value: 'mentor',
     label: 'A mentor',
     short: 'Mentor',
-    blurb: 'Guide students one to one and vouch for the skills they earn.',
+    blurb: 'Guide students to a better future.',
     introHint: 'Your experience, and a LinkedIn link if you have one. It helps us verify you quickly.',
     perks: [
       'Your profile in front of students looking for guidance',
-      'See a student’s results before you meet them',
-      'The MySkills team arranges requests and sessions',
+      'Guide them through sessions, live classes and project reviews',
+      'The MySkills team arranges everything around you',
     ],
   },
   {
