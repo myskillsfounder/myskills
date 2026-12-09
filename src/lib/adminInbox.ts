@@ -22,6 +22,9 @@ export type InboxKind =
   | 'agent-enquiry'
   | 'india-enquiry'
   | 'abroad-enquiry'
+  | 'india-application'
+  | 'abroad-application'
+  | 'internship-application'
   | 'portal-request'
   | 'partner-request'
   | 'internship-role'
@@ -66,6 +69,10 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   // Agents' institutions, routed by where they are (docs/supabase-enquiry-routing.sql).
   'india-enquiry': { label: 'Study in India enquiry', plural: 'Study in India enquiries', to: '/hq/study-in-india' },
   'abroad-enquiry': { label: 'Study abroad enquiry', plural: 'Study abroad enquiries', to: '/hq/study-abroad' },
+  // Applications waiting for their desk (docs/supabase-hq-queues.sql).
+  'india-application': { label: 'Study in India application', plural: 'Study in India applications', to: '/hq/study-in-india' },
+  'abroad-application': { label: 'Study abroad application', plural: 'Study abroad applications', to: '/hq/study-abroad' },
+  'internship-application': { label: 'Internship application', plural: 'Internship applications to screen', to: '/hq/internships' },
   'portal-request': { label: 'Portal sign-up', plural: 'Portal sign-ups to verify', to: '/hq/partner-verification' },
   'partner-request': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
   'internship-role': { label: 'Internship role to approve', plural: 'Internship roles to approve', to: '/hq/internships' },
