@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Mail, Phone, Users } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
-import { roleLabel } from '@/lib/portalAccess'
+import { DESKS, deskById, type DeskId } from '@/lib/desks'
 import {
   PARTNER_STATUS,
   fetchPartnerRequests,
+  partnerKindLabel,
   updatePartnerRequest,
   type PartnerRequest,
   type PartnerRequestStatus,
@@ -13,8 +14,6 @@ import { csvDate } from '@/lib/csv'
 import { ExportButton } from '@/components/admin/ExportButton'
 import { Alert, Badge, Chip, EmptyState, Skeleton, Textarea } from '@/components/ui'
 
-/** "Training institution": the role, as a label. */
-const roleName = (r: PartnerRequest['role']) => roleLabel(r).replace(/^./, (c) => c.toUpperCase())
 
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -62,7 +61,7 @@ function RequestCard({ r, onSaved }: { r: PartnerRequest; onSaved: () => void })
             )}
           </p>
           <p className="mt-0.5 text-sm text-ink-600">
-            {roleName(r.role)} · {day(r.created_at)}
+            {partnerKindLabel(r)} · {deskById(r.desk)?.name ?? r.desk} desk · {day(r.created_at)}
             {r.source !== 'form' && <span className="text-ink-500"> · from the old sign-up</span>}
           </p>
         </div>
@@ -121,14 +120,16 @@ function RequestCard({ r, onSaved }: { r: PartnerRequest; onSaved: () => void })
 }
 
 /**
- * Requests to partner with MySkills (Paul, 8 Dec 2026): mentors, counsellors,
- * career guides, companies and institutions no longer make portal accounts; they
- * ask, and the team follows up and works with them directly.
+ * Requests to partner with MySkills (Paul, 8 Dec 2026): partners don't make
+ * accounts; they ask, and the team follows up and works with them directly.
+ * Each request belongs to a desk (9 Dec): the list holds only the desks this
+ * person works, so a desk person sees their own and 'portal-access' sees all.
  */
 export function PartnerRequestsBoard() {
   const [rows, setRows] = useState<PartnerRequest[] | null | undefined>(undefined)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState<Filter>('open')
+  const [desk, setDesk] = useState<DeskId | 'all'>('all')
 
   const load = useCallback(async () => {
     try {
@@ -141,9 +142,12 @@ export function PartnerRequestsBoard() {
     void load()
   }, [load])
 
+  // The desks in this person's list; a choice only when there is more than one.
+  const desks = useMemo(() => DESKS.filter((d) => (rows ?? []).some((r) => r.desk === d.id)), [rows])
+  const onDesk = useMemo(() => (rows ?? []).filter((r) => desk === 'all' || r.desk === desk), [rows, desk])
   const counts = useMemo(
-    () => Object.fromEntries(FILTERS.map((f) => [f.key, (rows ?? []).filter(f.test).length])) as Record<Filter, number>,
-    [rows],
+    () => Object.fromEntries(FILTERS.map((f) => [f.key, onDesk.filter(f.test).length])) as Record<Filter, number>,
+    [onDesk],
   )
 
   if (error) {
@@ -161,10 +165,22 @@ export function PartnerRequestsBoard() {
       </Alert>
     )
   }
-  const shown = rows.filter(FILTERS.find((f) => f.key === filter)!.test)
+  const shown = onDesk.filter(FILTERS.find((f) => f.key === filter)!.test)
 
   return (
     <div>
+      {desks.length > 1 && (
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Desk">
+          <Chip active={desk === 'all'} onClick={() => setDesk('all')}>
+            Every desk
+          </Chip>
+          {desks.map((d) => (
+            <Chip key={d.id} active={desk === d.id} onClick={() => setDesk(d.id)}>
+              {d.name} · {rows.filter((r) => r.desk === d.id && (r.status === 'new' || r.status === 'contacted')).length}
+            </Chip>
+          ))}
+        </div>
+      )}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {FILTERS.map((f) => (
@@ -176,10 +192,11 @@ export function PartnerRequestsBoard() {
         <ExportButton<PartnerRequest>
           name="partner-requests"
           label="Export"
-          rows={rows}
+          rows={onDesk}
           columns={[
             { header: 'Received', value: (r) => csvDate(r.created_at) },
-            { header: 'As', value: (r) => roleName(r.role) },
+            { header: 'As', value: (r) => partnerKindLabel(r) },
+            { header: 'Desk', value: (r) => deskById(r.desk)?.name ?? r.desk },
             { header: 'Name', value: (r) => r.name },
             { header: 'Organisation', value: (r) => r.organisation },
             { header: 'Email', value: (r) => r.email },
@@ -194,7 +211,7 @@ export function PartnerRequestsBoard() {
         <EmptyState
           icon={Users}
           title={filter === 'open' ? 'Nothing to follow up' : 'None here'}
-          description="Requests from the “Partner With Us” form arrive here and in the Inbox, and the team is emailed."
+          description="Requests from the “Partner With Us” form arrive here and in their desk’s queue, and the team is emailed."
         />
       ) : (
         <ul className="space-y-3">

@@ -25,10 +25,18 @@ export type InboxKind =
   | 'india-application'
   | 'abroad-application'
   | 'internship-application'
-  | 'partner-request'
+  | 'partner-india'
+  | 'partner-abroad'
+  | 'partner-agents'
+  | 'partner-internships'
+  | 'partner-mentoring'
+  | 'partner-wellness'
   | 'internship-role'
   | 'internship-signoff'
   | 'feedback'
+
+/** One partner-request kind per desk: a desk's queue shows only its own. */
+export const PARTNER_KINDS: InboxKind[] = ['partner-india', 'partner-abroad', 'partner-agents', 'partner-internships', 'partner-mentoring', 'partner-wellness']
 
 /** Who said "I'm on it" (docs/supabase-inbox-claims.sql). */
 export interface InboxClaim {
@@ -72,7 +80,13 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'india-application': { label: 'Study in India application', plural: 'Study in India applications', to: '/hq/study-in-india' },
   'abroad-application': { label: 'Study abroad application', plural: 'Study abroad applications', to: '/hq/study-abroad' },
   'internship-application': { label: 'Internship application', plural: 'Internship applications to screen', to: '/hq/internships' },
-  'partner-request': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
+  // A partner request waits on its desk (docs/supabase-partner-desks.sql).
+  'partner-india': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
+  'partner-abroad': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
+  'partner-agents': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
+  'partner-internships': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
+  'partner-mentoring': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
+  'partner-wellness': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
   'internship-role': { label: 'Internship role to approve', plural: 'Internship roles to approve', to: '/hq/internships' },
   'internship-signoff': { label: 'Internship to confirm', plural: 'Internships to confirm', to: '/hq/internships' },
   feedback: { label: 'New feedback', plural: 'New feedback', to: '/hq/feedback' },

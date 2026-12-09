@@ -18,7 +18,7 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
   {
     label: 'Team & access',
     sections: [
-      { id: 'portal-access', label: 'Partner logins', opens: 'Partner requests, and giving partners a login to their desk' },
+      { id: 'portal-access', label: 'All partner requests', opens: 'Partner requests from every desk (each desk already sees its own)' },
     ],
   },
   {
@@ -108,6 +108,7 @@ export const DESK_PRESETS: { label: string; hint: string; sections: StaffSection
   },
   { label: 'Mentoring desk', hint: 'Mentors, students’ requests for them, and their sessions', sections: ['mentors'] },
   { label: 'Agents manager', hint: 'Every agent, their listings and enquiries', sections: ['agents'] },
+  { label: 'Wellness & guidance desk', hint: 'Counsellors, career guides and students’ private support requests', sections: ['wellness'] },
 ]
 
 /** Starting points, so giving access is one click for the usual cases. */

@@ -2,14 +2,15 @@ import { createFileRoute } from '@tanstack/react-router'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { PartnerRequestsBoard } from '@/components/admin/PartnerRequestsBoard'
 import { PageHeader } from '@/components/ui'
+import { PARTNER_SECTIONS } from '@/lib/adminNav'
 
-// Partner requests (Paul, 8 Dec 2026): partners no longer sign up for the
-// Community portal; they ask, and the team follows up. The address is the old
-// "Partners to verify" page's, so Inbox links and bookmarks still land here.
-// Needs the portal-access section, as verifying partners always has.
+// Partner requests (Paul, 8 Dec 2026): partners don't sign up; they ask, and
+// the team follows up. Since 9 Dec each request goes to its desk
+// (docs/supabase-partner-desks.sql): a desk person sees their desk's, and
+// 'portal-access' sees every desk's.
 export const Route = createFileRoute('/hq/_layout/partner-verification')({
   component: () => (
-    <RequireSection section="portal-access">
+    <RequireSection section={PARTNER_SECTIONS}>
       <PartnerRequestsPage />
     </RequireSection>
   ),
@@ -19,9 +20,9 @@ function PartnerRequestsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Home"
+        eyebrow="Partners"
         title="Partner requests"
-        subtitle="Mentors, counsellors, career guides, companies and institutions who asked to partner with MySkills. Call or email them, then record where it stands."
+        subtitle="Colleges, education consultants, companies, mentors, institutes, counsellors and career guides who asked to partner with MySkills. Each goes to its desk: call or email them, then record where it stands."
       />
       <PartnerRequestsBoard />
     </>
