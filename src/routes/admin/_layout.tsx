@@ -1,9 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { createFileRoute, Link, Outlet, useRouter, useRouterState } from '@tanstack/react-router'
 import {
+  ArrowLeftRight,
   ChevronDown,
   Crown,
   ExternalLink,
+  House,
+  Inbox,
+  LayoutGrid,
   LogOut,
   Menu,
   ShieldAlert,
@@ -16,6 +20,7 @@ import { useInboxItems } from '@/lib/adminInbox'
 import { requireStaffSession } from '@/lib/guards'
 import { StaffAccessContext, useStaffAccess, type StaffSection } from '@/lib/staffAccess'
 import { ADMIN_GROUPS as GROUPS, visibleGroups, type NavItem } from '@/lib/adminNav'
+import { DESKS, deskHome, deskItems, deskOfPath, homeDesk, isChief, myDesks, rememberDesk, type Desk } from '@/lib/desks'
 import { EmptyState, Skeleton } from '@/components/ui'
 
 /**
@@ -52,14 +57,14 @@ function useLocationParts() {
   return { pathname, programme }
 }
 
+type NavGroup = { label: string; items: NavItem[] }
+
 function NavLinks({
-  isAdmin,
-  sections,
+  groups,
   onPick,
   badges = {},
 }: {
-  isAdmin: boolean
-  sections: StaffSection[]
+  groups: NavGroup[]
   onPick?: () => void
   /** A count to show beside an item, keyed by its address. */
   badges?: Record<string, number>
@@ -67,7 +72,7 @@ function NavLinks({
   const { pathname, programme } = useLocationParts()
   return (
     <div className="space-y-5">
-      {visibleGroups(isAdmin, sections).map((g) => (
+      {groups.map((g) => (
         <div key={g.label}>
           <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">{g.label}</p>
           <ul className="mt-1.5 space-y-0.5">
@@ -106,7 +111,7 @@ function NavLinks({
 }
 
 /** A fixed sidebar on wide screens; a collapsible menu above the page on phones. */
-function AdminNav({ isAdmin, sections }: { isAdmin: boolean; sections: StaffSection[] }) {
+function AdminNav({ groups }: { groups: NavGroup[] }) {
   const [open, setOpen] = useState(false)
   const { pathname, programme } = useLocationParts()
   // What is waiting, beside the Inbox and beside the page that deals with it,
@@ -116,12 +121,12 @@ function AdminNav({ isAdmin, sections }: { isAdmin: boolean; sections: StaffSect
   for (const t of GROUPS.flatMap((g) => g.items)) {
     if (t.inbox && inbox) badges[t.to] = inbox.filter((i) => t.inbox!.includes(i.kind)).length
   }
-  const current = GROUPS.flatMap((g) => g.items).find((t) => isActive(t, pathname, programme))?.label ?? 'Menu'
+  const current = groups.flatMap((g) => g.items).find((t) => isActive(t, pathname, programme))?.label ?? 'Menu'
   return (
     <>
       <nav aria-label="Admin sections" className="hidden w-56 shrink-0 lg:block">
         <div className="sticky top-24">
-          <NavLinks isAdmin={isAdmin} sections={sections} badges={badges} />
+          <NavLinks groups={groups} badges={badges} />
         </div>
       </nav>
       <nav aria-label="Admin sections" className="mb-5 lg:hidden">
@@ -138,12 +143,49 @@ function AdminNav({ isAdmin, sections }: { isAdmin: boolean; sections: StaffSect
         </button>
         {open && (
           <div className="mt-2 rounded-2xl border border-ink-900/[0.08] bg-white p-3 shadow-e2">
-            <NavLinks isAdmin={isAdmin} sections={sections} badges={badges} onPick={() => setOpen(false)} />
+            <NavLinks groups={groups} badges={badges} onPick={() => setOpen(false)} />
           </div>
         )}
       </nav>
     </>
   )
+}
+
+/**
+ * A desk portal's menu: the desk's home and its pages, the person's other
+ * desks, and anything else their role opens. A super admin also gets the way
+ * back to the control centre.
+ */
+function deskGroups(desk: Desk, desks: Desk[], isAdmin: boolean, sections: StaffSection[]): NavGroup[] {
+  const chief = isChief(isAdmin, sections)
+  const groups: NavGroup[] = [
+    {
+      label: `${desk.name} desk`,
+      items: [
+        { to: deskHome(desk), label: 'Desk home', icon: House, exact: true, section: 'any' },
+        { to: '/admin/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
+        ...deskItems(desk, isAdmin, sections),
+      ],
+    },
+  ]
+  const others = desks.filter((d) => d.id !== desk.id)
+  if (others.length > 0) {
+    groups.push({
+      label: chief ? 'Other desks' : 'Your other desks',
+      items: others.map((d) => ({ to: deskHome(d), label: d.name, icon: d.icon, exact: true, section: 'any' as const })),
+    })
+  }
+  if (chief) {
+    groups.unshift({ label: isAdmin ? 'Super admin' : 'Everything', items: [{ to: '/admin', label: 'Control centre', icon: LayoutGrid, exact: true, section: 'any' }] })
+  } else {
+    // Pages their role opens outside any desk (Programme leads, Blog…).
+    const deskPages = new Set(DESKS.flatMap((d) => d.pages))
+    const extra = visibleGroups(isAdmin, sections)
+      .flatMap((g) => g.items)
+      .filter((t) => t.section !== 'any' && !deskPages.has(t.to))
+    if (extra.length > 0) groups.push({ label: 'Also', items: extra })
+  }
+  return groups
 }
 
 /** Whether this account can also open the Community portal (a mentor, or
@@ -171,7 +213,7 @@ function usePortalAccess(enabled: boolean): boolean {
  * partners) at a glance; it also says who is signed in and with what access,
  * because one person can hold several sign-ins.
  */
-function StaffShell({ children, isAdmin }: { children: ReactNode; isAdmin?: boolean | null }) {
+function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; isAdmin?: boolean | null; desk?: Desk; chief?: boolean }) {
   const router = useRouter()
   const { user } = useAuthUser()
   const known = isAdmin !== undefined && isAdmin !== null
@@ -184,23 +226,43 @@ function StaffShell({ children, isAdmin }: { children: ReactNode; isAdmin?: bool
 
   return (
     <div className="surface-paper min-h-screen">
-      <header className="sticky top-0 z-30 bg-ink-900 text-white">
+      <header className={`sticky top-0 z-30 text-white ${desk ? desk.bar : 'bg-ink-900'}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to="/admin" className="flex min-w-0 items-center gap-2.5">
-            <span className="font-display text-lg font-semibold tracking-tight">MySkills Admin</span>
-            <span className="hidden rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80 sm:inline">
-              Internal team
-            </span>
-          </Link>
+          {desk ? (
+            <Link to={deskHome(desk)} className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15">
+                <desk.icon size={17} />
+              </span>
+              <span className="truncate font-display text-lg font-semibold tracking-tight">{desk.name} desk</span>
+              <span className="hidden rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/85 sm:inline">
+                MySkills team
+              </span>
+            </Link>
+          ) : (
+            <Link to="/admin" className="flex min-w-0 items-center gap-2.5">
+              <span className="font-display text-lg font-semibold tracking-tight">MySkills Admin</span>
+              <span className="hidden rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80 sm:inline">
+                {isAdmin ? 'Control centre' : 'Internal team'}
+              </span>
+            </Link>
+          )}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {known && (
               <div className="hidden text-right leading-tight md:block">
                 <p className="max-w-[16rem] truncate text-xs text-white/70">{user?.email}</p>
-                <p className={`inline-flex items-center gap-1 text-[11px] font-semibold ${isAdmin ? 'text-gold-300' : 'text-brand-200'}`}>
+                <p className={`inline-flex items-center gap-1 text-[11px] font-semibold ${isAdmin ? 'text-gold-300' : desk ? 'text-white/85' : 'text-brand-200'}`}>
                   {isAdmin && <Crown size={11} />}
-                  {isAdmin ? 'Super admin' : 'Team member'}
+                  {isAdmin ? 'Super admin' : desk ? `${desk.name} desk` : 'Team member'}
                 </p>
               </div>
+            )}
+            {chief && desk && (
+              <Link
+                to="/admin"
+                className="hidden items-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/25 sm:inline-flex"
+              >
+                <ArrowLeftRight size={13} /> Control centre
+              </Link>
             )}
             {portal && (
               <Link
@@ -229,6 +291,16 @@ function StaffShell({ children, isAdmin }: { children: ReactNode; isAdmin?: bool
 function AdminLayout() {
   const access = useStaffAccess()
   const { isAdmin, sections } = access
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const desks = isAdmin === null || sections === null ? [] : myDesks(isAdmin, sections)
+  // A desk person is always in a desk portal (the one this page belongs to,
+  // else the one they last used); a super admin only on a desk's pages.
+  const onDesk = deskOfPath(pathname)
+  const chief = isAdmin !== null && sections !== null && isChief(isAdmin, sections)
+  const desk = onDesk && desks.some((d) => d.id === onDesk.id) ? onDesk : chief ? undefined : homeDesk(desks)
+  useEffect(() => {
+    if (desk && onDesk?.id === desk.id) rememberDesk(desk.id)
+  }, [desk, onDesk])
 
   if (isAdmin === null || sections === null) {
     return (
@@ -253,9 +325,9 @@ function AdminLayout() {
 
   return (
     <StaffAccessContext.Provider value={access}>
-      <StaffShell isAdmin={isAdmin}>
+      <StaffShell isAdmin={isAdmin} desk={desk} chief={chief}>
         <div className="lg:flex lg:gap-8">
-          <AdminNav isAdmin={isAdmin} sections={sections} />
+          <AdminNav groups={desk ? deskGroups(desk, desks, isAdmin, sections) : visibleGroups(isAdmin, sections)} />
           <div className="min-w-0 flex-1">
             <Outlet />
           </div>

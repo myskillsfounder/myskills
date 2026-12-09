@@ -123,6 +123,7 @@ import { Route as ProgrammesSlugMModuleRouteImport } from './routes/programmes.$
 import { Route as CommunityPortalLayoutStudentIdRouteImport } from './routes/community-portal/_layout/student.$id'
 import { Route as AdminLayoutUsersIdRouteImport } from './routes/admin/_layout/users.$id'
 import { Route as AdminLayoutProgrammesSlugRouteImport } from './routes/admin/_layout/programmes.$slug'
+import { Route as AdminLayoutDeskDeskRouteImport } from './routes/admin/_layout/desk.$desk'
 
 const WellnessRoute = WellnessRouteImport.update({
   id: '/wellness',
@@ -714,6 +715,11 @@ const AdminLayoutProgrammesSlugRoute =
     path: '/programmes/$slug',
     getParentRoute: () => AdminLayoutRoute,
   } as any)
+const AdminLayoutDeskDeskRoute = AdminLayoutDeskDeskRouteImport.update({
+  id: '/desk/$desk',
+  path: '/desk/$desk',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -824,6 +830,7 @@ export interface FileRoutesByFullPath {
   '/community-portal/': typeof CommunityPortalLayoutIndexRoute
   '/community/focus-rooms/': typeof CommunityFocusRoomsIndexRoute
   '/programmes/$slug/': typeof ProgrammesSlugIndexRoute
+  '/admin/desk/$desk': typeof AdminLayoutDeskDeskRoute
   '/admin/programmes/$slug': typeof AdminLayoutProgrammesSlugRoute
   '/admin/users/$id': typeof AdminLayoutUsersIdRoute
   '/community-portal/student/$id': typeof CommunityPortalLayoutStudentIdRoute
@@ -937,6 +944,7 @@ export interface FileRoutesByTo {
   '/community-portal': typeof CommunityPortalLayoutIndexRoute
   '/community/focus-rooms': typeof CommunityFocusRoomsIndexRoute
   '/programmes/$slug': typeof ProgrammesSlugIndexRoute
+  '/admin/desk/$desk': typeof AdminLayoutDeskDeskRoute
   '/admin/programmes/$slug': typeof AdminLayoutProgrammesSlugRoute
   '/admin/users/$id': typeof AdminLayoutUsersIdRoute
   '/community-portal/student/$id': typeof CommunityPortalLayoutStudentIdRoute
@@ -1054,6 +1062,7 @@ export interface FileRoutesById {
   '/community-portal/_layout/': typeof CommunityPortalLayoutIndexRoute
   '/community/focus-rooms/': typeof CommunityFocusRoomsIndexRoute
   '/programmes/$slug/': typeof ProgrammesSlugIndexRoute
+  '/admin/_layout/desk/$desk': typeof AdminLayoutDeskDeskRoute
   '/admin/_layout/programmes/$slug': typeof AdminLayoutProgrammesSlugRoute
   '/admin/_layout/users/$id': typeof AdminLayoutUsersIdRoute
   '/community-portal/_layout/student/$id': typeof CommunityPortalLayoutStudentIdRoute
@@ -1172,6 +1181,7 @@ export interface FileRouteTypes {
     | '/community-portal/'
     | '/community/focus-rooms/'
     | '/programmes/$slug/'
+    | '/admin/desk/$desk'
     | '/admin/programmes/$slug'
     | '/admin/users/$id'
     | '/community-portal/student/$id'
@@ -1285,6 +1295,7 @@ export interface FileRouteTypes {
     | '/community-portal'
     | '/community/focus-rooms'
     | '/programmes/$slug'
+    | '/admin/desk/$desk'
     | '/admin/programmes/$slug'
     | '/admin/users/$id'
     | '/community-portal/student/$id'
@@ -1401,6 +1412,7 @@ export interface FileRouteTypes {
     | '/community-portal/_layout/'
     | '/community/focus-rooms/'
     | '/programmes/$slug/'
+    | '/admin/_layout/desk/$desk'
     | '/admin/_layout/programmes/$slug'
     | '/admin/_layout/users/$id'
     | '/community-portal/_layout/student/$id'
@@ -2273,6 +2285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutProgrammesSlugRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/desk/$desk': {
+      id: '/admin/_layout/desk/$desk'
+      path: '/desk/$desk'
+      fullPath: '/admin/desk/$desk'
+      preLoaderRoute: typeof AdminLayoutDeskDeskRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
   }
 }
 
@@ -2360,6 +2379,7 @@ interface AdminLayoutRouteChildren {
   AdminLayoutVerificationRoute: typeof AdminLayoutVerificationRoute
   AdminLayoutWellnessRoute: typeof AdminLayoutWellnessRoute
   AdminLayoutIndexRoute: typeof AdminLayoutIndexRoute
+  AdminLayoutDeskDeskRoute: typeof AdminLayoutDeskDeskRoute
   AdminLayoutProgrammesSlugRoute: typeof AdminLayoutProgrammesSlugRoute
   AdminLayoutUsersIdRoute: typeof AdminLayoutUsersIdRoute
   AdminLayoutProgrammesIndexRoute: typeof AdminLayoutProgrammesIndexRoute
@@ -2402,6 +2422,7 @@ const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
   AdminLayoutVerificationRoute: AdminLayoutVerificationRoute,
   AdminLayoutWellnessRoute: AdminLayoutWellnessRoute,
   AdminLayoutIndexRoute: AdminLayoutIndexRoute,
+  AdminLayoutDeskDeskRoute: AdminLayoutDeskDeskRoute,
   AdminLayoutProgrammesSlugRoute: AdminLayoutProgrammesSlugRoute,
   AdminLayoutUsersIdRoute: AdminLayoutUsersIdRoute,
   AdminLayoutProgrammesIndexRoute: AdminLayoutProgrammesIndexRoute,
