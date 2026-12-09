@@ -131,9 +131,10 @@ export function deskOfPath(pathname: string): Desk | undefined {
   return on.length > 1 ? on.find((d) => d.id === lastDesk()) : on[0]
 }
 
-/** Who gets the control centre rather than one desk: super admins, and anyone
- *  given the Dashboard numbers (the "Everything" role). */
-export const isChief = (isAdmin: boolean, sections: StaffSection[]) => isAdmin || sections.includes('overview')
+/** Who gets the control centre rather than one desk: the super admin only,
+ *  founder@myskills.org.in (Paul, 10 Dec 2026; docs/supabase-one-super-admin.sql).
+ *  Everyone else, whatever their role, works from their desks. */
+export const isChief = (isAdmin: boolean) => isAdmin
 
 const LAST = 'myskills.lastDesk'
 

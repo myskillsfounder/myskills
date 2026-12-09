@@ -85,7 +85,7 @@ function MemberRow({ member, busy, onSave }: { member: TeamMember; busy: boolean
               <span className="truncate">{name}</span>
               {member.is_admin ? (
                 <Badge tone="gold" icon={Crown}>
-                  Full admin
+                  Super admin
                 </Badge>
               ) : (
                 <Badge tone="brand">Team member</Badge>
@@ -109,7 +109,7 @@ function MemberRow({ member, busy, onSave }: { member: TeamMember; busy: boolean
 
       {member.is_admin ? (
         <p className="mt-3 text-sm text-ink-600">
-          Opens everything, including this page. Full admins are set in Supabase, not here.
+          Opens everything, including this page. founder@myskills.org.in is the only super admin.
         </p>
       ) : editing ? (
         <div className="mt-4 border-t border-ink-900/[0.06] pt-4">
@@ -219,9 +219,9 @@ function TeamPage() {
       {/* The three kinds of access, side by side, because they are easy to confuse. */}
       <div className="mb-6 grid gap-3 md:grid-cols-3">
         {[
-          { icon: Crown, tone: 'bg-gold-50 text-gold-700', title: 'Full admin', body: 'Everything, including this page. Set in Supabase only.' },
-          { icon: ShieldCheck, tone: 'bg-brand-50 text-brand-700', title: 'Team member', body: `An ${TEAM_DOMAIN} account given some sections here.` },
-          { icon: KeyRound, tone: 'bg-ink-100 text-ink-600', title: 'Partner', body: 'Not in the admin panel at all. Verified under Partners > Portal access & usage.' },
+          { icon: Crown, tone: 'bg-gold-50 text-gold-700', title: 'Super admin', body: 'founder@myskills.org.in only: everything, the control centre and this page.' },
+          { icon: ShieldCheck, tone: 'bg-brand-50 text-brand-700', title: 'Team member', body: `An ${TEAM_DOMAIN} account given a desk role here. They work from their desk.` },
+          { icon: KeyRound, tone: 'bg-ink-100 text-ink-600', title: 'Partner', body: 'No Headquarters login. Their requests arrive on the right desk under Partner requests.' },
         ].map(({ icon: Icon, tone, title, body }) => (
           <div key={title} className="flex items-start gap-3 rounded-2xl border border-ink-900/[0.07] bg-white p-4">
             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tone}`}>
