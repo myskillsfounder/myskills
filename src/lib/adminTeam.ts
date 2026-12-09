@@ -86,7 +86,6 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
     label: 'Site',
     sections: [
       { id: 'blog', label: 'Blog', opens: 'Writing and publishing posts' },
-      { id: 'ads', label: 'Ads', opens: 'The banners students see' },
       { id: 'feedback', label: 'Feedback', opens: 'What students said about the app' },
     ],
   },
@@ -126,8 +125,8 @@ export const PRESETS: { label: string; hint: string; sections: StaffSection[] }[
   },
   {
     label: 'Content',
-    hint: 'The site only: blog, ads and feedback',
-    sections: ['blog', 'ads', 'feedback'],
+    hint: 'The site only: blog and feedback',
+    sections: ['blog', 'feedback'],
   },
   { label: 'Everything', hint: 'Every section (still not a full admin: can’t manage the team)', sections: ALL_SECTIONS },
 ]

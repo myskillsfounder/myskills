@@ -90,7 +90,6 @@ import { Route as HqLayoutAptitudeRouteImport } from './routes/hq/_layout/aptitu
 import { Route as HqLayoutAiAgentsRouteImport } from './routes/hq/_layout/ai-agents'
 import { Route as HqLayoutAgentsRouteImport } from './routes/hq/_layout/agents'
 import { Route as HqLayoutAgentWorkRouteImport } from './routes/hq/_layout/agent-work'
-import { Route as HqLayoutAdsRouteImport } from './routes/hq/_layout/ads'
 import { Route as HqLayoutActivityRouteImport } from './routes/hq/_layout/activity'
 import { Route as HqLayoutUsersIndexRouteImport } from './routes/hq/_layout/users.index'
 import { Route as HqLayoutProgrammesIndexRouteImport } from './routes/hq/_layout/programmes.index'
@@ -512,11 +511,6 @@ const HqLayoutAgentWorkRoute = HqLayoutAgentWorkRouteImport.update({
   path: '/agent-work',
   getParentRoute: () => HqLayoutRoute,
 } as any)
-const HqLayoutAdsRoute = HqLayoutAdsRouteImport.update({
-  id: '/ads',
-  path: '/ads',
-  getParentRoute: () => HqLayoutRoute,
-} as any)
 const HqLayoutActivityRoute = HqLayoutActivityRouteImport.update({
   id: '/activity',
   path: '/activity',
@@ -604,7 +598,6 @@ export interface FileRoutesByFullPath {
   '/study-in-india/': typeof StudyInIndiaIndexRoute
   '/study-rooms/': typeof StudyRoomsIndexRoute
   '/hq/activity': typeof HqLayoutActivityRoute
-  '/hq/ads': typeof HqLayoutAdsRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
   '/hq/agents': typeof HqLayoutAgentsRoute
   '/hq/ai-agents': typeof HqLayoutAiAgentsRoute
@@ -693,7 +686,6 @@ export interface FileRoutesByTo {
   '/study-in-india': typeof StudyInIndiaIndexRoute
   '/study-rooms': typeof StudyRoomsIndexRoute
   '/hq/activity': typeof HqLayoutActivityRoute
-  '/hq/ads': typeof HqLayoutAdsRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
   '/hq/agents': typeof HqLayoutAgentsRoute
   '/hq/ai-agents': typeof HqLayoutAiAgentsRoute
@@ -785,7 +777,6 @@ export interface FileRoutesById {
   '/study-in-india/': typeof StudyInIndiaIndexRoute
   '/study-rooms/': typeof StudyRoomsIndexRoute
   '/hq/_layout/activity': typeof HqLayoutActivityRoute
-  '/hq/_layout/ads': typeof HqLayoutAdsRoute
   '/hq/_layout/agent-work': typeof HqLayoutAgentWorkRoute
   '/hq/_layout/agents': typeof HqLayoutAgentsRoute
   '/hq/_layout/ai-agents': typeof HqLayoutAiAgentsRoute
@@ -878,7 +869,6 @@ export interface FileRouteTypes {
     | '/study-in-india/'
     | '/study-rooms/'
     | '/hq/activity'
-    | '/hq/ads'
     | '/hq/agent-work'
     | '/hq/agents'
     | '/hq/ai-agents'
@@ -967,7 +957,6 @@ export interface FileRouteTypes {
     | '/study-in-india'
     | '/study-rooms'
     | '/hq/activity'
-    | '/hq/ads'
     | '/hq/agent-work'
     | '/hq/agents'
     | '/hq/ai-agents'
@@ -1058,7 +1047,6 @@ export interface FileRouteTypes {
     | '/study-in-india/'
     | '/study-rooms/'
     | '/hq/_layout/activity'
-    | '/hq/_layout/ads'
     | '/hq/_layout/agent-work'
     | '/hq/_layout/agents'
     | '/hq/_layout/ai-agents'
@@ -1719,13 +1707,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HqLayoutAgentWorkRouteImport
       parentRoute: typeof HqLayoutRoute
     }
-    '/hq/_layout/ads': {
-      id: '/hq/_layout/ads'
-      path: '/ads'
-      fullPath: '/hq/ads'
-      preLoaderRoute: typeof HqLayoutAdsRouteImport
-      parentRoute: typeof HqLayoutRoute
-    }
     '/hq/_layout/activity': {
       id: '/hq/_layout/activity'
       path: '/activity'
@@ -1800,7 +1781,6 @@ const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
 
 interface HqLayoutRouteChildren {
   HqLayoutActivityRoute: typeof HqLayoutActivityRoute
-  HqLayoutAdsRoute: typeof HqLayoutAdsRoute
   HqLayoutAgentWorkRoute: typeof HqLayoutAgentWorkRoute
   HqLayoutAgentsRoute: typeof HqLayoutAgentsRoute
   HqLayoutAiAgentsRoute: typeof HqLayoutAiAgentsRoute
@@ -1839,7 +1819,6 @@ interface HqLayoutRouteChildren {
 
 const HqLayoutRouteChildren: HqLayoutRouteChildren = {
   HqLayoutActivityRoute: HqLayoutActivityRoute,
-  HqLayoutAdsRoute: HqLayoutAdsRoute,
   HqLayoutAgentWorkRoute: HqLayoutAgentWorkRoute,
   HqLayoutAgentsRoute: HqLayoutAgentsRoute,
   HqLayoutAiAgentsRoute: HqLayoutAiAgentsRoute,

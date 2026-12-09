@@ -126,54 +126,7 @@ export async function deletePost(id: string): Promise<void> {
   if (error) raise(error)
 }
 
-/* ========================================================================== */
-/* ADS                                                                        */
-/* ========================================================================== */
-
-export interface AdminAd {
-  id: string
-  title: string | null
-  image_url: string
-  image_path: string
-  link_url: string | null
-  active: boolean
-  sort_order: number
-  created_at: string
-}
-
-export async function fetchAllAds(): Promise<AdminAd[]> {
-  const { data, error } = await supabase
-    .from('ads')
-    .select('id, title, image_url, image_path, link_url, active, sort_order, created_at')
-    .order('sort_order', { ascending: true })
-    .order('created_at', { ascending: true })
-  if (error) raise(error)
-  return (data ?? []) as AdminAd[]
-}
-
-/**
- * Uploaded under the admin's own user folder, matching the path convention
- * uploadProfileMedia already uses — the bucket's policies are written around
- * that shape, so an `ads/` top-level prefix would be rejected.
- */
-export async function uploadAdImage(file: File): Promise<{ url: string; path: string }> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) throw new Error('You are not signed in.')
-
-  const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
-  const path = `${user.id}/ad-${Date.now()}.${ext}`
-  const { error } = await supabase.storage
-    .from('profile-media')
-    .upload(path, file, { upsert: true, cacheControl: '3600' })
-  if (error) raise(error)
-
-  const { data } = supabase.storage.from('profile-media').getPublicUrl(path)
-  return { url: data.publicUrl, path }
-}
-
-/** Same bucket and per-user-folder convention as uploadAdImage/uploadProfileMedia. */
+/** Uploaded under the admin's own user folder, the convention uploadProfileMedia uses (the bucket's policies expect it). */
 export async function uploadBlogThumbnail(file: File): Promise<string> {
   const {
     data: { user },
@@ -189,38 +142,6 @@ export async function uploadBlogThumbnail(file: File): Promise<string> {
 
   const { data } = supabase.storage.from('profile-media').getPublicUrl(path)
   return data.publicUrl
-}
-
-export interface AdInput {
-  id?: string
-  title: string
-  image_url: string
-  image_path: string
-  link_url: string
-  active: boolean
-  sort_order: number
-}
-
-export async function saveAd(input: AdInput): Promise<void> {
-  const row = {
-    title: input.title.trim() || null,
-    image_url: input.image_url.trim(),
-    image_path: input.image_path.trim(),
-    link_url: input.link_url.trim() || null,
-    active: input.active,
-    sort_order: input.sort_order,
-    updated_at: new Date().toISOString(),
-  }
-
-  const { error } = input.id
-    ? await supabase.from('ads').update(row).eq('id', input.id)
-    : await supabase.from('ads').insert(row)
-  if (error) raise(error)
-}
-
-export async function deleteAd(id: string): Promise<void> {
-  const { error } = await supabase.from('ads').delete().eq('id', id)
-  if (error) raise(error)
 }
 
 /* ========================================================================== */

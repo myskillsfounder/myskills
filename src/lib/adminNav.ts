@@ -26,7 +26,6 @@ import {
   Layers,
   MessageSquare,
   Plane,
-  Megaphone,
   ShieldCheck,
   Store,
   Sparkles,
@@ -166,7 +165,6 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Site',
     items: [
       { to: '/hq/blog', label: 'Blog', icon: FileText, section: 'blog' },
-      { to: '/hq/ads', label: 'Ads', icon: Megaphone, section: 'ads' },
       { to: '/hq/feedback', label: 'Feedback', icon: MessageSquare, section: 'feedback', inbox: ['feedback'] },
     ],
   },
