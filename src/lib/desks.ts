@@ -36,7 +36,7 @@ export const DESKS: Desk[] = [
     icon: Landmark,
     bar: 'bg-[#9a3412]',
     tint: 'bg-orange-50 text-orange-800',
-    pages: ['/admin/study-in-india', '/admin/institution-partners', '/admin/institution-leads'],
+    pages: ['/hq/study-in-india', '/hq/institution-partners', '/hq/institution-leads'],
   },
   {
     id: 'study-abroad',
@@ -45,7 +45,7 @@ export const DESKS: Desk[] = [
     icon: Plane,
     bar: 'bg-[#86198f]',
     tint: 'bg-fuchsia-50 text-fuchsia-800',
-    pages: ['/admin/study-abroad'],
+    pages: ['/hq/study-abroad'],
   },
   {
     id: 'internships',
@@ -54,7 +54,7 @@ export const DESKS: Desk[] = [
     icon: Briefcase,
     bar: 'bg-[#0f766e]',
     tint: 'bg-teal-50 text-teal-800',
-    pages: ['/admin/internship-partners', '/admin/internships'],
+    pages: ['/hq/internship-partners', '/hq/internships'],
   },
   {
     id: 'mentoring',
@@ -63,7 +63,7 @@ export const DESKS: Desk[] = [
     icon: UserCheck,
     bar: 'bg-[#1d4ed8]',
     tint: 'bg-blue-50 text-blue-800',
-    pages: ['/admin/mentors', '/admin/mentor-sessions'],
+    pages: ['/hq/mentors', '/hq/mentor-sessions'],
   },
   {
     id: 'agents',
@@ -72,13 +72,13 @@ export const DESKS: Desk[] = [
     icon: Store,
     bar: 'bg-[#4338ca]',
     tint: 'bg-indigo-50 text-indigo-800',
-    pages: ['/admin/agents'],
+    pages: ['/hq/agents'],
   },
 ]
 
 export const deskById = (id: string | undefined): Desk | undefined => DESKS.find((d) => d.id === id)
 
-export const deskHome = (d: Desk) => `/admin/desk/${d.id}`
+export const deskHome = (d: Desk) => `/hq/desk/${d.id}`
 
 /** The desk's pages this person can open, in the desk's order. */
 export function deskItems(d: Desk, isAdmin: boolean, sections: StaffSection[]): NavItem[] {
@@ -99,7 +99,7 @@ export function myDesks(isAdmin: boolean, sections: StaffSection[]): Desk[] {
 
 /** Which desk an admin address belongs to, if any. */
 export function deskOfPath(pathname: string): Desk | undefined {
-  const m = /^\/admin\/desk\/([a-z-]+)/.exec(pathname)
+  const m = /^\/hq\/desk\/([a-z-]+)/.exec(pathname)
   if (m) return deskById(m[1])
   return DESKS.find((d) => d.pages.some((p) => pathname === p || pathname.startsWith(`${p}/`)))
 }

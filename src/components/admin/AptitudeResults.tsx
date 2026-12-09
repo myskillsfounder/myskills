@@ -117,7 +117,7 @@ export function AptitudeResults({
                 {rows.map((r) => (
                   <tr key={r.user_id} className="border-b border-ink-100 align-top last:border-0">
                     <td className="px-4 py-3">
-                      <Link to="/admin/users/$id" params={{ id: r.user_id }} className="font-medium text-ink-900 hover:text-brand-700">
+                      <Link to="/hq/users/$id" params={{ id: r.user_id }} className="font-medium text-ink-900 hover:text-brand-700">
                         {r.full_name || '—'}
                       </Link>
                       <p className="text-xs text-ink-500">{r.email}</p>

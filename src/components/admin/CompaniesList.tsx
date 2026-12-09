@@ -238,7 +238,7 @@ function CompanyProfile({ c, canVerify, onChanged }: { c: AdminCompany; canVerif
         <div className="mt-5">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">With students</h3>
-            <Link to="/admin/internships" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800">
+            <Link to="/hq/internships" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800">
               Roles &amp; applications <ArrowRight size={14} />
             </Link>
           </div>

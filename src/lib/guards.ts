@@ -171,21 +171,21 @@ export async function requireOnboardedIfSignedIn(ctx?: GuardContext): Promise<vo
 }
 
 /**
- * Signed-in required for /admin specifically — redirects to its own login
+ * Signed-in required for /hq specifically — redirects to its own login
  * page, not the main site's /login, and doesn't require the student
  * onboarding flag the way requireOnboarded does. A staff-only account
  * (internal team, not a student) never touches /login or /onboarding at all.
  */
 export async function requireStaffSession(): Promise<void> {
-  if (!(await currentSession())) throw redirect({ to: '/admin/login' })
+  if (!(await currentSession())) throw redirect({ to: '/hq/login' })
   await ensureLiveContent()
 }
 
-/** Guest-only for /admin/login: someone already signed in (an admin or a
- *  staff member with at least one section grant) skips straight to /admin —
- *  /admin itself decides which sections, if any, they actually see. */
+/** Guest-only for /hq/login: someone already signed in (an admin or a
+ *  staff member with at least one section grant) skips straight to /hq —
+ *  /hq itself decides which sections, if any, they actually see. */
 export async function requireGuestForStaff(): Promise<void> {
-  if (await currentSession()) throw redirect({ to: '/admin' })
+  if (await currentSession()) throw redirect({ to: '/hq' })
 }
 
 /**
