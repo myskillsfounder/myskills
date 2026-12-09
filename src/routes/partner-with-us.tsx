@@ -63,7 +63,7 @@ const GROUPS: { label: string; roles: PortalRole[] }[] = [
 ]
 
 // What partnering gives them, before they pick a kind (Paul, 9 Dec 2026).
-const WHY = ['Your brand in front of students', 'Listed alongside other edtech brands', 'One MySkills team handles the rest']
+const WHY = ['Your brand in front of students', 'Listed alongside other edtech brands', 'The MySkills team handles the rest']
 
 const NEXT_STEPS = [
   { title: 'We read your request', body: 'A real person on the MySkills team, not a bot.' },
