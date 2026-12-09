@@ -107,10 +107,10 @@ function CommunityBoard({ mentors, institutions }: { mentors: Mentor[]; institut
     })),
   ]
   const open: BoardTile[] = [
+    { key: 'o-college', kind: 'College', name: 'Your courses', detail: 'In India or abroad', open: Landmark },
+    { key: 'o-consultant', kind: 'Education consultant', name: 'Your colleges', detail: 'Open to join', open: Globe },
     { key: 'o-company', kind: 'Company', name: 'Your internship roles', detail: 'Open to join', open: Briefcase },
-    { key: 'o-guide', kind: 'Counsellor or guide', name: 'Your profile', detail: 'Open to join', open: Compass },
     { key: 'o-mentor', kind: 'Mentor', name: 'Your profile', detail: 'Open to join', open: GraduationCap },
-    { key: 'o-inst', kind: 'Institute', name: 'Your listing', detail: 'Open to join', open: Building2 },
   ]
   const shown = [...tiles, ...open].slice(0, 6)
 
@@ -172,7 +172,7 @@ function HubHero({ mentors, institutions }: { mentors: Mentor[]; institutions: I
         <div className="rise-in">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-medium text-white/85">
             <span className="live-ping relative flex h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400" />
-            Mentors · Institutes · Companies<span className="hidden sm:inline"> · Counsellors</span>
+            Colleges · Consultants · Companies<span className="hidden sm:inline"> · Mentors</span>
           </span>
           <h1 className="mt-5 font-display font-semibold leading-tight tracking-tight text-white">
             <span className="block text-4xl sm:text-5xl lg:text-[3.4rem]">{hubPage.h1}</span>
