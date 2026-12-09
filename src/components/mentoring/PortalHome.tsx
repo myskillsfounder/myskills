@@ -44,7 +44,7 @@ const todayIso = () => {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
-const INTERNSHIPS = '/community-portal/internships'
+const INTERNSHIPS = '/hq/partner/internships'
 /** Live and still taking applications (students stop seeing a role after its apply-by date). */
 const isOpen = (r: CompanyRole) => r.status === 'live' && !(r.apply_by && r.apply_by < todayIso())
 
@@ -161,7 +161,7 @@ export function PortalHome({
         const waiting = mentorOverview.filter((r) => r.status === 'requested')
         summaries.push({
           resource: 'mentors',
-          to: '/community-portal/mentors',
+          to: '/hq/partner/mentors',
           overview: true,
           active: mentorOverview.filter((r) => r.status === 'active').length,
           finished: mentorOverview.filter((r) => r.status === 'ended').length,
@@ -174,7 +174,7 @@ export function PortalHome({
           attention.push({
             key: 'mentor-stale',
             text: `${plural(stale.length, 'mentor request')} ${stale.length === 1 ? 'has' : 'have'} waited 3 days or more for a mentor to accept`,
-            to: '/community-portal/mentors',
+            to: '/hq/partner/mentors',
             tone: 'warn',
           })
         }
@@ -186,7 +186,7 @@ export function PortalHome({
           attention.push({
             key: `req-${r.id}`,
             text: `${r.student_name || 'A student'} is waiting for you to accept${d >= 1 ? ` (${plural(d, 'day')})` : ''}`,
-            to: '/community-portal/students',
+            to: '/hq/partner/students',
             tone: d >= 3 ? 'warn' : 'info',
           })
         }
@@ -194,7 +194,7 @@ export function PortalHome({
           attention.push({
             key: `nosess-${r.id}`,
             text: `${r.student_name || 'A student'} has no session logged yet`,
-            to: '/community-portal/student/$id',
+            to: '/hq/partner/student/$id',
             params: { id: r.student_id },
             tone: 'info',
           })
@@ -202,7 +202,7 @@ export function PortalHome({
         if (!overviewMentors) {
           summaries.push({
             resource: 'mentors',
-            to: '/community-portal/students',
+            to: '/hq/partner/students',
             overview: false,
             active: own.filter((x) => x.status === 'active').length,
             finished: 0,
@@ -223,7 +223,7 @@ export function PortalHome({
       const overview = a.sees_all === true
       summaries.push({
         resource: a.resource,
-        to: `/community-portal/${a.resource}`,
+        to: `/hq/partner/${a.resource}`,
         overview,
         active: rows.filter((r) => r.status === 'active').length,
         finished: rows.filter((r) => r.status === 'ended').length,
@@ -243,7 +243,7 @@ export function PortalHome({
               text: r.last_session
                 ? `${r.student_name || 'A student'} hasn’t had a session in ${plural(d, 'day')}`
                 : `${r.student_name || 'A student'} has no session logged in ${plural(d, 'day')}`,
-              to: '/community-portal/student/$id',
+              to: '/hq/partner/student/$id',
               params: { id: r.student_id },
               tone: 'info',
             })
@@ -459,7 +459,7 @@ export function PortalHome({
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">Community portal</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">Your desk</p>
           <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
             {greeting()}
             {first ? `, ${first}` : ''}
@@ -474,7 +474,7 @@ export function PortalHome({
         </div>
         {isCompany && (
           <Link
-            to="/community-portal/$resource"
+            to="/hq/partner/$resource"
             params={{ resource: 'internships' }}
             hash="post"
             className="press inline-flex h-10 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white shadow-e1 hover:bg-brand-700"
@@ -572,7 +572,7 @@ export function PortalHome({
           )}
           {isCompany && summaries.length === 1 && (
             <Link
-              to="/community-portal/$resource"
+              to="/hq/partner/$resource"
               params={{ resource: 'internships' }}
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700"
             >

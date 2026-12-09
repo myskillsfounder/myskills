@@ -3,7 +3,7 @@ import { PageHeader } from '@/components/ui'
 import { useMentorPortalOptional } from '@/components/mentoring/MentorPortalContext'
 import { StudentsPanel } from '@/components/mentoring/StudentsPanel'
 
-export const Route = createFileRoute('/community-portal/_layout/students')({
+export const Route = createFileRoute('/hq/partner/students')({
   component: StudentsPage,
 })
 
@@ -11,12 +11,12 @@ function StudentsPage() {
   const router = useRouter()
   // Only a mentor has students of their own to answer; anyone else is sent home.
   const mentor = useMentorPortalOptional()
-  if (!mentor) return <Navigate to="/community-portal" replace />
+  if (!mentor) return <Navigate to="/hq/partner" replace />
   const { profile, rows, reload } = mentor
   return (
     <>
       <PageHeader
-        eyebrow="Community portal"
+        eyebrow="Your desk"
         title="My students"
         subtitle="Students who asked you to mentor them, and the ones you’re working with. Arrange sessions your own way, then log each one here."
       />
@@ -24,7 +24,7 @@ function StudentsPage() {
         rows={rows}
         profile={profile}
         onChanged={() => void reload()}
-        onOpenProfile={() => router.navigate({ to: '/community-portal/profile' })}
+        onOpenProfile={() => router.navigate({ to: '/hq/partner/profile' })}
       />
     </>
   )

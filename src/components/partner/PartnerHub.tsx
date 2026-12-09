@@ -177,7 +177,7 @@ function HubHero({ mentors, institutions }: { mentors: Mentor[]; institutions: I
           <p className="mt-5 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">{hubPage.intro}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <Link to="/community-portal/signup" className={whiteButton}>
+            <Link to="/partner-with-us" className={whiteButton}>
               {hubPage.primaryCta}
               <ArrowRight size={16} />
             </Link>
@@ -241,7 +241,7 @@ function WaysToPartner() {
                 {/* Every way in is the same partner request: the role only presets the choice. */}
                 <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-ink-900/[0.06] pt-5">
                   {joins.map((j) => (
-                    <Link key={j.role} to="/community-portal/signup" search={{ role: j.role as PortalRole }} className={brandButton}>
+                    <Link key={j.role} to="/partner-with-us" search={{ role: j.role as PortalRole }} className={brandButton}>
                       {j.label}
                       <ArrowRight size={15} />
                     </Link>
@@ -372,7 +372,7 @@ function AlreadyHere({ mentors, institutions }: { mentors: Mentor[]; institution
               </p>
             </div>
             <div>
-              <Link to="/community-portal/signup" className={brandButton}>
+              <Link to="/partner-with-us" className={brandButton}>
                 {hubPage.primaryCta}
                 <ArrowRight size={15} />
               </Link>
@@ -521,7 +521,7 @@ function ClosingCta() {
           <p className="mt-2 max-w-md text-sm text-white/70 sm:text-base">{hubPage.ctaBody}</p>
         </div>
         <div className="relative flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-5">
-          <Link to="/community-portal/signup" className={whiteButton}>
+          <Link to="/partner-with-us" className={whiteButton}>
             {hubPage.primaryCta}
             <ArrowRight size={16} />
           </Link>

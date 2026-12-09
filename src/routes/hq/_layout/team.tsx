@@ -213,7 +213,7 @@ function TeamPage() {
       <PageHeader
         eyebrow="Team"
         title="Team & access"
-        subtitle="Who on the MySkills team can open this admin panel, and which parts. Partners don’t belong here: mentors, companies and institutions use the Community portal."
+        subtitle="Who on the MySkills team can open this admin panel, and which parts. Partners don’t belong here: give mentors, companies and colleges a login in Partner logins."
       />
 
       {/* The three kinds of access, side by side, because they are easy to confuse. */}

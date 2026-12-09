@@ -272,7 +272,7 @@ export function OpenRoles() {
         </div>
         <div className="flex shrink-0 flex-wrap gap-2.5">
           <Link
-            to="/community-portal/signup"
+            to="/partner-with-us"
             onClick={() => trackEvent('internships_partner_cta', { cta: 'signup' })}
             className="press inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#7b6cf6] to-[#4f46e5] px-5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(99,102,241,0.9)] transition-opacity hover:opacity-90"
           >

@@ -49,7 +49,7 @@ export function PartnerSignup({
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <Link
-                to="/community-portal/signup"
+                to="/partner-with-us"
                 search={{ role }}
                 className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-7 text-[15px] font-semibold text-white transition-colors hover:bg-brand-700"
               >

@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useMentorPortalOptional, usePortalAccess, usePortalName } from '@/components/mentoring/MentorPortalContext'
 import { PortalHome } from '@/components/mentoring/PortalHome'
 
-export const Route = createFileRoute('/community-portal/_layout/')({
+export const Route = createFileRoute('/hq/partner/')({
   component: HomePage,
 })
 

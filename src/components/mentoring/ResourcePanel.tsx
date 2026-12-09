@@ -154,7 +154,7 @@ function StudentRow({
           <p className="font-display text-lg font-semibold text-ink-900">
             {canOpen && s.student_id ? (
               <Link
-                to="/community-portal/student/$id"
+                to="/hq/partner/student/$id"
                 params={{ id: s.student_id }}
                 className="hover:text-brand-700 hover:underline"
               >

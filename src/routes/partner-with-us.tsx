@@ -23,13 +23,13 @@ import { Input, Textarea } from '@/components/ui'
  * "Everything is handled by us … They can send us a request to partner with
  * us initially"). A mentor, counsellor, career guide, company or institution
  * says who they are; the MySkills team contacts them and works with them
- * directly. Only the team signs in to the Community portal.
+ * directly. Partners only get a login when the team adds them (Partner logins).
  *
- * The address stays /community-portal/signup, which every "Partner With Us"
- * link already uses. `?role=` only presets the choice; nothing personal is
- * ever put in the address.
+ * Until the Community portal was retired (9 Dec 2026) this was
+ * /community-portal/signup, which still forwards here. `?role=` only presets
+ * the choice; nothing personal is ever put in the address.
  */
-export const Route = createFileRoute('/community-portal/signup')({
+export const Route = createFileRoute('/partner-with-us')({
   validateSearch: (s: Record<string, unknown>): { role?: PortalRole } => ({
     role: isPortalRole(s.role) ? s.role : undefined,
   }),

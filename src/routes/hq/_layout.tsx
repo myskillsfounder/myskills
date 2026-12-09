@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { createFileRoute, Link, Outlet, useRouter, useRouterState } from '@tanstack/react-router'
+import { createFileRoute, Link, Navigate, Outlet, useRouter, useRouterState } from '@tanstack/react-router'
 import {
   ArrowLeftRight,
   ChevronDown,
@@ -14,8 +14,7 @@ import {
 } from 'lucide-react'
 import { signOut } from '@/lib/auth'
 import { useAuthUser } from '@/lib/useAuth'
-import { fetchMyCommunityAccess } from '@/lib/communityPortal'
-import { fetchMyMentorProfile } from '@/lib/mentorPortal'
+import { isPartner, loadPartnerDesk } from '@/lib/partnerDesk'
 import { useInboxItems } from '@/lib/adminInbox'
 import { requireStaffSession } from '@/lib/guards'
 import { StaffAccessContext, useStaffAccess, type StaffSection } from '@/lib/staffAccess'
@@ -188,16 +187,18 @@ function deskGroups(desk: Desk, desks: Desk[], isAdmin: boolean, sections: Staff
   return groups
 }
 
-/** Whether this account can also open the Community portal (a mentor, or
- *  someone given a section of it), so the header can offer the way across.
- *  Quietly false if anything fails: it only decides whether a link shows. */
-function usePortalAccess(enabled: boolean): boolean {
-  const [has, setHas] = useState(false)
+/** Whether this account also has a partner desk (a team member who is also a
+ *  mentor, say), so the header can offer the way across, and a partner who
+ *  isn't on the team can be sent to theirs. Null while it is being checked;
+ *  quietly false if anything fails. */
+function usePartnerDesk(enabled: boolean): boolean | null {
+  const [has, setHas] = useState<boolean | null>(null)
   useEffect(() => {
     if (!enabled) return
     let active = true
-    Promise.all([fetchMyMentorProfile().catch(() => null), fetchMyCommunityAccess().catch(() => null)]).then(
-      ([mentor, access]) => active && setHas(Boolean(mentor) || (access ?? []).length > 0),
+    loadPartnerDesk().then(
+      (d) => active && setHas(isPartner(d)),
+      () => active && setHas(false),
     )
     return () => {
       active = false
@@ -208,16 +209,15 @@ function usePortalAccess(enabled: boolean): boolean {
 
 /**
  * Its own shell, deliberately NOT the shared AppShell — this is a staff tool,
- * not a student surface. The bar is dark and says "Admin · Internal team" so
- * it can't be mistaken for the Community portal (a white sidebar, for
- * partners) at a glance; it also says who is signed in and with what access,
- * because one person can hold several sign-ins.
+ * not a student surface. The bar says which desk this is (or the control
+ * centre), who is signed in and with what access, because one person can
+ * hold several sign-ins. A partner's desk has its own shell (../partner.tsx).
  */
 function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; isAdmin?: boolean | null; desk?: Desk; chief?: boolean }) {
   const router = useRouter()
   const { user } = useAuthUser()
   const known = isAdmin !== undefined && isAdmin !== null
-  const portal = usePortalAccess(known)
+  const portal = usePartnerDesk(known)
 
   async function handleSignOut() {
     await signOut()
@@ -266,10 +266,10 @@ function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; i
             )}
             {portal && (
               <Link
-                to="/community-portal"
+                to="/hq/partner"
                 className="hidden items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 sm:inline-flex"
               >
-                Community portal <ExternalLink size={13} />
+                My partner desk <ExternalLink size={13} />
               </Link>
             )}
             <button
@@ -285,6 +285,26 @@ function StaffShell({ children, isAdmin, desk, chief }: { children: ReactNode; i
       </header>
       <main className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-8">{children}</main>
     </div>
+  )
+}
+
+/** Signed in, but not on the team: a partner is sent to their desk; anyone
+ *  else is told this isn't for them. */
+function NotTeam() {
+  const partner = usePartnerDesk(true)
+  if (partner) return <Navigate to="/hq/partner" replace />
+  return (
+    <StaffShell>
+      {partner === null ? (
+        <Skeleton className="h-40 w-full" />
+      ) : (
+        <EmptyState
+          icon={ShieldAlert}
+          title="Not available"
+          description="Headquarters is for the MySkills team and the partners we work with. If the team has added you as a partner, set up your login with the email they used."
+        />
+      )}
+    </StaffShell>
   )
 }
 
@@ -312,15 +332,8 @@ function AdminLayout() {
   }
 
   if (!isAdmin && sections.length === 0) {
-    return (
-      <StaffShell>
-        <EmptyState
-          icon={ShieldAlert}
-          title="Not available"
-          description="This area is limited to MySkills staff."
-        />
-      </StaffShell>
-    )
+    // Not on the team: a partner goes to their own desk.
+    return <NotTeam />
   }
 
   return (

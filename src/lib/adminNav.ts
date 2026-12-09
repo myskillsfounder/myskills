@@ -72,12 +72,12 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request', 'portal-request'] },
     ],
   },
-  // Who can get in: the internal team, and partners in the Community portal.
+  // Who can get in: the internal team, and partners (each to their own desk).
   {
     label: 'Team & access',
     items: [
       { to: '/hq/team', label: 'Team & roles', icon: UserCog, section: null },
-      { to: '/hq/community-portal', label: 'Portal access & usage', icon: KeyRound, section: 'portal-access' },
+      { to: '/hq/partner-logins', label: 'Partner logins', icon: KeyRound, section: 'portal-access' },
       { to: '/hq/activity', label: 'Activity log', icon: History, section: null },
       { to: '/hq/ai-agents', label: 'AI agents', icon: Bot, section: null },
     ],
