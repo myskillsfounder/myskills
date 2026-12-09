@@ -41,6 +41,7 @@ const PHONE_APP = [
   '/wellness',
   // A tile on a phone's Home.
   '/study-abroad',
+  '/study-in-india',
   '/dashboard',
   '/practice',
   '/career-module',

@@ -6,6 +6,7 @@ import {
   EllipsisVertical,
   LogOut,
   House,
+  Landmark,
   Menu,
   MessageSquareHeart,
   MoonStar,
@@ -43,6 +44,7 @@ const NAV: NavItem[] = [
   { to: '/practice', label: 'Workbook', icon: BookOpen },
   { to: '/study-rooms', label: 'Study rooms', icon: MoonStar, live: true },
   { to: '/study-abroad', label: 'Study abroad', icon: Plane },
+  { to: '/study-in-india', label: 'Study in India', icon: Landmark },
 ]
 
 

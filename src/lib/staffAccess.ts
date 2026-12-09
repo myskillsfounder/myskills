@@ -40,6 +40,8 @@ export const STAFF_SECTIONS = [
   // Study abroad on its own, for the Study abroad desk (docs/supabase-team-desks.sql).
   // 'leads' still opens it too, as it always has.
   'study-abroad',
+  // Study in India: colleges' courses and students' applications (docs/supabase-study-in-india.sql).
+  'study-india',
 ] as const
 
 export type StaffSection = (typeof STAFF_SECTIONS)[number]

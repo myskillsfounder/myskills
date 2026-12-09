@@ -23,6 +23,7 @@ import {
   HeartHandshake,
   Inbox,
   KeyRound,
+  Landmark,
   Layers,
   MessageSquare,
   Plane,
@@ -138,10 +139,12 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/admin/mentor-sessions', label: 'Requests & sessions', icon: CalendarCheck, section: 'mentors', inbox: ['mentor-request'] },
     ],
   },
-  // The institutions themselves, then the students they have interested.
+  // The Study in India desk: colleges' courses and their applicants, then the
+  // training institutes and the students they have interested.
   {
-    label: 'Institutions',
+    label: 'Study in India',
     items: [
+      { to: '/admin/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india' },
       { to: '/admin/institution-partners', label: 'Institutions', icon: GraduationCap, section: 'institution-partners', inbox: ['institution-application'] },
       { to: '/admin/institution-leads', label: 'Institution leads', icon: Target, section: 'demo-requests', inbox: ['institution-lead', 'lead-follow-up'] },
     ],

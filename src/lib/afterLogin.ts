@@ -10,7 +10,7 @@
  * and the dashboard's guard sends them on.
  */
 const KEY = 'myskills.afterLogin'
-const ALLOWED = /^\/(community(\?category=[a-z-]+)?|study-abroad(\/[a-z0-9]+(-[a-z0-9]+)*)?)$/
+const ALLOWED = /^\/(community(\?category=[a-z-]+)?|study-(abroad|in-india)(\/[a-z0-9]+(-[a-z0-9]+)*)?)$/
 
 export const isAfterLoginPath = (path: unknown): path is string => typeof path === 'string' && ALLOWED.test(path)
 
