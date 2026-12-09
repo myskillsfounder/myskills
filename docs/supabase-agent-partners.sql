@@ -3,29 +3,33 @@
 -- (courses, test prep, software, devices and so on).
 --
 -- Decided with Paul:
---   * The team handles everything, as for every partner since 8 Dec 2026. An
---     agent sends a partner request ("An agent"); the team adds the agent and
---     every listing in Admin > Agents. Agents never sign in.
+--   * An agent is part of the internal team (9 Dec 2026): they sign in to
+--     Admin with their own @myskills.org.in account and manage their own
+--     listings and the enquiries about them. They see nothing else.
+--   * Whoever has the 'agents' section (the managers) adds each agent, links
+--     their login, and sees every agent, listing and enquiry.
 --   * Students see the listings on Community > Institutions & products, as
 --     MySkills offers: the agent's name and contact details are never shown.
---   * A student taps Enquire: the enquiry comes to the team (Inbox + email),
---     and the team follows up with the agent and the student.
+--   * A student taps Enquire: the enquiry comes to the agent and the managers
+--     (Inbox), and the team is emailed.
 --
 -- What this does:
---   1. A new staff section, 'agents' (Admin > Team & roles can grant it).
---   2. 'agent' as a partner request role.
---   3. agents, agent_listings, agent_enquiries. No table access for anyone:
+--   1. Two staff sections: 'agents' (the managers: every agent) and
+--      'agent-listings' (an agent: only the agents linked to their login).
+--      Linking an agent's login grants them 'agent-listings'; unlinking takes
+--      it away again.
+--   2. agents, agent_listings, agent_enquiries. No table access for anyone:
 --      only the functions below. Students read published listings of active
 --      agents through public_agent_listings(), which leaves the agent out.
---   4. The Inbox lists new enquiries.
+--   3. The Inbox lists new enquiries, to the managers and to the agent.
 --
 -- Run BEFORE deploying the site version with Agents. Safe to run again.
 -- Depends on docs/supabase-staff-permissions.sql, docs/supabase-course-engine.sql
--- (staff_sections_all), docs/supabase-partner-requests.sql,
+-- (staff_sections_all),
 -- docs/supabase-admin-inbox.sql and the notify_* email helpers.
 
 -- ---------------------------------------------------------------------------
--- 1. The 'agents' staff section
+-- 1. The 'agents' and 'agent-listings' staff sections
 -- ---------------------------------------------------------------------------
 alter table public.staff_permissions drop constraint if exists staff_permissions_section_check;
 alter table public.staff_permissions add constraint staff_permissions_section_check
@@ -33,7 +37,7 @@ alter table public.staff_permissions add constraint staff_permissions_section_ch
     'users', 'assessment', 'certificates', 'feedback',
     'mentors', 'institution-partners', 'demo-requests', 'blog', 'ads', 'wellness',
     'verification', 'mentor-reviews',
-    'overview', 'portal-access', 'partner-leads', 'leads', 'programmes', 'agents'
+    'overview', 'portal-access', 'partner-leads', 'leads', 'programmes', 'agents', 'agent-listings'
   ));
 
 create or replace function public.staff_sections_all()
@@ -44,11 +48,11 @@ as $$
   select array[
     'overview', 'users', 'verification', 'mentor-reviews', 'certificates', 'assessment', 'programmes',
     'partner-leads', 'portal-access', 'mentors', 'wellness', 'institution-partners',
-    'demo-requests', 'leads', 'agents', 'blog', 'ads', 'feedback'
+    'demo-requests', 'leads', 'agents', 'agent-listings', 'blog', 'ads', 'feedback'
   ]::text[];
 $$;
 
--- The functions that list the sections themselves: 'agents' added, each
+-- The functions that list the sections themselves: both added, each
 -- otherwise exactly as it is live (the way 'programmes' was added).
 do $$
 declare
@@ -62,7 +66,7 @@ begin
   loop
     d := pg_get_functiondef(f.oid);
     if d not like '%''programmes'', ''agents''%' then
-      n := replace(d, '''leads'', ''programmes''', '''leads'', ''programmes'', ''agents''');
+      n := replace(d, '''leads'', ''programmes''', '''leads'', ''programmes'', ''agents'', ''agent-listings''');
       if n <> d then
         execute n;
       end if;
@@ -71,76 +75,7 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 2. 'agent' as a partner request
--- ---------------------------------------------------------------------------
-alter table public.partner_requests drop constraint if exists partner_requests_role_check;
-alter table public.partner_requests add constraint partner_requests_role_check
-  check (role in ('mentor', 'wellness', 'guidance', 'internships', 'institutions', 'agent'));
-
-create or replace function public.submit_partner_request(
-  p_role text, p_name text, p_organisation text, p_email text, p_phone text, p_message text
-)
-returns void
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v_email text := lower(btrim(coalesce(p_email, '')));
-  v_org   text := nullif(btrim(coalesce(p_organisation, '')), '');
-  v_label text;
-begin
-  if p_role not in ('mentor', 'wellness', 'guidance', 'internships', 'institutions', 'agent') then
-    raise exception 'Choose how you would like to work with us.';
-  end if;
-  if length(btrim(coalesce(p_name, ''))) = 0 then
-    raise exception 'Enter your name.';
-  end if;
-  if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
-    raise exception 'Enter a valid email address.';
-  end if;
-  if p_role in ('internships', 'institutions') and v_org is null then
-    raise exception 'Enter the name of your organisation.';
-  end if;
-  if length(btrim(coalesce(p_phone, ''))) < 7 then
-    raise exception 'Enter a phone number, so the team can reach you.';
-  end if;
-  if exists (select 1 from public.partner_requests r
-              where lower(r.email) = v_email and r.role = p_role and r.status in ('new', 'contacted')) then
-    raise exception 'We already have your request. The team will contact you soon.';
-  end if;
-  if (select count(*) from public.partner_requests r
-       where lower(r.email) = v_email and r.created_at > now() - interval '1 day') >= 3 then
-    raise exception 'We already have your requests. The team will contact you soon.';
-  end if;
-
-  insert into public.partner_requests (role, name, organisation, email, phone, message, user_id)
-  values (p_role, btrim(p_name), v_org, v_email, nullif(btrim(p_phone), ''),
-          nullif(btrim(coalesce(p_message, '')), ''), auth.uid());
-
-  v_label := case p_role when 'mentor' then 'Mentor' when 'wellness' then 'Counsellor' when 'guidance' then 'Career guide'
-                         when 'internships' then 'Company' when 'agent' then 'Agent' else 'Institution' end;
-  begin
-    perform public.notify_email(
-      format('New partner request: %s', coalesce(v_org, btrim(p_name))),
-      public.notify_layout('Someone wants to partner with MySkills',
-        public.notify_row('As', v_label)
-        || public.notify_row('Name', btrim(p_name))
-        || coalesce(public.notify_row('Organisation', v_org), '')
-        || public.notify_row('Email', v_email)
-        || public.notify_row('Phone', btrim(p_phone))
-        || coalesce(public.notify_row('Message', nullif(btrim(coalesce(p_message, '')), '')), ''),
-        'Open partner requests', 'https://myskills.org.in/admin/partner-verification'));
-  exception when others then
-    null;
-  end;
-end;
-$$;
-revoke execute on function public.submit_partner_request(text, text, text, text, text, text) from public;
-grant execute on function public.submit_partner_request(text, text, text, text, text, text) to anon, authenticated;
-
--- ---------------------------------------------------------------------------
--- 3. Agents, their listings, and students' enquiries
+-- 2. Agents, their listings, and students' enquiries
 -- ---------------------------------------------------------------------------
 create table if not exists public.agents (
   id           uuid primary key default gen_random_uuid(),
@@ -155,8 +90,12 @@ create table if not exists public.agents (
   team_note    text check (length(team_note) <= 2000),
   -- paused: their listings are hidden from students.
   status       text not null default 'active' check (status in ('active', 'paused')),
-  created_by   uuid references auth.users (id) on delete set null
+  created_by   uuid references auth.users (id) on delete set null,
+  -- The agent's own team login (@myskills.org.in), if they manage their listings.
+  user_id      uuid references auth.users (id) on delete set null
 );
+alter table public.agents add column if not exists user_id uuid references auth.users (id) on delete set null;
+create index if not exists agents_user_idx on public.agents (user_id);
 
 create table if not exists public.agent_listings (
   id          uuid primary key default gen_random_uuid(),
@@ -208,6 +147,33 @@ alter table public.agents enable row level security;
 alter table public.agent_listings enable row level security;
 alter table public.agent_enquiries enable row level security;
 revoke all on public.agents, public.agent_listings, public.agent_enquiries from anon, authenticated;
+
+-- A manager (every agent), or the agent themselves (only their own).
+create or replace function public.agents_manager()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select public.has_section_access('agents');
+$$;
+
+create or replace function public.can_manage_agent(p_agent uuid)
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select public.has_section_access('agents')
+      or (public.has_section_access('agent-listings')
+          and exists (select 1 from public.agents a where a.id = p_agent and a.user_id = auth.uid()));
+$$;
+revoke execute on function public.agents_manager() from public, anon;
+revoke execute on function public.can_manage_agent(uuid) from public, anon;
+grant execute on function public.agents_manager() to authenticated;
+grant execute on function public.can_manage_agent(uuid) to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Students: the listings, and enquiring
@@ -314,10 +280,11 @@ grant execute on function public.submit_agent_enquiry(uuid, text, text) to authe
 -- ---------------------------------------------------------------------------
 -- The team
 -- ---------------------------------------------------------------------------
+drop function if exists public.admin_agents();
 create or replace function public.admin_agents()
 returns table (
   id uuid, created_at timestamptz, name text, organisation text, email text, phone text, city text,
-  team_note text, status text, listings int, published int, open_enquiries int
+  team_note text, status text, listings int, published int, open_enquiries int, login_email text
 )
 language plpgsql
 security definer
@@ -326,23 +293,31 @@ stable
 as $$
 #variable_conflict use_column
 begin
-  if not public.has_section_access('agents') then
+  if not (public.has_section_access('agents') or public.has_section_access('agent-listings')) then
     raise exception 'Not authorised.';
   end if;
   return query
-  select a.id, a.created_at, a.name, a.organisation, a.email, a.phone, a.city, a.team_note, a.status,
+  select a.id, a.created_at, a.name, a.organisation, a.email, a.phone, a.city,
+         -- The managers' note (terms, commission) is theirs alone.
+         case when public.agents_manager() then a.team_note end,
+         a.status,
          (select count(*)::int from public.agent_listings l where l.agent_id = a.id),
          (select count(*)::int from public.agent_listings l where l.agent_id = a.id and l.published),
-         (select count(*)::int from public.agent_enquiries e where e.agent_id = a.id and e.status in ('new', 'contacted'))
+         (select count(*)::int from public.agent_enquiries e where e.agent_id = a.id and e.status in ('new', 'contacted')),
+         u.email::text
     from public.agents a
+    left join auth.users u on u.id = a.user_id
+   where public.agents_manager() or a.user_id = auth.uid()
    order by (a.status = 'active') desc, a.name;
 end;
 $$;
 revoke execute on function public.admin_agents() from public, anon;
 grant execute on function public.admin_agents() to authenticated;
 
+drop function if exists public.admin_save_agent(uuid, text, text, text, text, text, text, text);
 create or replace function public.admin_save_agent(
-  p_id uuid, p_name text, p_organisation text, p_email text, p_phone text, p_city text, p_note text, p_status text
+  p_id uuid, p_name text, p_organisation text, p_email text, p_phone text, p_city text, p_note text, p_status text,
+  p_login text default null
 )
 returns uuid
 language plpgsql
@@ -352,6 +327,9 @@ as $$
 declare
   v_id    uuid := p_id;
   v_email text := nullif(lower(btrim(coalesce(p_email, ''))), '');
+  v_login text := nullif(lower(btrim(coalesce(p_login, ''))), '');
+  v_user  uuid;
+  v_old   uuid;
 begin
   if not public.has_section_access('agents') then
     raise exception 'Not authorised.';
@@ -365,6 +343,19 @@ begin
   if coalesce(p_status, 'active') not in ('active', 'paused') then
     raise exception 'Choose active or paused.';
   end if;
+  if v_login is not null then
+    if v_login not like '%@myskills.org.in' then
+      raise exception 'The agent''s login must be their @myskills.org.in email.';
+    end if;
+    select u.id into v_user from auth.users u where lower(u.email) = v_login;
+    if v_user is null then
+      raise exception 'Nobody has signed in with % yet. Ask them to sign in once with Google, then try again.', v_login;
+    end if;
+  end if;
+
+  if v_id is not null then
+    select a.user_id into v_old from public.agents a where a.id = v_id;
+  end if;
 
   if v_id is null then
     insert into public.agents (name, organisation, email, phone, city, team_note, status, created_by)
@@ -372,21 +363,34 @@ begin
             nullif(btrim(coalesce(p_phone, '')), ''), nullif(btrim(coalesce(p_city, '')), ''),
             nullif(btrim(coalesce(p_note, '')), ''), coalesce(p_status, 'active'), auth.uid())
     returning agents.id into v_id;
+    update public.agents set user_id = v_user where id = v_id;
   else
     update public.agents
        set name = btrim(p_name), organisation = nullif(btrim(coalesce(p_organisation, '')), ''), email = v_email,
            phone = nullif(btrim(coalesce(p_phone, '')), ''), city = nullif(btrim(coalesce(p_city, '')), ''),
-           team_note = nullif(btrim(coalesce(p_note, '')), ''), status = coalesce(p_status, 'active'), updated_at = now()
+           team_note = nullif(btrim(coalesce(p_note, '')), ''), status = coalesce(p_status, 'active'),
+           user_id = v_user, updated_at = now()
      where id = v_id;
     if not found then
       raise exception 'That agent no longer exists.';
     end if;
   end if;
+
+  -- Their own access follows the link: given when linked, taken away when
+  -- they no longer manage any agent.
+  if v_user is not null then
+    insert into public.staff_permissions (user_id, section) values (v_user, 'agent-listings')
+    on conflict (user_id, section) do nothing;
+  end if;
+  if v_old is not null and v_old is distinct from v_user
+     and not exists (select 1 from public.agents a where a.user_id = v_old) then
+    delete from public.staff_permissions where user_id = v_old and section = 'agent-listings';
+  end if;
   return v_id;
 end;
 $$;
-revoke execute on function public.admin_save_agent(uuid, text, text, text, text, text, text, text) from public, anon;
-grant execute on function public.admin_save_agent(uuid, text, text, text, text, text, text, text) to authenticated;
+revoke execute on function public.admin_save_agent(uuid, text, text, text, text, text, text, text, text) from public, anon;
+grant execute on function public.admin_save_agent(uuid, text, text, text, text, text, text, text, text) to authenticated;
 
 create or replace function public.admin_agent_listings(p_agent uuid)
 returns setof public.agent_listings
@@ -396,7 +400,7 @@ set search_path = public
 stable
 as $$
 begin
-  if not public.has_section_access('agents') then
+  if not public.can_manage_agent(p_agent) then
     raise exception 'Not authorised.';
   end if;
   return query select * from public.agent_listings l where l.agent_id = p_agent order by l.sort_order, l.created_at desc;
@@ -419,8 +423,16 @@ declare
   v_link text := nullif(btrim(coalesce(p_link, '')), '');
   v_img  text := nullif(btrim(coalesce(p_image, '')), '');
   v_hl   text[];
+  v_agent uuid := p_agent;
 begin
-  if not public.has_section_access('agents') then
+  -- An existing listing stays with its agent, whatever is passed.
+  if v_id is not null then
+    select l.agent_id into v_agent from public.agent_listings l where l.id = v_id;
+    if not found then
+      raise exception 'That listing no longer exists.';
+    end if;
+  end if;
+  if not public.can_manage_agent(v_agent) then
     raise exception 'Not authorised.';
   end if;
   if p_kind not in ('institution', 'product') then
@@ -444,12 +456,12 @@ begin
   v_hl := v_hl[1:6];
 
   if v_id is null then
-    if not exists (select 1 from public.agents where id = p_agent) then
+    if not exists (select 1 from public.agents where id = v_agent) then
       raise exception 'That agent no longer exists.';
     end if;
     insert into public.agent_listings (agent_id, kind, title, provider, category, location, summary, details,
                                        highlights, price, link, image_url, published)
-    values (p_agent, p_kind, btrim(p_title), nullif(btrim(coalesce(p_provider, '')), ''),
+    values (v_agent, p_kind, btrim(p_title), nullif(btrim(coalesce(p_provider, '')), ''),
             nullif(btrim(coalesce(p_category, '')), ''), nullif(btrim(coalesce(p_location, '')), ''),
             btrim(p_summary), nullif(btrim(coalesce(p_details, '')), ''), v_hl,
             nullif(btrim(coalesce(p_price, '')), ''), v_link, v_img, coalesce(p_published, false))
@@ -479,7 +491,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if not public.has_section_access('agents') then
+  if not public.can_manage_agent((select l.agent_id from public.agent_listings l where l.id = p_id)) then
     raise exception 'Not authorised.';
   end if;
   delete from public.agent_listings where id = p_id;
@@ -501,7 +513,7 @@ stable
 as $$
 #variable_conflict use_column
 begin
-  if not public.has_section_access('agents') then
+  if not (public.has_section_access('agents') or public.has_section_access('agent-listings')) then
     raise exception 'Not authorised.';
   end if;
   return query
@@ -513,6 +525,7 @@ begin
     left join public.agents a on a.id = e.agent_id
     left join public.profiles hp on hp.id = e.handled_by
     left join auth.users hu on hu.id = e.handled_by
+   where public.agents_manager() or a.user_id = auth.uid()
    order by (e.status in ('new', 'contacted')) desc, e.created_at desc;
 end;
 $$;
@@ -526,7 +539,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if not public.has_section_access('agents') then
+  if not public.can_manage_agent((select e.agent_id from public.agent_enquiries e where e.id = p_id)) then
     raise exception 'Not authorised.';
   end if;
   if p_status not in ('new', 'contacted', 'closed') then
@@ -545,19 +558,13 @@ revoke execute on function public.admin_update_agent_enquiry(uuid, text, text) f
 grant execute on function public.admin_update_agent_enquiry(uuid, text, text) to authenticated;
 
 -- ---------------------------------------------------------------------------
--- 4. The Inbox: new enquiries, and "Agent" on partner requests
+-- 3. The Inbox: new enquiries, to the managers and to the agent
 -- ---------------------------------------------------------------------------
 do $$
 declare
   d text := pg_get_functiondef('public.admin_inbox()'::regprocedure);
   changed boolean := false;
 begin
-  if position('when ''agent'' then ''Agent''' in d) = 0
-     and position('when ''internships'' then ''Company'' else ''Institution'' end' in d) > 0 then
-    d := replace(d, 'when ''internships'' then ''Company'' else ''Institution'' end',
-                    'when ''internships'' then ''Company'' when ''agent'' then ''Agent'' else ''Institution'' end');
-    changed := true;
-  end if;
   if position('agent-enquiry' in d) = 0 then
     if position('order by 5 asc;' in d) = 0 then
       raise exception 'admin_inbox() has a different shape than expected; nothing was changed.';
@@ -566,7 +573,9 @@ begin
   -- A student asking about an agent's institution or product, not yet contacted.
   select 'agent-enquiry', ae.id, ae.name, ae.listing_title, ae.created_at
     from public.agent_enquiries ae
-   where ae.status = 'new' and public.has_section_access('agents')
+   where ae.status = 'new'
+     and (public.has_section_access('agents')
+          or exists (select 1 from public.agents ag where ag.id = ae.agent_id and ag.user_id = auth.uid()))
 
   order by 5 asc;$p$);
     changed := true;
@@ -577,7 +586,7 @@ begin
 end $$;
 
 -- Check: the section is grantable, the tables exist, and the Inbox has enquiries.
-select 'agents' = any (public.staff_sections_all()) as section_ready,
+select 'agent-listings' = any (public.staff_sections_all()) as sections_ready,
        (select count(*) from public.agents) as agents,
        (select count(*) from public.agent_listings) as listings,
        position('agent-enquiry' in pg_get_functiondef('public.admin_inbox()'::regprocedure)) > 0 as inbox_has_enquiries;

@@ -1,8 +1,9 @@
 /**
- * Agents (docs/supabase-agent-partners.sql): partners who represent several
- * institutions and products. The team adds each agent and every listing in
- * Admin; students see the listings as MySkills offers (never the agent) and
- * send an enquiry, which the team follows up (Paul, 9 Dec 2026).
+ * Agents (docs/supabase-agent-partners.sql): team members who represent
+ * several institutions and products. A manager adds each agent and links
+ * their @myskills.org.in login; the agent then manages their own listings and
+ * enquiries in Admin. Students see the listings as MySkills offers (never the
+ * agent) and send an enquiry (Paul, 9 Dec 2026).
  */
 import { supabase } from './supabase'
 
@@ -81,6 +82,8 @@ export interface Agent {
   listings: number
   published: number
   open_enquiries: number
+  /** The agent's own team login, if linked. */
+  login_email: string | null
 }
 
 export interface AgentDraft {
@@ -91,6 +94,8 @@ export interface AgentDraft {
   city: string
   team_note: string
   status: AgentStatus
+  /** Their @myskills.org.in email, to sign in and manage their own listings. */
+  login: string
 }
 
 /** Null (not an error) until the SQL is run. */
@@ -113,6 +118,7 @@ export async function saveAgent(id: string | null, d: AgentDraft): Promise<strin
     p_city: d.city,
     p_note: d.team_note,
     p_status: d.status,
+    p_login: d.login,
   })
   if (error) teamFail(error)
   return data as string

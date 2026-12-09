@@ -4,18 +4,20 @@ import { Inbox, Plus, Store } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import { fetchAgents, fetchEnquiries, type Agent, type Enquiry } from '@/lib/agents'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
+import { useStaffAccessContext } from '@/lib/staffAccess'
 import { AgentCard, AgentForm, EnquiryCard, NoAgents } from '@/components/admin/AgentsAdmin'
 import { Alert, Button, Chip, EmptyState, PageHeader, Skeleton } from '@/components/ui'
 
 /**
- * Agents (Paul, 9 Dec 2026): partners who represent several institutions and
- * products. The team adds the agent and each listing; students see the
- * listings on Community > Institutions & products, never the agent, and their
- * enquiries come here for the team to follow up (docs/supabase-agent-partners.sql).
+ * Agents (Paul, 9 Dec 2026): team members who represent several institutions
+ * and products. A manager ('agents') adds each agent, links their login and
+ * sees everything; an agent ('agent-listings') sees only their own listings
+ * and enquiries here. Students see the listings on Community > Institutions &
+ * products, never the agent (docs/supabase-agent-partners.sql).
  */
 export const Route = createFileRoute('/admin/_layout/agents')({
   component: () => (
-    <RequireSection section="agents">
+    <RequireSection section={['agents', 'agent-listings']}>
       <AgentsPage />
     </RequireSection>
   ),
@@ -25,6 +27,8 @@ type Tab = 'agents' | 'enquiries'
 type EnqFilter = 'open' | 'closed'
 
 function AgentsPage() {
+  const { isAdmin, sections } = useStaffAccessContext()
+  const manager = isAdmin === true || (sections?.includes('agents') ?? false)
   const [agents, setAgents] = useState<Agent[] | null>()
   const [enquiries, setEnquiries] = useState<Enquiry[] | null>()
   const [error, setError] = useState('')
@@ -58,10 +62,14 @@ function AgentsPage() {
     <>
       <PageHeader
         eyebrow="Agents"
-        title="Agents & listings"
-        subtitle="Agents represent several institutions and products. The team lists them for students, and follows up every enquiry."
+        title={manager ? 'Agents & listings' : 'My listings'}
+        subtitle={
+          manager
+            ? 'Agents represent several institutions and products. Add an agent and link their login, and they manage their own listings.'
+            : 'Your institutions and products, as students see them, and the enquiries about them. Students never see your name or contact details.'
+        }
         actions={
-          shown === 'agents' && agents ? (
+          manager && shown === 'agents' && agents ? (
             <Button size="sm" icon={Plus} disabled={adding} onClick={() => setAdding(true)}>
               Add an Agent
             </Button>
@@ -90,7 +98,7 @@ function AgentsPage() {
         <>
           <div className="mb-5 flex flex-wrap gap-2">
             <Chip active={shown === 'agents'} icon={Store} onClick={() => setTab('agents')}>
-              Agents · {agents.length}
+              {manager ? `Agents · ${agents.length}` : 'Listings'}
             </Chip>
             <Chip active={shown === 'enquiries'} icon={Inbox} onClick={() => setTab('enquiries')}>
               Enquiries · {open.length} open
@@ -108,7 +116,11 @@ function AgentsPage() {
                   }}
                 />
               )}
-              {agents.length === 0 && !adding ? <NoAgents /> : agents.map((a) => <AgentCard key={a.id} agent={a} onChanged={() => void load()} />)}
+              {agents.length === 0 && !adding ? (
+                <NoAgents manager={manager} />
+              ) : (
+                agents.map((a) => <AgentCard key={a.id} agent={a} manager={manager} onChanged={() => void load()} />)
+              )}
             </div>
           ) : (
             <>

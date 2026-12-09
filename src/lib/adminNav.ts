@@ -49,6 +49,8 @@ export type NavItem = {
   /** 'any' = every staff member (the Inbox lists only what their sections allow);
    *  null = full admins only. */
   section: StaffSection | null | 'any'
+  /** Hidden from anyone who also has this section (it has a fuller page at the same address). */
+  hideWith?: StaffSection
   /** The Inbox items this page deals with, so the Dashboard can say what waits where. */
   inbox?: InboxKind[]
 }
@@ -149,6 +151,8 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Agents',
     items: [
       { to: '/admin/agents', label: 'Agents & listings', icon: Store, section: 'agents', inbox: ['agent-enquiry'] },
+      // An agent's own view of the same page.
+      { to: '/admin/agents', label: 'My listings', icon: Store, section: 'agent-listings', hideWith: 'agents', inbox: ['agent-enquiry'] },
     ],
   },
   {
@@ -171,7 +175,13 @@ export function visibleGroups(isAdmin: boolean, sections: StaffSection[]) {
   return ADMIN_GROUPS.map((g) => ({
     ...g,
     items: g.items.filter((t) =>
-      t.section === 'any' ? true : t.section === null ? isAdmin : isAdmin || sections.includes(t.section),
+      t.hideWith && (isAdmin || sections.includes(t.hideWith))
+        ? false
+        : t.section === 'any'
+          ? true
+          : t.section === null
+            ? isAdmin
+            : isAdmin || sections.includes(t.section),
     ),
   })).filter((g) => g.items.length > 0)
 }

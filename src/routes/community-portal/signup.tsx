@@ -10,7 +10,6 @@ import {
   GraduationCap,
   HeartHandshake,
   Loader2,
-  Store,
   Users,
   type LucideIcon,
 } from 'lucide-react'
@@ -43,7 +42,6 @@ const ROLE_ICONS: Record<PortalRole, LucideIcon> = {
   guidance: Compass,
   internships: Briefcase,
   institutions: Building2,
-  agent: Store,
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -78,7 +76,7 @@ function PartnerRequestPage() {
     const next: Errors = {}
     if (!role) next.role = 'Choose how you would like to work with us.'
     if (!name.trim()) next.name = 'Enter your name.'
-    if (info?.organisation && !info.organisationOptional && !organisation.trim()) next.organisation = `Enter the ${info.organisation.toLowerCase()}.`
+    if (info?.organisation && !organisation.trim()) next.organisation = `Enter the ${info.organisation.toLowerCase()}.`
     if (!EMAIL_RE.test(email.trim())) next.email = 'Enter a valid email address.'
     if (phone.replace(/\D/g, '').length < 7) next.phone = 'Enter a phone number, so the team can reach you.'
     setErrors(next)
@@ -111,7 +109,7 @@ function PartnerRequestPage() {
           <p className="mt-3 hidden max-w-md text-sm leading-relaxed text-ink-300 sm:block">
             {info
               ? info.blurb
-              : 'Mentors, counsellors, career guides, companies, institutions and agents work with MySkills to help students who have practised, scored and earned certificates.'}
+              : 'Mentors, counsellors, career guides, companies and institutions work with MySkills to help students who have practised, scored and earned certificates.'}
           </p>
         </div>
 
@@ -189,7 +187,7 @@ function PartnerRequestPage() {
               {info?.organisation && (
                 <Input
                   label={info.organisation}
-                  required={!info.organisationOptional}
+                  required
                   value={organisation}
                   onChange={(e) => (setOrganisation(e.target.value), clear('organisation'))}
                   error={errors.organisation}

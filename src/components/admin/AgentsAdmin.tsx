@@ -25,7 +25,7 @@ const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'n
 
 /* -- An agent ---------------------------------------------------------------- */
 
-const EMPTY_AGENT: AgentDraft = { name: '', organisation: '', email: '', phone: '', city: '', team_note: '', status: 'active' }
+const EMPTY_AGENT: AgentDraft = { name: '', organisation: '', email: '', phone: '', city: '', team_note: '', status: 'active', login: '' }
 
 export function AgentForm({ agent, onSaved, onCancel }: { agent?: Agent; onSaved: () => void; onCancel: () => void }) {
   const [d, setD] = useState<AgentDraft>(
@@ -38,6 +38,7 @@ export function AgentForm({ agent, onSaved, onCancel }: { agent?: Agent; onSaved
           city: agent.city ?? '',
           team_note: agent.team_note ?? '',
           status: agent.status,
+          login: agent.login_email ?? '',
         }
       : EMPTY_AGENT,
   )
@@ -48,6 +49,7 @@ export function AgentForm({ agent, onSaved, onCancel }: { agent?: Agent; onSaved
   async function save(e: React.FormEvent) {
     e.preventDefault()
     if (d.name.trim().length < 2) return setError('Enter the agent’s name.')
+    if (d.login.trim() && !/@myskills\.org\.in$/i.test(d.login.trim())) return setError('The login must be their @myskills.org.in email.')
     setBusy(true)
     setError('')
     try {
@@ -68,6 +70,16 @@ export function AgentForm({ agent, onSaved, onCancel }: { agent?: Agent; onSaved
         <Input label="Phone" required={false} value={d.phone} onChange={set('phone')} maxLength={32} />
         <Input label="Email" type="email" required={false} value={d.email} onChange={set('email')} maxLength={320} />
         <Input label="City" required={false} value={d.city} onChange={set('city')} maxLength={80} />
+        <Input
+          label="Their team login"
+          type="email"
+          required={false}
+          value={d.login}
+          onChange={set('login')}
+          maxLength={320}
+          placeholder="name@myskills.org.in"
+          hint="So they can sign in to Admin and manage their own listings. They must have signed in once with this Google account."
+        />
       </div>
       <Textarea
         label="Team note"
@@ -359,8 +371,9 @@ function Listings({ agent, onChanged }: { agent: Agent; onChanged: () => void })
   )
 }
 
-export function AgentCard({ agent, onChanged }: { agent: Agent; onChanged: () => void }) {
-  const [open, setOpen] = useState(false)
+export function AgentCard({ agent, manager, onChanged }: { agent: Agent; manager: boolean; onChanged: () => void }) {
+  // An agent opens straight onto their listings.
+  const [open, setOpen] = useState(!manager)
   const [editing, setEditing] = useState(false)
 
   if (editing) {
@@ -403,30 +416,39 @@ export function AgentCard({ agent, onChanged }: { agent: Agent; onChanged: () =>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {agent.status === 'paused' && <Badge tone="warning">Paused · listings hidden</Badge>}
+          {manager && (agent.login_email ? <Badge tone="success">Signs in as {agent.login_email}</Badge> : <Badge tone="neutral">No login</Badge>)}
           {agent.open_enquiries > 0 && <Badge tone="brand">{agent.open_enquiries} open enquiries</Badge>}
         </div>
       </div>
-      {agent.team_note && <p className="mt-3 whitespace-pre-line rounded-xl bg-ink-50 p-3 text-sm text-ink-700">{agent.team_note}</p>}
+      {manager && agent.team_note && <p className="mt-3 whitespace-pre-line rounded-xl bg-ink-50 p-3 text-sm text-ink-700">{agent.team_note}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button size="sm" variant={open ? 'primary' : 'secondary'} icon={ChevronDown} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           Listings · {agent.listings}
           {agent.listings > 0 && ` (${agent.published} shown)`}
         </Button>
-        <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setEditing(true)}>
-          Edit Agent
-        </Button>
+        {manager && (
+          <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setEditing(true)}>
+            Edit Agent
+          </Button>
+        )}
       </div>
       {open && <Listings agent={agent} onChanged={onChanged} />}
     </article>
   )
 }
 
-export function NoAgents() {
-  return (
+export function NoAgents({ manager }: { manager: boolean }) {
+  return manager ? (
     <EmptyState
       icon={Store}
       title="No agents yet"
-      description="Add an agent once the team has agreed to work with them, then add their institutions and products."
+      description="Add an agent, link their team login, then they (or you) add their institutions and products."
+    />
+  ) : (
+    <EmptyState
+      icon={Store}
+      title="You aren’t set up as an agent yet"
+      description="Ask the person who manages agents to link your login to your agent profile."
     />
   )
 }
