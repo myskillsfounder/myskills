@@ -7,9 +7,6 @@ import { ensureProfile } from '@/lib/profile'
 import { requireSession } from '@/lib/guards'
 import { homePath } from '@/lib/device'
 import { takeAfterOnboarding } from '@/lib/afterOnboarding'
-import { planFor, START_PROGRAMME } from '@/lib/onboardingContent'
-import { setProgrammePath } from '@/lib/foundationPath'
-import { clearGuideAnswers, peekGuideAnswers } from '@/lib/guideAnswers'
 import { GlowOrb, GridBackdrop } from '@/components/landing/GridBackdrop'
 
 export const Route = createFileRoute('/onboarding')({
@@ -23,9 +20,6 @@ export const Route = createFileRoute('/onboarding')({
  * onboarded, creates the profile row, counts the sign-up, and goes on: to the
  * test they were heading for, or home, to Study rooms. Where they are and their
  * goal are optional now, on the profile (components/profile/AboutYouCard.tsx).
- *
- * The AI guide (routes/start.tsx) may already have asked those before sign-up:
- * its answers are kept, as onboarding's used to be.
  */
 function OnboardingPage() {
   const router = useRouter()
@@ -35,24 +29,12 @@ function OnboardingPage() {
   async function finish() {
     setError(undefined)
     try {
-      const guide = peekGuideAnswers()
-      const level = guide?.level === 'experienced' ? 'experienced' : 'beginner'
-      const method = await completeOnboarding(
-        guide ? { career_stage: guide.stage, goals: [guide.goal], start_level: level } : undefined,
-      )
-      if (guide) {
-        clearGuideAnswers()
-        // Their starting point in Digital Marketing, kept per programme; before
-        // the Foundation SQL is run this can't be saved, and that page asks again.
-        if (planFor(guide.stage, guide.goal, guide.focus, level).start === 'marketing') {
-          await setProgrammePath(START_PROGRAMME.marketing, level).catch(() => {})
-        }
-      }
+      const method = await completeOnboarding()
       // Create their profile row now: an assessment result points at it. If
       // this fails, whatever needs it next creates it.
       await ensureProfile().catch(() => {})
       trackSignUp(method)
-      trackEvent('onboarding_finish', { start: guide ? 'guide' : 'sign-in' })
+      trackEvent('onboarding_finish', { start: 'sign-in' })
       router.navigate({ href: takeAfterOnboarding() ?? homePath(), replace: true })
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not set up your account. Please try again.')

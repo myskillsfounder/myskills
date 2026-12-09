@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { isPhone } from '@/lib/device'
 import { Link } from '@tanstack/react-router'
-import { Menu, Sparkles, X } from 'lucide-react'
-import { GUIDE_ON, setSiteMode } from '@/lib/siteMode'
+import { Menu, X } from 'lucide-react'
 import { useAuthUser } from '@/lib/useAuth'
 
 /*
@@ -47,7 +45,6 @@ const THEMES = {
     tagline: 'text-ink-500',
     link: 'relative py-1 text-sm font-medium text-ink-500 transition-colors hover:text-ink-900',
     active: 'text-ink-900 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand-600',
-    pill: 'inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100',
     logIn: 'press inline-flex h-10 items-center rounded-xl border border-ink-200 px-4 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50',
     toggle: 'flex items-center justify-center rounded-md p-2 text-ink-700 lg:hidden',
     mobile: 'border-t border-ink-100 px-4 pb-4 lg:hidden',
@@ -61,7 +58,6 @@ const THEMES = {
     tagline: 'text-white/60',
     link: 'relative py-1 text-sm font-medium text-white/65 transition-colors hover:text-white',
     active: 'text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand-300',
-    pill: 'inline-flex items-center gap-1.5 rounded-full border border-brand-300/30 bg-white/[0.06] px-3 py-1.5 text-sm font-semibold text-brand-100 backdrop-blur transition-colors hover:bg-white/10',
     logIn: 'press inline-flex h-10 items-center rounded-xl border border-white/25 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10',
     toggle: 'flex items-center justify-center rounded-md p-2 text-white/80 lg:hidden',
     mobile: 'border-t border-white/10 px-4 pb-4 lg:hidden',
@@ -118,13 +114,6 @@ export function Navbar({ dark = false }: { dark?: boolean } = {}) {
               </Link>
             ) : (
               <>
-                {/* Back to the AI guide, the computer's other way in (lib/siteMode.ts). */}
-                {GUIDE_ON && !isPhone() && (
-                  <Link to="/start" onClick={() => setSiteMode('ai')} className={t.pill}>
-                    <Sparkles size={14} />
-                    Try the AI guide
-                  </Link>
-                )}
                 <Link to="/login" className={t.logIn}>
                   Log In
                 </Link>
