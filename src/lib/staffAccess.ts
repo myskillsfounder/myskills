@@ -16,7 +16,6 @@ export const STAFF_SECTIONS = [
   'institution-partners',
   'demo-requests',
   'blog',
-  'ads',
   'wellness',
   'verification',
   'mentor-reviews',
