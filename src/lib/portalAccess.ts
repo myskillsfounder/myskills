@@ -35,9 +35,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     organisation: 'College or university name',
     introHint: 'The courses you offer, your city and country, and your website.',
     perks: [
-      'Your courses shown to students looking to study in India or abroad',
-      'The MySkills team handles enquiries and passes on students who are a fit',
-      'One person at MySkills to work with',
+      'Your courses in front of students planning where to study',
+      'Listed alongside other colleges and edtech brands',
+      'The MySkills team handles enquiries and sends you students who fit',
     ],
   },
   {
@@ -48,9 +48,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     organisation: 'Consultancy name',
     introHint: 'The countries and colleges you work with, how long you have done it, and your website.',
     perks: [
+      'Reach students choosing a college in India or abroad',
+      'Your brand alongside other edtech brands on MySkills',
       'The MySkills team works with you directly',
-      'Students’ enquiries about the colleges you work with reach you through the team',
-      'One person at MySkills to work with',
     ],
   },
   {
@@ -61,9 +61,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     organisation: 'Company name',
     introHint: 'What the company does, the kinds of roles you could offer, and your website.',
     perks: [
-      'Meet students who have practised real scenarios and earned a score',
+      'Meet students who have practised and earned a score',
       'See each student’s Global Readiness Score and certificates',
-      'A signed-off internship earns the student points in their score',
+      'The MySkills team screens applicants, so you see a shortlist',
     ],
   },
   {
@@ -73,9 +73,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     blurb: 'Guide students one to one and vouch for the skills they earn.',
     introHint: 'Your experience, and a LinkedIn link if you have one. It helps us verify you quickly.',
     perks: [
-      'See a student’s aptitude report before you say yes',
-      'Sessions on your schedule; pause new requests any time',
-      'Award skill badges and verify projects with your name on them',
+      'Your profile in front of students looking for guidance',
+      'See a student’s results before you meet them',
+      'The MySkills team arranges requests and sessions',
     ],
   },
   {
@@ -86,9 +86,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     organisation: 'Institute name',
     introHint: 'The courses you run, your city, and your website or Google listing.',
     perks: [
-      'A verified partner listing that students can find',
-      'Keep track of the students enrolled with you',
-      'Student ratings that build trust with future students',
+      'A listing students find on MySkills',
+      'Your institute alongside other edtech brands',
+      'Student ratings that build trust',
     ],
   },
   {
@@ -98,9 +98,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     blurb: 'Support students privately when practice alone can’t fix it.',
     introHint: 'Your qualifications and registration, and how you work with students.',
     perks: [
-      'The MySkills team assigns students to you',
-      'You log only the date of each session: what you discuss is never recorded',
-      'You see a student’s contact details and nothing more',
+      'The MySkills team brings students to you',
+      'What you discuss stays private',
+      'One MySkills team to work with',
     ],
   },
   {
@@ -110,9 +110,9 @@ export const PORTAL_ROLES: PortalRoleInfo[] = [
     blurb: 'Help students work out which track to take and what comes next.',
     introHint: 'Your background in careers or hiring, and a LinkedIn link if you have one.',
     perks: [
-      'The MySkills team assigns students to you',
-      'See a student’s score, certificates and progress to guide them well',
-      'Log each session by date, nothing more',
+      'The MySkills team brings students to you',
+      'See a student’s score and progress to guide them well',
+      'One MySkills team to work with',
     ],
   },
 ]

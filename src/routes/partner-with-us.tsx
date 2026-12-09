@@ -50,6 +50,13 @@ const ROLE_ICONS: Record<PortalRole, LucideIcon> = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// What partnering gives them, before they pick a kind (Paul, 9 Dec 2026).
+const WHY = [
+  'Your brand in front of students',
+  'Listed alongside other edtech brands',
+  'One MySkills team handles the rest',
+]
+
 const NEXT_STEPS = [
   'The MySkills team reads your request.',
   'We call or email you to talk it through.',
@@ -115,13 +122,21 @@ function PartnerRequestPage() {
           </Link>
           <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-300 lg:mt-8">Partner with MySkills</p>
           <h1 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-4xl">
-            {info ? `Partner with us as ${info.label.replace(/^An? /, 'a ')}` : 'Work with students who are ready'}
+            {info ? `Partner with us as ${info.label.replace(/^An? /, 'a ')}` : 'Connect with students on MySkills'}
           </h1>
           <p className="mt-3 hidden max-w-md text-sm leading-relaxed text-ink-300 sm:block">
             {info
               ? info.blurb
-              : 'Colleges and universities in India and abroad, education consultants, companies, mentors, training institutes, counsellors and career guides work with MySkills to help students study, intern and grow.'}
+              : 'For colleges, education consultants, companies and mentors.'}
           </p>
+          <ul className="mt-6 hidden space-y-2.5 sm:block">
+            {(info?.perks ?? WHY).map((p) => (
+              <li key={p} className="flex items-start gap-2.5 text-sm text-white/85">
+                <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emerald-400" />
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-8 hidden rounded-2xl bg-white/[0.06] p-5 lg:mt-12 lg:block">
