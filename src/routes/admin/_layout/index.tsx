@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { errorMessage } from '@/lib/errors'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, Navigate } from '@tanstack/react-router'
 import {
   Activity,
   ArrowDownRight,
@@ -31,6 +31,8 @@ import { fetchDashboardAnalytics, fetchDashboardExtra, type DashboardAnalytics, 
 import { useStaffAccessContext } from '@/lib/staffAccess'
 import { fetchInternshipOverview, type InternshipOverview } from '@/lib/internships'
 import { Alert, PageHeader, Skeleton } from '@/components/ui'
+import { DeskBoard } from '@/components/admin/ControlCentre'
+import { deskHome, homeDesk, isChief, myDesks } from '@/lib/desks'
 
 // The numbers, and only the numbers: how many users, how many come back, and
 // how the programmes, partners and internships are growing. What needs doing
@@ -295,13 +297,23 @@ function DashboardPage() {
     </>
   )
 
+  // A desk person's home is their desk (a super admin stays here).
+  const chief = isAdmin !== null && sections !== null && isChief(isAdmin, sections)
+  const desk = isAdmin === false && sections && !chief ? homeDesk(myDesks(false, sections)) : undefined
+  if (desk) return <Navigate to={deskHome(desk)} replace />
+
   return (
     <>
       <PageHeader
-        eyebrow="MySkills Admin"
-        title="Dashboard"
-        subtitle="How MySkills is growing: users, programmes, mentors, institutions and internships."
+        eyebrow={isAdmin ? 'Super admin' : 'MySkills Admin'}
+        title={chief ? 'Control centre' : 'Dashboard'}
+        subtitle={
+          chief
+            ? 'Every desk and what is waiting on it, then how MySkills is growing.'
+            : 'How MySkills is growing: users, programmes, mentors, institutions and internships.'
+        }
       />
+      {chief && <DeskBoard />}
 
       {!canSeeNumbers ? (
         <>
