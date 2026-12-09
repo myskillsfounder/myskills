@@ -265,8 +265,8 @@ for (const key of ['hub', 'mentors', 'institutions', 'companies']) {
  */
 const PRIVATE_ROUTES = [
   '/dashboard', '/practice', '/profile', '/certificate', '/wellness',
-  '/feedback', '/games', '/learning', '/internships',
-  '/resources', '/tests', '/onboarding', '/assessment', '/login',
+  '/feedback', '/internships',
+  '/onboarding', '/assessment', '/login',
   '/forgot-password', '/reset-password',
 ]
 

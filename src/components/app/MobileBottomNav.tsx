@@ -47,7 +47,6 @@ const HIDE_EXACT = new Set([
   '/assessment',
   '/certificate',
   '/become-a-mentor',
-  '/career-readiness-waitlist',
   '/career-readiness-assessment',
   '/aptitude-assessment',
   '/foundation-assessment',

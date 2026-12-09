@@ -11,24 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WellnessRouteImport } from './routes/wellness'
 import { Route as WelcomeRouteImport } from './routes/welcome'
-import { Route as TestsRouteImport } from './routes/tests'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SupportRouteImport } from './routes/support'
-import { Route as StartRouteImport } from './routes/start'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PracticeRouteImport } from './routes/practice'
-import { Route as PartnershipsRouteImport } from './routes/partnerships'
 import { Route as PartnerWithUsRouteImport } from './routes/partner-with-us'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MentorsRouteImport } from './routes/mentors'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as LearningRouteImport } from './routes/learning'
 import { Route as InternshipsRouteImport } from './routes/internships'
-import { Route as GamesRouteImport } from './routes/games'
 import { Route as FoundationAssessmentRouteImport } from './routes/foundation-assessment'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FeedbackRouteImport } from './routes/feedback'
@@ -39,7 +32,6 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CertificateRouteImport } from './routes/certificate'
-import { Route as CareerReadinessWaitlistRouteImport } from './routes/career-readiness-waitlist'
 import { Route as CareerReadinessAssessmentRouteImport } from './routes/career-readiness-assessment'
 import { Route as CareerReadinessRouteImport } from './routes/career-readiness'
 import { Route as BecomeAnInternshipPartnerRouteImport } from './routes/become-an-internship-partner'
@@ -55,11 +47,9 @@ import { Route as StudyAbroadIndexRouteImport } from './routes/study-abroad.inde
 import { Route as ProgrammesIndexRouteImport } from './routes/programmes.index'
 import { Route as CommunityIndexRouteImport } from './routes/community/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as StudyRoomsRoomRouteImport } from './routes/study-rooms.$room'
 import { Route as StudyInIndiaSlugRouteImport } from './routes/study-in-india.$slug'
 import { Route as StudyAbroadSlugRouteImport } from './routes/study-abroad.$slug'
-import { Route as PartnershipsLoginRouteImport } from './routes/partnerships/login'
 import { Route as HqLoginRouteImport } from './routes/hq/login'
 import { Route as HqLayoutRouteImport } from './routes/hq/_layout'
 import { Route as CommunityMentorsRouteImport } from './routes/community/mentors'
@@ -68,10 +58,8 @@ import { Route as CommunityInternshipsRouteImport } from './routes/community/int
 import { Route as CommunityInstitutionsRouteImport } from './routes/community/institutions'
 import { Route as CareerModuleSlugRouteImport } from './routes/career-module.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
-import { Route as AdminSplatRouteImport } from './routes/admin/$'
 import { Route as ProgrammesSlugIndexRouteImport } from './routes/programmes.$slug.index'
 import { Route as HqLayoutIndexRouteImport } from './routes/hq/_layout/index'
-import { Route as CommunityFocusRoomsIndexRouteImport } from './routes/community/focus-rooms.index'
 import { Route as ProgrammesSlugFinalRouteImport } from './routes/programmes.$slug.final'
 import { Route as ProgrammesSlugAptitudeRouteImport } from './routes/programmes.$slug.aptitude'
 import { Route as HqLayoutWellnessRouteImport } from './routes/hq/_layout/wellness'
@@ -94,10 +82,7 @@ import { Route as HqLayoutInstitutionLeadsRouteImport } from './routes/hq/_layou
 import { Route as HqLayoutInboxRouteImport } from './routes/hq/_layout/inbox'
 import { Route as HqLayoutFoundationRouteImport } from './routes/hq/_layout/foundation'
 import { Route as HqLayoutFeedbackRouteImport } from './routes/hq/_layout/feedback'
-import { Route as HqLayoutDmAptitudeRouteImport } from './routes/hq/_layout/dm-aptitude'
-import { Route as HqLayoutDemoRequestsRouteImport } from './routes/hq/_layout/demo-requests'
 import { Route as HqLayoutCrLeadsRouteImport } from './routes/hq/_layout/cr-leads'
-import { Route as HqLayoutCrAptitudeRouteImport } from './routes/hq/_layout/cr-aptitude'
 import { Route as HqLayoutCertificatesRouteImport } from './routes/hq/_layout/certificates'
 import { Route as HqLayoutBlogRouteImport } from './routes/hq/_layout/blog'
 import { Route as HqLayoutAssessmentQuestionsRouteImport } from './routes/hq/_layout/assessment-questions'
@@ -107,7 +92,6 @@ import { Route as HqLayoutAgentsRouteImport } from './routes/hq/_layout/agents'
 import { Route as HqLayoutAgentWorkRouteImport } from './routes/hq/_layout/agent-work'
 import { Route as HqLayoutAdsRouteImport } from './routes/hq/_layout/ads'
 import { Route as HqLayoutActivityRouteImport } from './routes/hq/_layout/activity'
-import { Route as CommunityFocusRoomsRoomRouteImport } from './routes/community/focus-rooms.$room'
 import { Route as HqLayoutUsersIndexRouteImport } from './routes/hq/_layout/users.index'
 import { Route as HqLayoutProgrammesIndexRouteImport } from './routes/hq/_layout/programmes.index'
 import { Route as ProgrammesSlugMModuleRouteImport } from './routes/programmes.$slug.m.$module'
@@ -125,34 +109,14 @@ const WelcomeRoute = WelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TestsRoute = TestsRouteImport.update({
-  id: '/tests',
-  path: '/tests',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SupportRoute = SupportRouteImport.update({
-  id: '/support',
-  path: '/support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StartRoute = StartRouteImport.update({
-  id: '/start',
-  path: '/start',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResourcesRoute = ResourcesRouteImport.update({
-  id: '/resources',
-  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -175,11 +139,6 @@ const PracticeRoute = PracticeRouteImport.update({
   path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PartnershipsRoute = PartnershipsRouteImport.update({
-  id: '/partnerships',
-  path: '/partnerships',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PartnerWithUsRoute = PartnerWithUsRouteImport.update({
   id: '/partner-with-us',
   path: '/partner-with-us',
@@ -200,19 +159,9 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LearningRoute = LearningRouteImport.update({
-  id: '/learning',
-  path: '/learning',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const InternshipsRoute = InternshipsRouteImport.update({
   id: '/internships',
   path: '/internships',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesRoute = GamesRouteImport.update({
-  id: '/games',
-  path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoundationAssessmentRoute = FoundationAssessmentRouteImport.update({
@@ -263,11 +212,6 @@ const CommunityRoute = CommunityRouteImport.update({
 const CertificateRoute = CertificateRouteImport.update({
   id: '/certificate',
   path: '/certificate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CareerReadinessWaitlistRoute = CareerReadinessWaitlistRouteImport.update({
-  id: '/career-readiness-waitlist',
-  path: '/career-readiness-waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareerReadinessAssessmentRoute =
@@ -348,11 +292,6 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const StudyRoomsRoomRoute = StudyRoomsRoomRouteImport.update({
   id: '/study-rooms/$room',
   path: '/study-rooms/$room',
@@ -367,11 +306,6 @@ const StudyAbroadSlugRoute = StudyAbroadSlugRouteImport.update({
   id: '/study-abroad/$slug',
   path: '/study-abroad/$slug',
   getParentRoute: () => rootRouteImport,
-} as any)
-const PartnershipsLoginRoute = PartnershipsLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => PartnershipsRoute,
 } as any)
 const HqLoginRoute = HqLoginRouteImport.update({
   id: '/hq/login',
@@ -413,11 +347,6 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminSplatRoute = AdminSplatRouteImport.update({
-  id: '/admin/$',
-  path: '/admin/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProgrammesSlugIndexRoute = ProgrammesSlugIndexRouteImport.update({
   id: '/programmes/$slug/',
   path: '/programmes/$slug/',
@@ -428,12 +357,6 @@ const HqLayoutIndexRoute = HqLayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => HqLayoutRoute,
 } as any)
-const CommunityFocusRoomsIndexRoute =
-  CommunityFocusRoomsIndexRouteImport.update({
-    id: '/focus-rooms/',
-    path: '/focus-rooms/',
-    getParentRoute: () => CommunityRoute,
-  } as any)
 const ProgrammesSlugFinalRoute = ProgrammesSlugFinalRouteImport.update({
   id: '/programmes/$slug/final',
   path: '/programmes/$slug/final',
@@ -548,24 +471,9 @@ const HqLayoutFeedbackRoute = HqLayoutFeedbackRouteImport.update({
   path: '/feedback',
   getParentRoute: () => HqLayoutRoute,
 } as any)
-const HqLayoutDmAptitudeRoute = HqLayoutDmAptitudeRouteImport.update({
-  id: '/dm-aptitude',
-  path: '/dm-aptitude',
-  getParentRoute: () => HqLayoutRoute,
-} as any)
-const HqLayoutDemoRequestsRoute = HqLayoutDemoRequestsRouteImport.update({
-  id: '/demo-requests',
-  path: '/demo-requests',
-  getParentRoute: () => HqLayoutRoute,
-} as any)
 const HqLayoutCrLeadsRoute = HqLayoutCrLeadsRouteImport.update({
   id: '/cr-leads',
   path: '/cr-leads',
-  getParentRoute: () => HqLayoutRoute,
-} as any)
-const HqLayoutCrAptitudeRoute = HqLayoutCrAptitudeRouteImport.update({
-  id: '/cr-aptitude',
-  path: '/cr-aptitude',
   getParentRoute: () => HqLayoutRoute,
 } as any)
 const HqLayoutCertificatesRoute = HqLayoutCertificatesRouteImport.update({
@@ -614,11 +522,6 @@ const HqLayoutActivityRoute = HqLayoutActivityRouteImport.update({
   path: '/activity',
   getParentRoute: () => HqLayoutRoute,
 } as any)
-const CommunityFocusRoomsRoomRoute = CommunityFocusRoomsRoomRouteImport.update({
-  id: '/focus-rooms/$room',
-  path: '/focus-rooms/$room',
-  getParentRoute: () => CommunityRoute,
-} as any)
 const HqLayoutUsersIndexRoute = HqLayoutUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
@@ -660,7 +563,6 @@ export interface FileRoutesByFullPath {
   '/become-an-internship-partner': typeof BecomeAnInternshipPartnerRoute
   '/career-readiness': typeof CareerReadinessRoute
   '/career-readiness-assessment': typeof CareerReadinessAssessmentRoute
-  '/career-readiness-waitlist': typeof CareerReadinessWaitlistRoute
   '/certificate': typeof CertificateRoute
   '/community': typeof CommunityRouteWithChildren
   '/courses': typeof CoursesRoute
@@ -671,27 +573,19 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/foundation-assessment': typeof FoundationAssessmentRoute
-  '/games': typeof GamesRoute
   '/internships': typeof InternshipsRoute
-  '/learning': typeof LearningRoute
   '/login': typeof LoginRoute
   '/mentors': typeof MentorsRoute
   '/onboarding': typeof OnboardingRoute
   '/partner-with-us': typeof PartnerWithUsRoute
-  '/partnerships': typeof PartnershipsRouteWithChildren
   '/practice': typeof PracticeRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/resources': typeof ResourcesRoute
   '/signup': typeof SignupRoute
-  '/start': typeof StartRoute
-  '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
-  '/tests': typeof TestsRoute
   '/welcome': typeof WelcomeRoute
   '/wellness': typeof WellnessRoute
-  '/admin/$': typeof AdminSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/career-module/$slug': typeof CareerModuleSlugRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
@@ -700,18 +594,15 @@ export interface FileRoutesByFullPath {
   '/community/mentors': typeof CommunityMentorsRoute
   '/hq': typeof HqLayoutRouteWithChildren
   '/hq/login': typeof HqLoginRoute
-  '/partnerships/login': typeof PartnershipsLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
   '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
   '/study-rooms/$room': typeof StudyRoomsRoomRoute
-  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/programmes/': typeof ProgrammesIndexRoute
   '/study-abroad/': typeof StudyAbroadIndexRoute
   '/study-in-india/': typeof StudyInIndiaIndexRoute
   '/study-rooms/': typeof StudyRoomsIndexRoute
-  '/community/focus-rooms/$room': typeof CommunityFocusRoomsRoomRoute
   '/hq/activity': typeof HqLayoutActivityRoute
   '/hq/ads': typeof HqLayoutAdsRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
@@ -721,10 +612,7 @@ export interface FileRoutesByFullPath {
   '/hq/assessment-questions': typeof HqLayoutAssessmentQuestionsRoute
   '/hq/blog': typeof HqLayoutBlogRoute
   '/hq/certificates': typeof HqLayoutCertificatesRoute
-  '/hq/cr-aptitude': typeof HqLayoutCrAptitudeRoute
   '/hq/cr-leads': typeof HqLayoutCrLeadsRoute
-  '/hq/demo-requests': typeof HqLayoutDemoRequestsRoute
-  '/hq/dm-aptitude': typeof HqLayoutDmAptitudeRoute
   '/hq/feedback': typeof HqLayoutFeedbackRoute
   '/hq/foundation': typeof HqLayoutFoundationRoute
   '/hq/inbox': typeof HqLayoutInboxRoute
@@ -747,7 +635,6 @@ export interface FileRoutesByFullPath {
   '/hq/wellness': typeof HqLayoutWellnessRoute
   '/programmes/$slug/aptitude': typeof ProgrammesSlugAptitudeRoute
   '/programmes/$slug/final': typeof ProgrammesSlugFinalRoute
-  '/community/focus-rooms/': typeof CommunityFocusRoomsIndexRoute
   '/hq/': typeof HqLayoutIndexRoute
   '/programmes/$slug/': typeof ProgrammesSlugIndexRoute
   '/hq/desk/$desk': typeof HqLayoutDeskDeskRoute
@@ -767,7 +654,6 @@ export interface FileRoutesByTo {
   '/become-an-internship-partner': typeof BecomeAnInternshipPartnerRoute
   '/career-readiness': typeof CareerReadinessRoute
   '/career-readiness-assessment': typeof CareerReadinessAssessmentRoute
-  '/career-readiness-waitlist': typeof CareerReadinessWaitlistRoute
   '/certificate': typeof CertificateRoute
   '/courses': typeof CoursesRoute
   '/dashboard': typeof DashboardRoute
@@ -777,27 +663,19 @@ export interface FileRoutesByTo {
   '/feedback': typeof FeedbackRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/foundation-assessment': typeof FoundationAssessmentRoute
-  '/games': typeof GamesRoute
   '/internships': typeof InternshipsRoute
-  '/learning': typeof LearningRoute
   '/login': typeof LoginRoute
   '/mentors': typeof MentorsRoute
   '/onboarding': typeof OnboardingRoute
   '/partner-with-us': typeof PartnerWithUsRoute
-  '/partnerships': typeof PartnershipsRouteWithChildren
   '/practice': typeof PracticeRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/resources': typeof ResourcesRoute
   '/signup': typeof SignupRoute
-  '/start': typeof StartRoute
-  '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
-  '/tests': typeof TestsRoute
   '/welcome': typeof WelcomeRoute
   '/wellness': typeof WellnessRoute
-  '/admin/$': typeof AdminSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/career-module/$slug': typeof CareerModuleSlugRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
@@ -805,18 +683,15 @@ export interface FileRoutesByTo {
   '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/hq/login': typeof HqLoginRoute
-  '/partnerships/login': typeof PartnershipsLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
   '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
   '/study-rooms/$room': typeof StudyRoomsRoomRoute
-  '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/community': typeof CommunityIndexRoute
   '/programmes': typeof ProgrammesIndexRoute
   '/study-abroad': typeof StudyAbroadIndexRoute
   '/study-in-india': typeof StudyInIndiaIndexRoute
   '/study-rooms': typeof StudyRoomsIndexRoute
-  '/community/focus-rooms/$room': typeof CommunityFocusRoomsRoomRoute
   '/hq/activity': typeof HqLayoutActivityRoute
   '/hq/ads': typeof HqLayoutAdsRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
@@ -826,10 +701,7 @@ export interface FileRoutesByTo {
   '/hq/assessment-questions': typeof HqLayoutAssessmentQuestionsRoute
   '/hq/blog': typeof HqLayoutBlogRoute
   '/hq/certificates': typeof HqLayoutCertificatesRoute
-  '/hq/cr-aptitude': typeof HqLayoutCrAptitudeRoute
   '/hq/cr-leads': typeof HqLayoutCrLeadsRoute
-  '/hq/demo-requests': typeof HqLayoutDemoRequestsRoute
-  '/hq/dm-aptitude': typeof HqLayoutDmAptitudeRoute
   '/hq/feedback': typeof HqLayoutFeedbackRoute
   '/hq/foundation': typeof HqLayoutFoundationRoute
   '/hq/inbox': typeof HqLayoutInboxRoute
@@ -852,7 +724,6 @@ export interface FileRoutesByTo {
   '/hq/wellness': typeof HqLayoutWellnessRoute
   '/programmes/$slug/aptitude': typeof ProgrammesSlugAptitudeRoute
   '/programmes/$slug/final': typeof ProgrammesSlugFinalRoute
-  '/community/focus-rooms': typeof CommunityFocusRoomsIndexRoute
   '/hq': typeof HqLayoutIndexRoute
   '/programmes/$slug': typeof ProgrammesSlugIndexRoute
   '/hq/desk/$desk': typeof HqLayoutDeskDeskRoute
@@ -873,7 +744,6 @@ export interface FileRoutesById {
   '/become-an-internship-partner': typeof BecomeAnInternshipPartnerRoute
   '/career-readiness': typeof CareerReadinessRoute
   '/career-readiness-assessment': typeof CareerReadinessAssessmentRoute
-  '/career-readiness-waitlist': typeof CareerReadinessWaitlistRoute
   '/certificate': typeof CertificateRoute
   '/community': typeof CommunityRouteWithChildren
   '/courses': typeof CoursesRoute
@@ -884,27 +754,19 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/foundation-assessment': typeof FoundationAssessmentRoute
-  '/games': typeof GamesRoute
   '/internships': typeof InternshipsRoute
-  '/learning': typeof LearningRoute
   '/login': typeof LoginRoute
   '/mentors': typeof MentorsRoute
   '/onboarding': typeof OnboardingRoute
   '/partner-with-us': typeof PartnerWithUsRoute
-  '/partnerships': typeof PartnershipsRouteWithChildren
   '/practice': typeof PracticeRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/resources': typeof ResourcesRoute
   '/signup': typeof SignupRoute
-  '/start': typeof StartRoute
-  '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
-  '/tests': typeof TestsRoute
   '/welcome': typeof WelcomeRoute
   '/wellness': typeof WellnessRoute
-  '/admin/$': typeof AdminSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/career-module/$slug': typeof CareerModuleSlugRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
@@ -913,18 +775,15 @@ export interface FileRoutesById {
   '/community/mentors': typeof CommunityMentorsRoute
   '/hq/_layout': typeof HqLayoutRouteWithChildren
   '/hq/login': typeof HqLoginRoute
-  '/partnerships/login': typeof PartnershipsLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
   '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
   '/study-rooms/$room': typeof StudyRoomsRoomRoute
-  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/programmes/': typeof ProgrammesIndexRoute
   '/study-abroad/': typeof StudyAbroadIndexRoute
   '/study-in-india/': typeof StudyInIndiaIndexRoute
   '/study-rooms/': typeof StudyRoomsIndexRoute
-  '/community/focus-rooms/$room': typeof CommunityFocusRoomsRoomRoute
   '/hq/_layout/activity': typeof HqLayoutActivityRoute
   '/hq/_layout/ads': typeof HqLayoutAdsRoute
   '/hq/_layout/agent-work': typeof HqLayoutAgentWorkRoute
@@ -934,10 +793,7 @@ export interface FileRoutesById {
   '/hq/_layout/assessment-questions': typeof HqLayoutAssessmentQuestionsRoute
   '/hq/_layout/blog': typeof HqLayoutBlogRoute
   '/hq/_layout/certificates': typeof HqLayoutCertificatesRoute
-  '/hq/_layout/cr-aptitude': typeof HqLayoutCrAptitudeRoute
   '/hq/_layout/cr-leads': typeof HqLayoutCrLeadsRoute
-  '/hq/_layout/demo-requests': typeof HqLayoutDemoRequestsRoute
-  '/hq/_layout/dm-aptitude': typeof HqLayoutDmAptitudeRoute
   '/hq/_layout/feedback': typeof HqLayoutFeedbackRoute
   '/hq/_layout/foundation': typeof HqLayoutFoundationRoute
   '/hq/_layout/inbox': typeof HqLayoutInboxRoute
@@ -960,7 +816,6 @@ export interface FileRoutesById {
   '/hq/_layout/wellness': typeof HqLayoutWellnessRoute
   '/programmes/$slug/aptitude': typeof ProgrammesSlugAptitudeRoute
   '/programmes/$slug/final': typeof ProgrammesSlugFinalRoute
-  '/community/focus-rooms/': typeof CommunityFocusRoomsIndexRoute
   '/hq/_layout/': typeof HqLayoutIndexRoute
   '/programmes/$slug/': typeof ProgrammesSlugIndexRoute
   '/hq/_layout/desk/$desk': typeof HqLayoutDeskDeskRoute
@@ -982,7 +837,6 @@ export interface FileRouteTypes {
     | '/become-an-internship-partner'
     | '/career-readiness'
     | '/career-readiness-assessment'
-    | '/career-readiness-waitlist'
     | '/certificate'
     | '/community'
     | '/courses'
@@ -993,27 +847,19 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/forgot-password'
     | '/foundation-assessment'
-    | '/games'
     | '/internships'
-    | '/learning'
     | '/login'
     | '/mentors'
     | '/onboarding'
     | '/partner-with-us'
-    | '/partnerships'
     | '/practice'
     | '/privacy'
     | '/profile'
     | '/reset-password'
-    | '/resources'
     | '/signup'
-    | '/start'
-    | '/support'
     | '/terms'
-    | '/tests'
     | '/welcome'
     | '/wellness'
-    | '/admin/$'
     | '/blog/$slug'
     | '/career-module/$slug'
     | '/community/institutions'
@@ -1022,18 +868,15 @@ export interface FileRouteTypes {
     | '/community/mentors'
     | '/hq'
     | '/hq/login'
-    | '/partnerships/login'
     | '/study-abroad/$slug'
     | '/study-in-india/$slug'
     | '/study-rooms/$room'
-    | '/admin/'
     | '/blog/'
     | '/community/'
     | '/programmes/'
     | '/study-abroad/'
     | '/study-in-india/'
     | '/study-rooms/'
-    | '/community/focus-rooms/$room'
     | '/hq/activity'
     | '/hq/ads'
     | '/hq/agent-work'
@@ -1043,10 +886,7 @@ export interface FileRouteTypes {
     | '/hq/assessment-questions'
     | '/hq/blog'
     | '/hq/certificates'
-    | '/hq/cr-aptitude'
     | '/hq/cr-leads'
-    | '/hq/demo-requests'
-    | '/hq/dm-aptitude'
     | '/hq/feedback'
     | '/hq/foundation'
     | '/hq/inbox'
@@ -1069,7 +909,6 @@ export interface FileRouteTypes {
     | '/hq/wellness'
     | '/programmes/$slug/aptitude'
     | '/programmes/$slug/final'
-    | '/community/focus-rooms/'
     | '/hq/'
     | '/programmes/$slug/'
     | '/hq/desk/$desk'
@@ -1089,7 +928,6 @@ export interface FileRouteTypes {
     | '/become-an-internship-partner'
     | '/career-readiness'
     | '/career-readiness-assessment'
-    | '/career-readiness-waitlist'
     | '/certificate'
     | '/courses'
     | '/dashboard'
@@ -1099,27 +937,19 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/forgot-password'
     | '/foundation-assessment'
-    | '/games'
     | '/internships'
-    | '/learning'
     | '/login'
     | '/mentors'
     | '/onboarding'
     | '/partner-with-us'
-    | '/partnerships'
     | '/practice'
     | '/privacy'
     | '/profile'
     | '/reset-password'
-    | '/resources'
     | '/signup'
-    | '/start'
-    | '/support'
     | '/terms'
-    | '/tests'
     | '/welcome'
     | '/wellness'
-    | '/admin/$'
     | '/blog/$slug'
     | '/career-module/$slug'
     | '/community/institutions'
@@ -1127,18 +957,15 @@ export interface FileRouteTypes {
     | '/community/listings'
     | '/community/mentors'
     | '/hq/login'
-    | '/partnerships/login'
     | '/study-abroad/$slug'
     | '/study-in-india/$slug'
     | '/study-rooms/$room'
-    | '/admin'
     | '/blog'
     | '/community'
     | '/programmes'
     | '/study-abroad'
     | '/study-in-india'
     | '/study-rooms'
-    | '/community/focus-rooms/$room'
     | '/hq/activity'
     | '/hq/ads'
     | '/hq/agent-work'
@@ -1148,10 +975,7 @@ export interface FileRouteTypes {
     | '/hq/assessment-questions'
     | '/hq/blog'
     | '/hq/certificates'
-    | '/hq/cr-aptitude'
     | '/hq/cr-leads'
-    | '/hq/demo-requests'
-    | '/hq/dm-aptitude'
     | '/hq/feedback'
     | '/hq/foundation'
     | '/hq/inbox'
@@ -1174,7 +998,6 @@ export interface FileRouteTypes {
     | '/hq/wellness'
     | '/programmes/$slug/aptitude'
     | '/programmes/$slug/final'
-    | '/community/focus-rooms'
     | '/hq'
     | '/programmes/$slug'
     | '/hq/desk/$desk'
@@ -1194,7 +1017,6 @@ export interface FileRouteTypes {
     | '/become-an-internship-partner'
     | '/career-readiness'
     | '/career-readiness-assessment'
-    | '/career-readiness-waitlist'
     | '/certificate'
     | '/community'
     | '/courses'
@@ -1205,27 +1027,19 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/forgot-password'
     | '/foundation-assessment'
-    | '/games'
     | '/internships'
-    | '/learning'
     | '/login'
     | '/mentors'
     | '/onboarding'
     | '/partner-with-us'
-    | '/partnerships'
     | '/practice'
     | '/privacy'
     | '/profile'
     | '/reset-password'
-    | '/resources'
     | '/signup'
-    | '/start'
-    | '/support'
     | '/terms'
-    | '/tests'
     | '/welcome'
     | '/wellness'
-    | '/admin/$'
     | '/blog/$slug'
     | '/career-module/$slug'
     | '/community/institutions'
@@ -1234,18 +1048,15 @@ export interface FileRouteTypes {
     | '/community/mentors'
     | '/hq/_layout'
     | '/hq/login'
-    | '/partnerships/login'
     | '/study-abroad/$slug'
     | '/study-in-india/$slug'
     | '/study-rooms/$room'
-    | '/admin/'
     | '/blog/'
     | '/community/'
     | '/programmes/'
     | '/study-abroad/'
     | '/study-in-india/'
     | '/study-rooms/'
-    | '/community/focus-rooms/$room'
     | '/hq/_layout/activity'
     | '/hq/_layout/ads'
     | '/hq/_layout/agent-work'
@@ -1255,10 +1066,7 @@ export interface FileRouteTypes {
     | '/hq/_layout/assessment-questions'
     | '/hq/_layout/blog'
     | '/hq/_layout/certificates'
-    | '/hq/_layout/cr-aptitude'
     | '/hq/_layout/cr-leads'
-    | '/hq/_layout/demo-requests'
-    | '/hq/_layout/dm-aptitude'
     | '/hq/_layout/feedback'
     | '/hq/_layout/foundation'
     | '/hq/_layout/inbox'
@@ -1281,7 +1089,6 @@ export interface FileRouteTypes {
     | '/hq/_layout/wellness'
     | '/programmes/$slug/aptitude'
     | '/programmes/$slug/final'
-    | '/community/focus-rooms/'
     | '/hq/_layout/'
     | '/programmes/$slug/'
     | '/hq/_layout/desk/$desk'
@@ -1302,7 +1109,6 @@ export interface RootRouteChildren {
   BecomeAnInternshipPartnerRoute: typeof BecomeAnInternshipPartnerRoute
   CareerReadinessRoute: typeof CareerReadinessRoute
   CareerReadinessAssessmentRoute: typeof CareerReadinessAssessmentRoute
-  CareerReadinessWaitlistRoute: typeof CareerReadinessWaitlistRoute
   CertificateRoute: typeof CertificateRoute
   CommunityRoute: typeof CommunityRouteWithChildren
   CoursesRoute: typeof CoursesRoute
@@ -1313,27 +1119,19 @@ export interface RootRouteChildren {
   FeedbackRoute: typeof FeedbackRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   FoundationAssessmentRoute: typeof FoundationAssessmentRoute
-  GamesRoute: typeof GamesRoute
   InternshipsRoute: typeof InternshipsRoute
-  LearningRoute: typeof LearningRoute
   LoginRoute: typeof LoginRoute
   MentorsRoute: typeof MentorsRoute
   OnboardingRoute: typeof OnboardingRoute
   PartnerWithUsRoute: typeof PartnerWithUsRoute
-  PartnershipsRoute: typeof PartnershipsRouteWithChildren
   PracticeRoute: typeof PracticeRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  ResourcesRoute: typeof ResourcesRoute
   SignupRoute: typeof SignupRoute
-  StartRoute: typeof StartRoute
-  SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
-  TestsRoute: typeof TestsRoute
   WelcomeRoute: typeof WelcomeRoute
   WellnessRoute: typeof WellnessRoute
-  AdminSplatRoute: typeof AdminSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CareerModuleSlugRoute: typeof CareerModuleSlugRoute
   HqLayoutRoute: typeof HqLayoutRouteWithChildren
@@ -1341,7 +1139,6 @@ export interface RootRouteChildren {
   StudyAbroadSlugRoute: typeof StudyAbroadSlugRoute
   StudyInIndiaSlugRoute: typeof StudyInIndiaSlugRoute
   StudyRoomsRoomRoute: typeof StudyRoomsRoomRoute
-  AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProgrammesIndexRoute: typeof ProgrammesIndexRoute
   StudyAbroadIndexRoute: typeof StudyAbroadIndexRoute
@@ -1369,13 +1166,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tests': {
-      id: '/tests'
-      path: '/tests'
-      fullPath: '/tests'
-      preLoaderRoute: typeof TestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -1383,32 +1173,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/support': {
-      id: '/support'
-      path: '/support'
-      fullPath: '/support'
-      preLoaderRoute: typeof SupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/start': {
-      id: '/start'
-      path: '/start'
-      fullPath: '/start'
-      preLoaderRoute: typeof StartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signup': {
       id: '/signup'
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resources': {
-      id: '/resources'
-      path: '/resources'
-      fullPath: '/resources'
-      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1439,13 +1208,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/partnerships': {
-      id: '/partnerships'
-      path: '/partnerships'
-      fullPath: '/partnerships'
-      preLoaderRoute: typeof PartnershipsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/partner-with-us': {
       id: '/partner-with-us'
       path: '/partner-with-us'
@@ -1474,25 +1236,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/learning': {
-      id: '/learning'
-      path: '/learning'
-      fullPath: '/learning'
-      preLoaderRoute: typeof LearningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/internships': {
       id: '/internships'
       path: '/internships'
       fullPath: '/internships'
       preLoaderRoute: typeof InternshipsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games': {
-      id: '/games'
-      path: '/games'
-      fullPath: '/games'
-      preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foundation-assessment': {
@@ -1563,13 +1311,6 @@ declare module '@tanstack/react-router' {
       path: '/certificate'
       fullPath: '/certificate'
       preLoaderRoute: typeof CertificateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/career-readiness-waitlist': {
-      id: '/career-readiness-waitlist'
-      path: '/career-readiness-waitlist'
-      fullPath: '/career-readiness-waitlist'
-      preLoaderRoute: typeof CareerReadinessWaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/career-readiness-assessment': {
@@ -1677,13 +1418,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/study-rooms/$room': {
       id: '/study-rooms/$room'
       path: '/study-rooms/$room'
@@ -1704,13 +1438,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/study-abroad/$slug'
       preLoaderRoute: typeof StudyAbroadSlugRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/partnerships/login': {
-      id: '/partnerships/login'
-      path: '/login'
-      fullPath: '/partnerships/login'
-      preLoaderRoute: typeof PartnershipsLoginRouteImport
-      parentRoute: typeof PartnershipsRoute
     }
     '/hq/login': {
       id: '/hq/login'
@@ -1768,13 +1495,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/$': {
-      id: '/admin/$'
-      path: '/admin/$'
-      fullPath: '/admin/$'
-      preLoaderRoute: typeof AdminSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/programmes/$slug/': {
       id: '/programmes/$slug/'
       path: '/programmes/$slug'
@@ -1788,13 +1508,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/hq/'
       preLoaderRoute: typeof HqLayoutIndexRouteImport
       parentRoute: typeof HqLayoutRoute
-    }
-    '/community/focus-rooms/': {
-      id: '/community/focus-rooms/'
-      path: '/focus-rooms'
-      fullPath: '/community/focus-rooms/'
-      preLoaderRoute: typeof CommunityFocusRoomsIndexRouteImport
-      parentRoute: typeof CommunityRoute
     }
     '/programmes/$slug/final': {
       id: '/programmes/$slug/final'
@@ -1950,32 +1663,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HqLayoutFeedbackRouteImport
       parentRoute: typeof HqLayoutRoute
     }
-    '/hq/_layout/dm-aptitude': {
-      id: '/hq/_layout/dm-aptitude'
-      path: '/dm-aptitude'
-      fullPath: '/hq/dm-aptitude'
-      preLoaderRoute: typeof HqLayoutDmAptitudeRouteImport
-      parentRoute: typeof HqLayoutRoute
-    }
-    '/hq/_layout/demo-requests': {
-      id: '/hq/_layout/demo-requests'
-      path: '/demo-requests'
-      fullPath: '/hq/demo-requests'
-      preLoaderRoute: typeof HqLayoutDemoRequestsRouteImport
-      parentRoute: typeof HqLayoutRoute
-    }
     '/hq/_layout/cr-leads': {
       id: '/hq/_layout/cr-leads'
       path: '/cr-leads'
       fullPath: '/hq/cr-leads'
       preLoaderRoute: typeof HqLayoutCrLeadsRouteImport
-      parentRoute: typeof HqLayoutRoute
-    }
-    '/hq/_layout/cr-aptitude': {
-      id: '/hq/_layout/cr-aptitude'
-      path: '/cr-aptitude'
-      fullPath: '/hq/cr-aptitude'
-      preLoaderRoute: typeof HqLayoutCrAptitudeRouteImport
       parentRoute: typeof HqLayoutRoute
     }
     '/hq/_layout/certificates': {
@@ -2041,13 +1733,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HqLayoutActivityRouteImport
       parentRoute: typeof HqLayoutRoute
     }
-    '/community/focus-rooms/$room': {
-      id: '/community/focus-rooms/$room'
-      path: '/focus-rooms/$room'
-      fullPath: '/community/focus-rooms/$room'
-      preLoaderRoute: typeof CommunityFocusRoomsRoomRouteImport
-      parentRoute: typeof CommunityRoute
-    }
     '/hq/_layout/users/': {
       id: '/hq/_layout/users/'
       path: '/users'
@@ -2099,8 +1784,6 @@ interface CommunityRouteChildren {
   CommunityListingsRoute: typeof CommunityListingsRoute
   CommunityMentorsRoute: typeof CommunityMentorsRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
-  CommunityFocusRoomsRoomRoute: typeof CommunityFocusRoomsRoomRoute
-  CommunityFocusRoomsIndexRoute: typeof CommunityFocusRoomsIndexRoute
 }
 
 const CommunityRouteChildren: CommunityRouteChildren = {
@@ -2109,24 +1792,10 @@ const CommunityRouteChildren: CommunityRouteChildren = {
   CommunityListingsRoute: CommunityListingsRoute,
   CommunityMentorsRoute: CommunityMentorsRoute,
   CommunityIndexRoute: CommunityIndexRoute,
-  CommunityFocusRoomsRoomRoute: CommunityFocusRoomsRoomRoute,
-  CommunityFocusRoomsIndexRoute: CommunityFocusRoomsIndexRoute,
 }
 
 const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
   CommunityRouteChildren,
-)
-
-interface PartnershipsRouteChildren {
-  PartnershipsLoginRoute: typeof PartnershipsLoginRoute
-}
-
-const PartnershipsRouteChildren: PartnershipsRouteChildren = {
-  PartnershipsLoginRoute: PartnershipsLoginRoute,
-}
-
-const PartnershipsRouteWithChildren = PartnershipsRoute._addFileChildren(
-  PartnershipsRouteChildren,
 )
 
 interface HqLayoutRouteChildren {
@@ -2139,10 +1808,7 @@ interface HqLayoutRouteChildren {
   HqLayoutAssessmentQuestionsRoute: typeof HqLayoutAssessmentQuestionsRoute
   HqLayoutBlogRoute: typeof HqLayoutBlogRoute
   HqLayoutCertificatesRoute: typeof HqLayoutCertificatesRoute
-  HqLayoutCrAptitudeRoute: typeof HqLayoutCrAptitudeRoute
   HqLayoutCrLeadsRoute: typeof HqLayoutCrLeadsRoute
-  HqLayoutDemoRequestsRoute: typeof HqLayoutDemoRequestsRoute
-  HqLayoutDmAptitudeRoute: typeof HqLayoutDmAptitudeRoute
   HqLayoutFeedbackRoute: typeof HqLayoutFeedbackRoute
   HqLayoutFoundationRoute: typeof HqLayoutFoundationRoute
   HqLayoutInboxRoute: typeof HqLayoutInboxRoute
@@ -2181,10 +1847,7 @@ const HqLayoutRouteChildren: HqLayoutRouteChildren = {
   HqLayoutAssessmentQuestionsRoute: HqLayoutAssessmentQuestionsRoute,
   HqLayoutBlogRoute: HqLayoutBlogRoute,
   HqLayoutCertificatesRoute: HqLayoutCertificatesRoute,
-  HqLayoutCrAptitudeRoute: HqLayoutCrAptitudeRoute,
   HqLayoutCrLeadsRoute: HqLayoutCrLeadsRoute,
-  HqLayoutDemoRequestsRoute: HqLayoutDemoRequestsRoute,
-  HqLayoutDmAptitudeRoute: HqLayoutDmAptitudeRoute,
   HqLayoutFeedbackRoute: HqLayoutFeedbackRoute,
   HqLayoutFoundationRoute: HqLayoutFoundationRoute,
   HqLayoutInboxRoute: HqLayoutInboxRoute,
@@ -2227,7 +1890,6 @@ const rootRouteChildren: RootRouteChildren = {
   BecomeAnInternshipPartnerRoute: BecomeAnInternshipPartnerRoute,
   CareerReadinessRoute: CareerReadinessRoute,
   CareerReadinessAssessmentRoute: CareerReadinessAssessmentRoute,
-  CareerReadinessWaitlistRoute: CareerReadinessWaitlistRoute,
   CertificateRoute: CertificateRoute,
   CommunityRoute: CommunityRouteWithChildren,
   CoursesRoute: CoursesRoute,
@@ -2238,27 +1900,19 @@ const rootRouteChildren: RootRouteChildren = {
   FeedbackRoute: FeedbackRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   FoundationAssessmentRoute: FoundationAssessmentRoute,
-  GamesRoute: GamesRoute,
   InternshipsRoute: InternshipsRoute,
-  LearningRoute: LearningRoute,
   LoginRoute: LoginRoute,
   MentorsRoute: MentorsRoute,
   OnboardingRoute: OnboardingRoute,
   PartnerWithUsRoute: PartnerWithUsRoute,
-  PartnershipsRoute: PartnershipsRouteWithChildren,
   PracticeRoute: PracticeRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  ResourcesRoute: ResourcesRoute,
   SignupRoute: SignupRoute,
-  StartRoute: StartRoute,
-  SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
-  TestsRoute: TestsRoute,
   WelcomeRoute: WelcomeRoute,
   WellnessRoute: WellnessRoute,
-  AdminSplatRoute: AdminSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
   CareerModuleSlugRoute: CareerModuleSlugRoute,
   HqLayoutRoute: HqLayoutRouteWithChildren,
@@ -2266,7 +1920,6 @@ const rootRouteChildren: RootRouteChildren = {
   StudyAbroadSlugRoute: StudyAbroadSlugRoute,
   StudyInIndiaSlugRoute: StudyInIndiaSlugRoute,
   StudyRoomsRoomRoute: StudyRoomsRoomRoute,
-  AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProgrammesIndexRoute: ProgrammesIndexRoute,
   StudyAbroadIndexRoute: StudyAbroadIndexRoute,

@@ -101,8 +101,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </nav>
 
-      {/* Footer: help, then the student's own account. The ads are off for
-          now (Paul, 3 Nov 2026); components/app/AdSlider.tsx is kept. */}
+      {/* Footer: help, then the student's own account. */}
       <div className="mx-5 border-t border-ink-900/[0.06]" />
       <div className="space-y-2.5 px-4 pb-5 pt-4">
         <HelpCard onNavigate={onNavigate} />
