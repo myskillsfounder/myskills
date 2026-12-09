@@ -72,7 +72,7 @@ export function ApplicationRow({
       <div className="min-w-0">
         {showStudent && (
           <p className="text-sm font-semibold text-ink-900">
-            <Link to="/admin/users/$id" params={{ id: a.student_id }} className="hover:text-brand-700 hover:underline">
+            <Link to="/hq/users/$id" params={{ id: a.student_id }} className="hover:text-brand-700 hover:underline">
               {a.student_name?.trim() || a.student_email || 'A student'}
             </Link>
             <span className="font-normal text-ink-500"> · score {a.score ?? '—'}</span>

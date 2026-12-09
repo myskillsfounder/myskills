@@ -252,7 +252,7 @@ function AddMember({ roles, team, onChanged }: { roles: StaffRole[]; team: TeamM
         </Button>
         {added && (
           <span className="text-sm font-medium text-emerald-700">
-            {added} is on the team. They sign in at /admin/login, or sign up with that email first.
+            {added} is on the team. They sign in at myskills.org.in/hq/login, or sign up with that email first.
           </span>
         )}
       </div>

@@ -479,7 +479,7 @@ export function AgentsPanel({
       {data && (
         <p className="border-t border-ink-900/[0.06] pt-4 text-sm text-ink-600">
           The rules both agents follow (the playbook), every programme’s jobs and this month’s spending are on{' '}
-          <Link to="/admin/agent-work" className="font-semibold text-brand-700 underline underline-offset-2">
+          <Link to="/hq/agent-work" className="font-semibold text-brand-700 underline underline-offset-2">
             Agents’ work
           </Link>
           .

@@ -16,7 +16,7 @@ export function DeskBoard() {
         <h2 id="desks" className="font-display text-lg font-semibold text-ink-900">
           Desks
         </h2>
-        <Link to="/admin/team" className="text-sm font-medium text-brand-700 hover:underline">
+        <Link to="/hq/team" className="text-sm font-medium text-brand-700 hover:underline">
           Who is on which desk
         </Link>
       </div>

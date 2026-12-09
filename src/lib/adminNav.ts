@@ -66,20 +66,20 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Home',
     items: [
       // Everyone starts on the Dashboard; its numbers need the 'overview' section.
-      { to: '/admin', label: 'Dashboard', icon: BarChart3, exact: true, section: 'any' },
-      { to: '/admin/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
+      { to: '/hq', label: 'Dashboard', icon: BarChart3, exact: true, section: 'any' },
+      { to: '/hq/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
       // Beside the Inbox: a partner can do nothing until they are verified.
-      { to: '/admin/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request', 'portal-request'] },
+      { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: 'portal-access', inbox: ['partner-request', 'portal-request'] },
     ],
   },
   // Who can get in: the internal team, and partners in the Community portal.
   {
     label: 'Team & access',
     items: [
-      { to: '/admin/team', label: 'Team & roles', icon: UserCog, section: null },
-      { to: '/admin/community-portal', label: 'Portal access & usage', icon: KeyRound, section: 'portal-access' },
-      { to: '/admin/activity', label: 'Activity log', icon: History, section: null },
-      { to: '/admin/ai-agents', label: 'AI agents', icon: Bot, section: null },
+      { to: '/hq/team', label: 'Team & roles', icon: UserCog, section: null },
+      { to: '/hq/community-portal', label: 'Portal access & usage', icon: KeyRound, section: 'portal-access' },
+      { to: '/hq/activity', label: 'Activity log', icon: History, section: null },
+      { to: '/hq/ai-agents', label: 'AI agents', icon: Bot, section: null },
     ],
   },
   // A student and everything they have done: one section ('users') opens the
@@ -87,11 +87,11 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Students',
     items: [
-      { to: '/admin/users', label: 'All students', icon: Users, section: 'users' },
-      { to: '/admin/verification', label: 'Verification', icon: ShieldCheck, section: 'verification', inbox: ['verification'] },
-      { to: '/admin/aptitude', label: 'Aptitude results', icon: Sparkles, section: 'users' },
-      { to: '/admin/practice', label: 'Practice (Marketing)', icon: Dumbbell, section: 'users' },
-      { to: '/admin/foundation', label: 'Foundation results', icon: ClipboardCheck, section: 'users' },
+      { to: '/hq/users', label: 'All students', icon: Users, section: 'users' },
+      { to: '/hq/verification', label: 'Verification', icon: ShieldCheck, section: 'verification', inbox: ['verification'] },
+      { to: '/hq/aptitude', label: 'Aptitude results', icon: Sparkles, section: 'users' },
+      { to: '/hq/practice', label: 'Practice (Marketing)', icon: Dumbbell, section: 'users' },
+      { to: '/hq/foundation', label: 'Foundation results', icon: ClipboardCheck, section: 'users' },
     ],
   },
   // The course content: written and kept current by the course agents (the
@@ -100,27 +100,27 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Courses',
     items: [
-      { to: '/admin/programmes', label: 'Course engine', icon: Layers, section: 'programmes' },
-      { to: '/admin/agent-work', label: 'Agents’ work', icon: Bot, section: 'programmes' },
-      { to: '/admin/question-health', label: 'Question health', icon: Activity, section: 'assessment' },
+      { to: '/hq/programmes', label: 'Course engine', icon: Layers, section: 'programmes' },
+      { to: '/hq/agent-work', label: 'Agents’ work', icon: Bot, section: 'programmes' },
+      { to: '/hq/question-health', label: 'Question health', icon: Activity, section: 'assessment' },
     ],
   },
   // Work with students that people decide: grading, sessions, certificates.
   {
     label: 'Teaching & grading',
     items: [
-      { to: '/admin/mentor-reviews', label: 'Projects to grade', icon: FileCheck, section: 'mentor-reviews', inbox: ['project'] },
-      { to: '/admin/modules', label: 'Modules & answers', icon: BookOpen, section: 'mentor-reviews' },
-      { to: '/admin/live-sessions', label: 'Live sessions', icon: CalendarCheck, section: 'mentor-reviews' },
-      { to: '/admin/certificates', label: 'Certificates', icon: Award, section: 'certificates' },
+      { to: '/hq/mentor-reviews', label: 'Projects to grade', icon: FileCheck, section: 'mentor-reviews', inbox: ['project'] },
+      { to: '/hq/modules', label: 'Modules & answers', icon: BookOpen, section: 'mentor-reviews' },
+      { to: '/hq/live-sessions', label: 'Live sessions', icon: CalendarCheck, section: 'mentor-reviews' },
+      { to: '/hq/certificates', label: 'Certificates', icon: Award, section: 'certificates' },
     ],
   },
   // People asking to join a programme.
   {
     label: 'Admissions',
     items: [
-      { to: '/admin/cr-leads', label: 'Programme leads', icon: Users, section: 'leads', inbox: ['cr-lead'] },
-      { to: '/admin/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'], inbox: ['abroad-enquiry'] },
+      { to: '/hq/cr-leads', label: 'Programme leads', icon: Users, section: 'leads', inbox: ['cr-lead'] },
+      { to: '/hq/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'], inbox: ['abroad-enquiry'] },
     ],
   },
   // Internships end to end, under one section: every company however it came,
@@ -128,15 +128,15 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Internships',
     items: [
-      { to: '/admin/internship-partners', label: 'Companies', icon: Building2, section: 'partner-leads', inbox: ['internship-lead'] },
-      { to: '/admin/internships', label: 'Roles & applications', icon: Briefcase, section: 'partner-leads', inbox: ['internship-role', 'internship-signoff'] },
+      { to: '/hq/internship-partners', label: 'Companies', icon: Building2, section: 'partner-leads', inbox: ['internship-lead'] },
+      { to: '/hq/internships', label: 'Roles & applications', icon: Briefcase, section: 'partner-leads', inbox: ['internship-role', 'internship-signoff'] },
     ],
   },
   {
     label: 'Mentors',
     items: [
-      { to: '/admin/mentors', label: 'Mentors', icon: UserCheck, section: 'mentors', inbox: ['mentor-application', 'unlinked-mentor'] },
-      { to: '/admin/mentor-sessions', label: 'Requests & sessions', icon: CalendarCheck, section: 'mentors', inbox: ['mentor-request'] },
+      { to: '/hq/mentors', label: 'Mentors', icon: UserCheck, section: 'mentors', inbox: ['mentor-application', 'unlinked-mentor'] },
+      { to: '/hq/mentor-sessions', label: 'Requests & sessions', icon: CalendarCheck, section: 'mentors', inbox: ['mentor-request'] },
     ],
   },
   // The Study in India desk: colleges' courses and their applicants, then the
@@ -144,32 +144,32 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Study in India',
     items: [
-      { to: '/admin/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india', inbox: ['india-enquiry'] },
-      { to: '/admin/institution-partners', label: 'Institutions', icon: GraduationCap, section: 'institution-partners', inbox: ['institution-application'] },
-      { to: '/admin/institution-leads', label: 'Institution leads', icon: Target, section: 'demo-requests', inbox: ['institution-lead', 'lead-follow-up'] },
+      { to: '/hq/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india', inbox: ['india-enquiry'] },
+      { to: '/hq/institution-partners', label: 'Institutions', icon: GraduationCap, section: 'institution-partners', inbox: ['institution-application'] },
+      { to: '/hq/institution-leads', label: 'Institution leads', icon: Target, section: 'demo-requests', inbox: ['institution-lead', 'lead-follow-up'] },
     ],
   },
   // Agents represent several institutions and products; the team lists them and follows up enquiries.
   {
     label: 'Agents',
     items: [
-      { to: '/admin/agents', label: 'Agents & listings', icon: Store, section: 'agents', inbox: ['agent-enquiry'] },
+      { to: '/hq/agents', label: 'Agents & listings', icon: Store, section: 'agents', inbox: ['agent-enquiry'] },
       // An agent's own view of the same page.
-      { to: '/admin/agents', label: 'My listings', icon: Store, section: 'agent-listings', hideWith: 'agents', inbox: ['agent-enquiry'] },
+      { to: '/hq/agents', label: 'My listings', icon: Store, section: 'agent-listings', hideWith: 'agents', inbox: ['agent-enquiry'] },
     ],
   },
   {
     label: 'Wellness',
     items: [
-      { to: '/admin/wellness', label: 'Wellness & career guidance', icon: HeartHandshake, section: 'wellness', inbox: ['support-request'] },
+      { to: '/hq/wellness', label: 'Wellness & career guidance', icon: HeartHandshake, section: 'wellness', inbox: ['support-request'] },
     ],
   },
   {
     label: 'Site',
     items: [
-      { to: '/admin/blog', label: 'Blog', icon: FileText, section: 'blog' },
-      { to: '/admin/ads', label: 'Ads', icon: Megaphone, section: 'ads' },
-      { to: '/admin/feedback', label: 'Feedback', icon: MessageSquare, section: 'feedback', inbox: ['feedback'] },
+      { to: '/hq/blog', label: 'Blog', icon: FileText, section: 'blog' },
+      { to: '/hq/ads', label: 'Ads', icon: Megaphone, section: 'ads' },
+      { to: '/hq/feedback', label: 'Feedback', icon: MessageSquare, section: 'feedback', inbox: ['feedback'] },
     ],
   },
 ]

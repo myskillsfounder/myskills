@@ -7,6 +7,6 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
  */
 export const Route = createFileRoute('/partnerships/login')({
   beforeLoad: () => {
-    throw redirect({ to: '/admin/login' })
+    throw redirect({ to: '/hq/login' })
   },
 })

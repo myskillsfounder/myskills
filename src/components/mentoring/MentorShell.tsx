@@ -161,10 +161,10 @@ export function MentorShell({
         ))}
       {adminLink && (
         <Link
-          to="/admin"
+          to="/hq"
           className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900"
         >
-          <ShieldCheck size={17} /> MySkills Admin
+          <ShieldCheck size={17} /> Headquarters
         </Link>
       )}
       <button
