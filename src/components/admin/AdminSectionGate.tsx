@@ -26,11 +26,13 @@ function Denied() {
  *  which passes every section). Each page wraps its existing body in this —
  *  the loading/denied states mirror the same three-way branch every other
  *  admin/staff gate in this app already uses. */
-export function RequireSection({ section, children }: { section: StaffSection; children: ReactNode }) {
+export function RequireSection({ section, children }: { section: StaffSection | StaffSection[]; children: ReactNode }) {
   const { isAdmin, sections } = useStaffAccessContext()
 
   if (isAdmin === null || sections === null) return <Loading />
-  if (!isAdmin && !sections.includes(section)) return <Denied />
+  // A list means any one of them will do (Agents: the managers' section, or an agent's own).
+  const any = Array.isArray(section) ? section : [section]
+  if (!isAdmin && !any.some((x) => sections.includes(x))) return <Denied />
   return <>{children}</>
 }
 

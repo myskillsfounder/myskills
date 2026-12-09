@@ -32,6 +32,11 @@ export const STAFF_SECTIONS = [
   'leads',
   // Building and publishing programmes on the course engine (docs/supabase-course-engine.sql).
   'programmes',
+  // Agents (docs/supabase-agent-partners.sql): 'agents' for the managers (every
+  // agent, listing and enquiry); 'agent-listings' for an agent, who sees only
+  // their own. Linking an agent's login grants it.
+  'agents',
+  'agent-listings',
 ] as const
 
 export type StaffSection = (typeof STAFF_SECTIONS)[number]

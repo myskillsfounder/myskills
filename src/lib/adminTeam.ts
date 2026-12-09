@@ -68,6 +68,13 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
     ],
   },
   {
+    label: 'Agents',
+    sections: [
+      { id: 'agents', label: 'Agents (all)', opens: 'Every agent, their institutions and products, and every enquiry; adding agents and linking their logins' },
+      { id: 'agent-listings', label: 'Own listings', opens: 'For an agent: only their own institutions, products and enquiries. Given automatically when you link their login' },
+    ],
+  },
+  {
     label: 'Wellness',
     sections: [{ id: 'wellness', label: 'Wellness & career guidance', opens: 'Students’ private support requests' }],
   },

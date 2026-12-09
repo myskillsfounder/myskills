@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { ListingsLink } from '@/components/community/ListingsLink'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -632,6 +633,8 @@ export function PhoneHomeBody({
       )}
 
       {all && <StudyCard />}
+
+      <ListingsLink />
 
       {places.length > 0 && (
         <Section title="Learn in person" to="/community/institutions">

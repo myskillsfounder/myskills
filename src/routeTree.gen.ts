@@ -61,6 +61,7 @@ import { Route as StudyAbroadSlugRouteImport } from './routes/study-abroad.$slug
 import { Route as PartnershipsLoginRouteImport } from './routes/partnerships/login'
 import { Route as MentorPortalSplatRouteImport } from './routes/mentor-portal.$'
 import { Route as CommunityMentorsRouteImport } from './routes/community/mentors'
+import { Route as CommunityListingsRouteImport } from './routes/community/listings'
 import { Route as CommunityInternshipsRouteImport } from './routes/community/internships'
 import { Route as CommunityInstitutionsRouteImport } from './routes/community/institutions'
 import { Route as CommunityPortalSignupRouteImport } from './routes/community-portal/signup'
@@ -109,6 +110,7 @@ import { Route as AdminLayoutBlogRouteImport } from './routes/admin/_layout/blog
 import { Route as AdminLayoutAssessmentQuestionsRouteImport } from './routes/admin/_layout/assessment-questions'
 import { Route as AdminLayoutAptitudeRouteImport } from './routes/admin/_layout/aptitude'
 import { Route as AdminLayoutAiAgentsRouteImport } from './routes/admin/_layout/ai-agents'
+import { Route as AdminLayoutAgentsRouteImport } from './routes/admin/_layout/agents'
 import { Route as AdminLayoutAgentWorkRouteImport } from './routes/admin/_layout/agent-work'
 import { Route as AdminLayoutAdsRouteImport } from './routes/admin/_layout/ads'
 import { Route as AdminLayoutActivityRouteImport } from './routes/admin/_layout/activity'
@@ -382,6 +384,11 @@ const CommunityMentorsRoute = CommunityMentorsRouteImport.update({
   path: '/mentors',
   getParentRoute: () => CommunityRoute,
 } as any)
+const CommunityListingsRoute = CommunityListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
+  getParentRoute: () => CommunityRoute,
+} as any)
 const CommunityInternshipsRoute = CommunityInternshipsRouteImport.update({
   id: '/internships',
   path: '/internships',
@@ -636,6 +643,11 @@ const AdminLayoutAiAgentsRoute = AdminLayoutAiAgentsRouteImport.update({
   path: '/ai-agents',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
+const AdminLayoutAgentsRoute = AdminLayoutAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 const AdminLayoutAgentWorkRoute = AdminLayoutAgentWorkRouteImport.update({
   id: '/agent-work',
   path: '/agent-work',
@@ -737,6 +749,7 @@ export interface FileRoutesByFullPath {
   '/community-portal/signup': typeof CommunityPortalSignupRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
   '/community/internships': typeof CommunityInternshipsRoute
+  '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/mentor-portal/$': typeof MentorPortalSplatRoute
   '/partnerships/login': typeof PartnershipsLoginRoute
@@ -750,6 +763,7 @@ export interface FileRoutesByFullPath {
   '/admin/activity': typeof AdminLayoutActivityRoute
   '/admin/ads': typeof AdminLayoutAdsRoute
   '/admin/agent-work': typeof AdminLayoutAgentWorkRoute
+  '/admin/agents': typeof AdminLayoutAgentsRoute
   '/admin/ai-agents': typeof AdminLayoutAiAgentsRoute
   '/admin/aptitude': typeof AdminLayoutAptitudeRoute
   '/admin/assessment-questions': typeof AdminLayoutAssessmentQuestionsRoute
@@ -845,6 +859,7 @@ export interface FileRoutesByTo {
   '/community-portal/signup': typeof CommunityPortalSignupRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
   '/community/internships': typeof CommunityInternshipsRoute
+  '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/mentor-portal/$': typeof MentorPortalSplatRoute
   '/partnerships/login': typeof PartnershipsLoginRoute
@@ -858,6 +873,7 @@ export interface FileRoutesByTo {
   '/admin/activity': typeof AdminLayoutActivityRoute
   '/admin/ads': typeof AdminLayoutAdsRoute
   '/admin/agent-work': typeof AdminLayoutAgentWorkRoute
+  '/admin/agents': typeof AdminLayoutAgentsRoute
   '/admin/ai-agents': typeof AdminLayoutAiAgentsRoute
   '/admin/aptitude': typeof AdminLayoutAptitudeRoute
   '/admin/assessment-questions': typeof AdminLayoutAssessmentQuestionsRoute
@@ -957,6 +973,7 @@ export interface FileRoutesById {
   '/community-portal/signup': typeof CommunityPortalSignupRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
   '/community/internships': typeof CommunityInternshipsRoute
+  '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/mentor-portal/$': typeof MentorPortalSplatRoute
   '/partnerships/login': typeof PartnershipsLoginRoute
@@ -970,6 +987,7 @@ export interface FileRoutesById {
   '/admin/_layout/activity': typeof AdminLayoutActivityRoute
   '/admin/_layout/ads': typeof AdminLayoutAdsRoute
   '/admin/_layout/agent-work': typeof AdminLayoutAgentWorkRoute
+  '/admin/_layout/agents': typeof AdminLayoutAgentsRoute
   '/admin/_layout/ai-agents': typeof AdminLayoutAiAgentsRoute
   '/admin/_layout/aptitude': typeof AdminLayoutAptitudeRoute
   '/admin/_layout/assessment-questions': typeof AdminLayoutAssessmentQuestionsRoute
@@ -1070,6 +1088,7 @@ export interface FileRouteTypes {
     | '/community-portal/signup'
     | '/community/institutions'
     | '/community/internships'
+    | '/community/listings'
     | '/community/mentors'
     | '/mentor-portal/$'
     | '/partnerships/login'
@@ -1083,6 +1102,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/ads'
     | '/admin/agent-work'
+    | '/admin/agents'
     | '/admin/ai-agents'
     | '/admin/aptitude'
     | '/admin/assessment-questions'
@@ -1178,6 +1198,7 @@ export interface FileRouteTypes {
     | '/community-portal/signup'
     | '/community/institutions'
     | '/community/internships'
+    | '/community/listings'
     | '/community/mentors'
     | '/mentor-portal/$'
     | '/partnerships/login'
@@ -1191,6 +1212,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/ads'
     | '/admin/agent-work'
+    | '/admin/agents'
     | '/admin/ai-agents'
     | '/admin/aptitude'
     | '/admin/assessment-questions'
@@ -1289,6 +1311,7 @@ export interface FileRouteTypes {
     | '/community-portal/signup'
     | '/community/institutions'
     | '/community/internships'
+    | '/community/listings'
     | '/community/mentors'
     | '/mentor-portal/$'
     | '/partnerships/login'
@@ -1302,6 +1325,7 @@ export interface FileRouteTypes {
     | '/admin/_layout/activity'
     | '/admin/_layout/ads'
     | '/admin/_layout/agent-work'
+    | '/admin/_layout/agents'
     | '/admin/_layout/ai-agents'
     | '/admin/_layout/aptitude'
     | '/admin/_layout/assessment-questions'
@@ -1777,6 +1801,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommunityMentorsRouteImport
       parentRoute: typeof CommunityRoute
     }
+    '/community/listings': {
+      id: '/community/listings'
+      path: '/listings'
+      fullPath: '/community/listings'
+      preLoaderRoute: typeof CommunityListingsRouteImport
+      parentRoute: typeof CommunityRoute
+    }
     '/community/internships': {
       id: '/community/internships'
       path: '/internships'
@@ -2113,6 +2144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutAiAgentsRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/agents': {
+      id: '/admin/_layout/agents'
+      path: '/agents'
+      fullPath: '/admin/agents'
+      preLoaderRoute: typeof AdminLayoutAgentsRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
     '/admin/_layout/agent-work': {
       id: '/admin/_layout/agent-work'
       path: '/agent-work'
@@ -2182,6 +2220,7 @@ declare module '@tanstack/react-router' {
 interface CommunityRouteChildren {
   CommunityInstitutionsRoute: typeof CommunityInstitutionsRoute
   CommunityInternshipsRoute: typeof CommunityInternshipsRoute
+  CommunityListingsRoute: typeof CommunityListingsRoute
   CommunityMentorsRoute: typeof CommunityMentorsRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
   CommunityFocusRoomsRoomRoute: typeof CommunityFocusRoomsRoomRoute
@@ -2191,6 +2230,7 @@ interface CommunityRouteChildren {
 const CommunityRouteChildren: CommunityRouteChildren = {
   CommunityInstitutionsRoute: CommunityInstitutionsRoute,
   CommunityInternshipsRoute: CommunityInternshipsRoute,
+  CommunityListingsRoute: CommunityListingsRoute,
   CommunityMentorsRoute: CommunityMentorsRoute,
   CommunityIndexRoute: CommunityIndexRoute,
   CommunityFocusRoomsRoomRoute: CommunityFocusRoomsRoomRoute,
@@ -2229,6 +2269,7 @@ interface AdminLayoutRouteChildren {
   AdminLayoutActivityRoute: typeof AdminLayoutActivityRoute
   AdminLayoutAdsRoute: typeof AdminLayoutAdsRoute
   AdminLayoutAgentWorkRoute: typeof AdminLayoutAgentWorkRoute
+  AdminLayoutAgentsRoute: typeof AdminLayoutAgentsRoute
   AdminLayoutAiAgentsRoute: typeof AdminLayoutAiAgentsRoute
   AdminLayoutAptitudeRoute: typeof AdminLayoutAptitudeRoute
   AdminLayoutAssessmentQuestionsRoute: typeof AdminLayoutAssessmentQuestionsRoute
@@ -2269,6 +2310,7 @@ const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
   AdminLayoutActivityRoute: AdminLayoutActivityRoute,
   AdminLayoutAdsRoute: AdminLayoutAdsRoute,
   AdminLayoutAgentWorkRoute: AdminLayoutAgentWorkRoute,
+  AdminLayoutAgentsRoute: AdminLayoutAgentsRoute,
   AdminLayoutAiAgentsRoute: AdminLayoutAiAgentsRoute,
   AdminLayoutAptitudeRoute: AdminLayoutAptitudeRoute,
   AdminLayoutAssessmentQuestionsRoute: AdminLayoutAssessmentQuestionsRoute,

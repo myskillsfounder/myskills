@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
+import { ListingsLink } from '@/components/community/ListingsLink'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -333,6 +334,7 @@ export function HomeBody({
       {/* Six doors */}
       <section aria-label="Browse">
         <Doors doors={doors} />
+        <ListingsLink className="mt-3 sm:mt-4" />
       </section>
 
       {/* Who is studying right now */}
