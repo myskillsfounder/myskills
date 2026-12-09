@@ -10,6 +10,7 @@ import {
   Check,
   ChevronRight,
   GraduationCap,
+  Landmark,
   MapPin,
   MoonStar,
   PenLine,
@@ -61,6 +62,7 @@ const SERVICE_TILES = [
   { to: '/community/internships', label: 'Internships', icon: Briefcase, tint: 'text-[#0d9488]' },
   { to: '/community/institutions', label: 'Institutions', icon: Building2, tint: 'text-[#0284c7]' },
   { to: '/study-abroad', label: 'Abroad', icon: Plane, tint: 'text-[#c026d3]' },
+  { to: '/study-in-india', label: 'India', icon: Landmark, tint: 'text-[#ea580c]' },
 ] as const
 
 /** The top of Home on a phone, in place of the app's top bar. The search box
@@ -89,7 +91,7 @@ export function PhoneHomeBar({
   return (
     <>
       <div className="bg-gradient-to-b from-[#6f63e2] to-[#5b4bd6] px-4 pb-2.5 pt-3 text-white">
-        <nav aria-label="Services" className="grid grid-cols-4 gap-2">
+        <nav aria-label="Services" className="grid grid-cols-5 gap-2">
           {SERVICE_TILES.map((t) => (
             <Link
               key={t.to}

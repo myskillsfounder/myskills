@@ -52,11 +52,13 @@ import { Route as AptitudeAssessmentRouteImport } from './routes/aptitude-assess
 import { Route as AgenticAiRouteImport } from './routes/agentic-ai'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as StudyRoomsIndexRouteImport } from './routes/study-rooms.index'
+import { Route as StudyInIndiaIndexRouteImport } from './routes/study-in-india.index'
 import { Route as StudyAbroadIndexRouteImport } from './routes/study-abroad.index'
 import { Route as ProgrammesIndexRouteImport } from './routes/programmes.index'
 import { Route as CommunityIndexRouteImport } from './routes/community/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as StudyRoomsRoomRouteImport } from './routes/study-rooms.$room'
+import { Route as StudyInIndiaSlugRouteImport } from './routes/study-in-india.$slug'
 import { Route as StudyAbroadSlugRouteImport } from './routes/study-abroad.$slug'
 import { Route as PartnershipsLoginRouteImport } from './routes/partnerships/login'
 import { Route as MentorPortalSplatRouteImport } from './routes/mentor-portal.$'
@@ -84,6 +86,7 @@ import { Route as CommunityPortalLayoutResourceRouteImport } from './routes/comm
 import { Route as AdminLayoutWellnessRouteImport } from './routes/admin/_layout/wellness'
 import { Route as AdminLayoutVerificationRouteImport } from './routes/admin/_layout/verification'
 import { Route as AdminLayoutTeamRouteImport } from './routes/admin/_layout/team'
+import { Route as AdminLayoutStudyInIndiaRouteImport } from './routes/admin/_layout/study-in-india'
 import { Route as AdminLayoutStudyAbroadRouteImport } from './routes/admin/_layout/study-abroad'
 import { Route as AdminLayoutQuestionHealthRouteImport } from './routes/admin/_layout/question-health'
 import { Route as AdminLayoutPracticeRouteImport } from './routes/admin/_layout/practice'
@@ -339,6 +342,11 @@ const StudyRoomsIndexRoute = StudyRoomsIndexRouteImport.update({
   path: '/study-rooms/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyInIndiaIndexRoute = StudyInIndiaIndexRouteImport.update({
+  id: '/study-in-india/',
+  path: '/study-in-india/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyAbroadIndexRoute = StudyAbroadIndexRouteImport.update({
   id: '/study-abroad/',
   path: '/study-abroad/',
@@ -362,6 +370,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const StudyRoomsRoomRoute = StudyRoomsRoomRouteImport.update({
   id: '/study-rooms/$room',
   path: '/study-rooms/$room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyInIndiaSlugRoute = StudyInIndiaSlugRouteImport.update({
+  id: '/study-in-india/$slug',
+  path: '/study-in-india/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudyAbroadSlugRoute = StudyAbroadSlugRouteImport.update({
@@ -502,6 +515,11 @@ const AdminLayoutVerificationRoute = AdminLayoutVerificationRouteImport.update({
 const AdminLayoutTeamRoute = AdminLayoutTeamRouteImport.update({
   id: '/team',
   path: '/team',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutStudyInIndiaRoute = AdminLayoutStudyInIndiaRouteImport.update({
+  id: '/study-in-india',
+  path: '/study-in-india',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
 const AdminLayoutStudyAbroadRoute = AdminLayoutStudyAbroadRouteImport.update({
@@ -754,11 +772,13 @@ export interface FileRoutesByFullPath {
   '/mentor-portal/$': typeof MentorPortalSplatRoute
   '/partnerships/login': typeof PartnershipsLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
+  '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
   '/study-rooms/$room': typeof StudyRoomsRoomRoute
   '/blog/': typeof BlogIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/programmes/': typeof ProgrammesIndexRoute
   '/study-abroad/': typeof StudyAbroadIndexRoute
+  '/study-in-india/': typeof StudyInIndiaIndexRoute
   '/study-rooms/': typeof StudyRoomsIndexRoute
   '/admin/activity': typeof AdminLayoutActivityRoute
   '/admin/ads': typeof AdminLayoutAdsRoute
@@ -790,6 +810,7 @@ export interface FileRoutesByFullPath {
   '/admin/practice': typeof AdminLayoutPracticeRoute
   '/admin/question-health': typeof AdminLayoutQuestionHealthRoute
   '/admin/study-abroad': typeof AdminLayoutStudyAbroadRoute
+  '/admin/study-in-india': typeof AdminLayoutStudyInIndiaRoute
   '/admin/team': typeof AdminLayoutTeamRoute
   '/admin/verification': typeof AdminLayoutVerificationRoute
   '/admin/wellness': typeof AdminLayoutWellnessRoute
@@ -864,11 +885,13 @@ export interface FileRoutesByTo {
   '/mentor-portal/$': typeof MentorPortalSplatRoute
   '/partnerships/login': typeof PartnershipsLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
+  '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
   '/study-rooms/$room': typeof StudyRoomsRoomRoute
   '/blog': typeof BlogIndexRoute
   '/community': typeof CommunityIndexRoute
   '/programmes': typeof ProgrammesIndexRoute
   '/study-abroad': typeof StudyAbroadIndexRoute
+  '/study-in-india': typeof StudyInIndiaIndexRoute
   '/study-rooms': typeof StudyRoomsIndexRoute
   '/admin/activity': typeof AdminLayoutActivityRoute
   '/admin/ads': typeof AdminLayoutAdsRoute
@@ -900,6 +923,7 @@ export interface FileRoutesByTo {
   '/admin/practice': typeof AdminLayoutPracticeRoute
   '/admin/question-health': typeof AdminLayoutQuestionHealthRoute
   '/admin/study-abroad': typeof AdminLayoutStudyAbroadRoute
+  '/admin/study-in-india': typeof AdminLayoutStudyInIndiaRoute
   '/admin/team': typeof AdminLayoutTeamRoute
   '/admin/verification': typeof AdminLayoutVerificationRoute
   '/admin/wellness': typeof AdminLayoutWellnessRoute
@@ -978,11 +1002,13 @@ export interface FileRoutesById {
   '/mentor-portal/$': typeof MentorPortalSplatRoute
   '/partnerships/login': typeof PartnershipsLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
+  '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
   '/study-rooms/$room': typeof StudyRoomsRoomRoute
   '/blog/': typeof BlogIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/programmes/': typeof ProgrammesIndexRoute
   '/study-abroad/': typeof StudyAbroadIndexRoute
+  '/study-in-india/': typeof StudyInIndiaIndexRoute
   '/study-rooms/': typeof StudyRoomsIndexRoute
   '/admin/_layout/activity': typeof AdminLayoutActivityRoute
   '/admin/_layout/ads': typeof AdminLayoutAdsRoute
@@ -1014,6 +1040,7 @@ export interface FileRoutesById {
   '/admin/_layout/practice': typeof AdminLayoutPracticeRoute
   '/admin/_layout/question-health': typeof AdminLayoutQuestionHealthRoute
   '/admin/_layout/study-abroad': typeof AdminLayoutStudyAbroadRoute
+  '/admin/_layout/study-in-india': typeof AdminLayoutStudyInIndiaRoute
   '/admin/_layout/team': typeof AdminLayoutTeamRoute
   '/admin/_layout/verification': typeof AdminLayoutVerificationRoute
   '/admin/_layout/wellness': typeof AdminLayoutWellnessRoute
@@ -1093,11 +1120,13 @@ export interface FileRouteTypes {
     | '/mentor-portal/$'
     | '/partnerships/login'
     | '/study-abroad/$slug'
+    | '/study-in-india/$slug'
     | '/study-rooms/$room'
     | '/blog/'
     | '/community/'
     | '/programmes/'
     | '/study-abroad/'
+    | '/study-in-india/'
     | '/study-rooms/'
     | '/admin/activity'
     | '/admin/ads'
@@ -1129,6 +1158,7 @@ export interface FileRouteTypes {
     | '/admin/practice'
     | '/admin/question-health'
     | '/admin/study-abroad'
+    | '/admin/study-in-india'
     | '/admin/team'
     | '/admin/verification'
     | '/admin/wellness'
@@ -1203,11 +1233,13 @@ export interface FileRouteTypes {
     | '/mentor-portal/$'
     | '/partnerships/login'
     | '/study-abroad/$slug'
+    | '/study-in-india/$slug'
     | '/study-rooms/$room'
     | '/blog'
     | '/community'
     | '/programmes'
     | '/study-abroad'
+    | '/study-in-india'
     | '/study-rooms'
     | '/admin/activity'
     | '/admin/ads'
@@ -1239,6 +1271,7 @@ export interface FileRouteTypes {
     | '/admin/practice'
     | '/admin/question-health'
     | '/admin/study-abroad'
+    | '/admin/study-in-india'
     | '/admin/team'
     | '/admin/verification'
     | '/admin/wellness'
@@ -1316,11 +1349,13 @@ export interface FileRouteTypes {
     | '/mentor-portal/$'
     | '/partnerships/login'
     | '/study-abroad/$slug'
+    | '/study-in-india/$slug'
     | '/study-rooms/$room'
     | '/blog/'
     | '/community/'
     | '/programmes/'
     | '/study-abroad/'
+    | '/study-in-india/'
     | '/study-rooms/'
     | '/admin/_layout/activity'
     | '/admin/_layout/ads'
@@ -1352,6 +1387,7 @@ export interface FileRouteTypes {
     | '/admin/_layout/practice'
     | '/admin/_layout/question-health'
     | '/admin/_layout/study-abroad'
+    | '/admin/_layout/study-in-india'
     | '/admin/_layout/team'
     | '/admin/_layout/verification'
     | '/admin/_layout/wellness'
@@ -1424,10 +1460,12 @@ export interface RootRouteChildren {
   CommunityPortalLoginRoute: typeof CommunityPortalLoginRoute
   CommunityPortalSignupRoute: typeof CommunityPortalSignupRoute
   StudyAbroadSlugRoute: typeof StudyAbroadSlugRoute
+  StudyInIndiaSlugRoute: typeof StudyInIndiaSlugRoute
   StudyRoomsRoomRoute: typeof StudyRoomsRoomRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProgrammesIndexRoute: typeof ProgrammesIndexRoute
   StudyAbroadIndexRoute: typeof StudyAbroadIndexRoute
+  StudyInIndiaIndexRoute: typeof StudyInIndiaIndexRoute
   StudyRoomsIndexRoute: typeof StudyRoomsIndexRoute
   ProgrammesSlugAptitudeRoute: typeof ProgrammesSlugAptitudeRoute
   ProgrammesSlugFinalRoute: typeof ProgrammesSlugFinalRoute
@@ -1738,6 +1776,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudyRoomsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-in-india/': {
+      id: '/study-in-india/'
+      path: '/study-in-india'
+      fullPath: '/study-in-india/'
+      preLoaderRoute: typeof StudyInIndiaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-abroad/': {
       id: '/study-abroad/'
       path: '/study-abroad'
@@ -1771,6 +1816,13 @@ declare module '@tanstack/react-router' {
       path: '/study-rooms/$room'
       fullPath: '/study-rooms/$room'
       preLoaderRoute: typeof StudyRoomsRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-in-india/$slug': {
+      id: '/study-in-india/$slug'
+      path: '/study-in-india/$slug'
+      fullPath: '/study-in-india/$slug'
+      preLoaderRoute: typeof StudyInIndiaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/study-abroad/$slug': {
@@ -1960,6 +2012,13 @@ declare module '@tanstack/react-router' {
       path: '/team'
       fullPath: '/admin/team'
       preLoaderRoute: typeof AdminLayoutTeamRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/study-in-india': {
+      id: '/admin/_layout/study-in-india'
+      path: '/study-in-india'
+      fullPath: '/admin/study-in-india'
+      preLoaderRoute: typeof AdminLayoutStudyInIndiaRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
     '/admin/_layout/study-abroad': {
@@ -2296,6 +2355,7 @@ interface AdminLayoutRouteChildren {
   AdminLayoutPracticeRoute: typeof AdminLayoutPracticeRoute
   AdminLayoutQuestionHealthRoute: typeof AdminLayoutQuestionHealthRoute
   AdminLayoutStudyAbroadRoute: typeof AdminLayoutStudyAbroadRoute
+  AdminLayoutStudyInIndiaRoute: typeof AdminLayoutStudyInIndiaRoute
   AdminLayoutTeamRoute: typeof AdminLayoutTeamRoute
   AdminLayoutVerificationRoute: typeof AdminLayoutVerificationRoute
   AdminLayoutWellnessRoute: typeof AdminLayoutWellnessRoute
@@ -2337,6 +2397,7 @@ const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
   AdminLayoutPracticeRoute: AdminLayoutPracticeRoute,
   AdminLayoutQuestionHealthRoute: AdminLayoutQuestionHealthRoute,
   AdminLayoutStudyAbroadRoute: AdminLayoutStudyAbroadRoute,
+  AdminLayoutStudyInIndiaRoute: AdminLayoutStudyInIndiaRoute,
   AdminLayoutTeamRoute: AdminLayoutTeamRoute,
   AdminLayoutVerificationRoute: AdminLayoutVerificationRoute,
   AdminLayoutWellnessRoute: AdminLayoutWellnessRoute,
@@ -2423,10 +2484,12 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityPortalLoginRoute: CommunityPortalLoginRoute,
   CommunityPortalSignupRoute: CommunityPortalSignupRoute,
   StudyAbroadSlugRoute: StudyAbroadSlugRoute,
+  StudyInIndiaSlugRoute: StudyInIndiaSlugRoute,
   StudyRoomsRoomRoute: StudyRoomsRoomRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProgrammesIndexRoute: ProgrammesIndexRoute,
   StudyAbroadIndexRoute: StudyAbroadIndexRoute,
+  StudyInIndiaIndexRoute: StudyInIndiaIndexRoute,
   StudyRoomsIndexRoute: StudyRoomsIndexRoute,
   ProgrammesSlugAptitudeRoute: ProgrammesSlugAptitudeRoute,
   ProgrammesSlugFinalRoute: ProgrammesSlugFinalRoute,

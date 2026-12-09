@@ -64,8 +64,9 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
     sections: [{ id: 'mentors', label: 'Mentors', opens: 'Mentor applications, listings and profiles' }],
   },
   {
-    label: 'Institutions',
+    label: 'Study in India',
     sections: [
+      { id: 'study-india', label: 'Colleges & courses', opens: 'Courses at colleges and universities in India, and the students applying' },
       { id: 'institution-partners', label: 'Institutions', opens: 'Institution applications and listings' },
       { id: 'demo-requests', label: 'Institution leads', opens: 'Students interested in an institution: calls, visits, enrolment' },
     ],
@@ -104,7 +105,7 @@ export const DESK_PRESETS: { label: string; hint: string; sections: StaffSection
   {
     label: 'Study in India desk',
     hint: 'Colleges, universities and training institutes in India, and their leads',
-    sections: ['institution-partners', 'demo-requests'],
+    sections: ['study-india', 'institution-partners', 'demo-requests'],
   },
   { label: 'Mentoring desk', hint: 'Mentors, students’ requests for them, and their sessions', sections: ['mentors'] },
   { label: 'Agents manager', hint: 'Every agent, their listings and enquiries', sections: ['agents'] },
