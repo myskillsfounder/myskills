@@ -154,7 +154,7 @@ function AdminNav({ groups }: { groups: NavGroup[] }) {
  * back to the control centre.
  */
 function deskGroups(desk: Desk, desks: Desk[], isAdmin: boolean, sections: StaffSection[]): NavGroup[] {
-  const chief = isChief(isAdmin, sections)
+  const chief = isChief(isAdmin)
   const groups: NavGroup[] = [
     {
       label: `${desk.name} desk`,
@@ -265,7 +265,7 @@ function AdminLayout() {
   // A desk person is always in a desk portal (the one this page belongs to,
   // else the one they last used); a super admin only on a desk's pages.
   const onDesk = deskOfPath(pathname)
-  const chief = isAdmin !== null && sections !== null && isChief(isAdmin, sections)
+  const chief = isAdmin !== null && sections !== null && isChief(isAdmin)
   const desk = onDesk && desks.some((d) => d.id === onDesk.id) ? onDesk : chief ? undefined : homeDesk(desks)
   useEffect(() => {
     if (desk && onDesk?.id === desk.id) rememberDesk(desk.id)

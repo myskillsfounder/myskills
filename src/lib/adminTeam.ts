@@ -129,7 +129,7 @@ export const PRESETS: { label: string; hint: string; sections: StaffSection[] }[
     hint: 'The site only: blog and feedback',
     sections: ['blog', 'feedback'],
   },
-  { label: 'Everything', hint: 'Every section (still not a full admin: can’t manage the team)', sections: ALL_SECTIONS },
+  { label: 'Everything', hint: 'Every desk and section (not the super admin: no control centre or Team & roles)', sections: ALL_SECTIONS },
 ]
 
 export interface TeamMember {

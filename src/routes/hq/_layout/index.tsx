@@ -298,7 +298,7 @@ function DashboardPage() {
   )
 
   // A desk person's home is their desk (a super admin stays here).
-  const chief = isAdmin !== null && sections !== null && isChief(isAdmin, sections)
+  const chief = isAdmin !== null && sections !== null && isChief(isAdmin)
   const desk = isAdmin === false && sections && !chief ? homeDesk(myDesks(false, sections)) : undefined
   if (desk) return <Navigate to={deskHome(desk)} replace />
 
