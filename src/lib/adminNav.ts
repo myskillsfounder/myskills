@@ -120,7 +120,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Admissions',
     items: [
       { to: '/hq/cr-leads', label: 'Programme leads', icon: Users, section: 'leads', inbox: ['cr-lead'] },
-      { to: '/hq/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'], inbox: ['abroad-enquiry'] },
+      { to: '/hq/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'], inbox: ['abroad-enquiry', 'abroad-application'] },
     ],
   },
   // Internships end to end, under one section: every company however it came,
@@ -129,7 +129,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Internships',
     items: [
       { to: '/hq/internship-partners', label: 'Companies', icon: Building2, section: 'partner-leads', inbox: ['internship-lead'] },
-      { to: '/hq/internships', label: 'Roles & applications', icon: Briefcase, section: 'partner-leads', inbox: ['internship-role', 'internship-signoff'] },
+      { to: '/hq/internships', label: 'Roles & applications', icon: Briefcase, section: 'partner-leads', inbox: ['internship-application', 'internship-role', 'internship-signoff'] },
     ],
   },
   {
@@ -144,7 +144,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Study in India',
     items: [
-      { to: '/hq/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india', inbox: ['india-enquiry'] },
+      { to: '/hq/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india', inbox: ['india-enquiry', 'india-application'] },
       { to: '/hq/institution-partners', label: 'Institutions', icon: GraduationCap, section: 'institution-partners', inbox: ['institution-application'] },
       { to: '/hq/institution-leads', label: 'Institution leads', icon: Target, section: 'demo-requests', inbox: ['institution-lead', 'lead-follow-up'] },
     ],
