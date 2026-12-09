@@ -44,7 +44,10 @@ export const SECTION_GROUPS: { label: string; sections: { id: StaffSection; labe
   },
   {
     label: 'Admissions',
-    sections: [{ id: 'leads', label: 'Admissions', opens: 'Global Leadership leads, and Study abroad programmes and applications' }],
+    sections: [
+      { id: 'leads', label: 'Admissions', opens: 'Global Leadership leads, and Study abroad programmes and applications' },
+      { id: 'study-abroad', label: 'Study abroad only', opens: 'Study abroad programmes and the students applying, without the Global Leadership leads' },
+    ],
   },
   {
     label: 'Internships',
@@ -93,8 +96,23 @@ export const ALL_SECTIONS: StaffSection[] = SECTION_GROUPS.flatMap((g) => g.sect
 export const sectionLabel = (id: string) =>
   SECTION_GROUPS.flatMap((g) => g.sections).find((s) => s.id === id)?.label ?? id
 
+/** The team's desks (see the Team Playbook): each is also a role in Team &
+ *  roles, made by docs/supabase-team-desks.sql. */
+export const DESK_PRESETS: { label: string; hint: string; sections: StaffSection[] }[] = [
+  { label: 'Internships desk', hint: 'Companies, internship roles, applications, offers and completions', sections: ['partner-leads'] },
+  { label: 'Study abroad desk', hint: 'Programmes abroad by country, and the students applying', sections: ['study-abroad'] },
+  {
+    label: 'Study in India desk',
+    hint: 'Colleges, universities and training institutes in India, and their leads',
+    sections: ['institution-partners', 'demo-requests'],
+  },
+  { label: 'Mentoring desk', hint: 'Mentors, students’ requests for them, and their sessions', sections: ['mentors'] },
+  { label: 'Agents manager', hint: 'Every agent, their listings and enquiries', sections: ['agents'] },
+]
+
 /** Starting points, so giving access is one click for the usual cases. */
 export const PRESETS: { label: string; hint: string; sections: StaffSection[] }[] = [
+  ...DESK_PRESETS,
   {
     label: 'Operations',
     hint: 'Day-to-day: students, verification, partners, internships, leads, blog and feedback',
