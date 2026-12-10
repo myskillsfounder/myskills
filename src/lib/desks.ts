@@ -170,6 +170,21 @@ export function rememberDesk(id: DeskId) {
   }
 }
 
+/** Forget the last desk: the super admin went back to the control centre or
+ *  their own menu, so a shared page (Partner requests) opens there, not
+ *  inside the desk they happened to visit before. */
+export function forgetDesk() {
+  try {
+    localStorage.removeItem(LAST)
+  } catch {
+    /* private mode: nothing remembered */
+  }
+}
+
+/** Whether an address is one of any desk's pages (or a desk's home). */
+export const isDeskPath = (pathname: string) =>
+  /^\/hq\/desk\//.test(pathname) || DESKS.some((d) => d.pages.some((p) => pathname === p || pathname.startsWith(`${p}/`)))
+
 /** The desk a desk person returns to: the last one they used, else their first. */
 export function homeDesk(desks: Desk[]): Desk | undefined {
   const last = lastDesk()
