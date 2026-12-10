@@ -37,6 +37,8 @@ export interface Desk {
 // Every desk has Partner requests: it lists only that desk's (and everything
 // for 'portal-access'), so the page is shared.
 const PARTNERS = '/hq/partner-verification'
+// The Leads CRM is on every desk too; on a desk it shows only that desk's leads.
+const CRM = '/hq/crm'
 
 export const DESKS: Desk[] = [
   {
@@ -46,7 +48,7 @@ export const DESKS: Desk[] = [
     icon: Landmark,
     bar: 'bg-[#9a3412]',
     tint: 'bg-orange-50 text-orange-800',
-    pages: ['/hq/study-in-india', '/hq/institution-partners', '/hq/institution-leads', PARTNERS],
+    pages: [CRM, '/hq/study-in-india', '/hq/institution-partners', '/hq/institution-leads', PARTNERS],
     partnerKind: 'partner-india',
     sections: ['study-india', 'institution-partners', 'demo-requests'],
     handles: 'Students’ enquiries and applications to colleges and institutes in India, institution leads, and requests from colleges and training institutes to partner.',
@@ -58,7 +60,7 @@ export const DESKS: Desk[] = [
     icon: Plane,
     bar: 'bg-[#86198f]',
     tint: 'bg-fuchsia-50 text-fuchsia-800',
-    pages: ['/hq/study-abroad', '/hq/cr-leads', PARTNERS],
+    pages: [CRM, '/hq/study-abroad', '/hq/cr-leads', PARTNERS],
     partnerKind: 'partner-abroad',
     sections: ['study-abroad', 'leads'],
     handles: 'Students’ enquiries and applications to study abroad, programme leads, and requests from colleges abroad to partner.',
@@ -70,7 +72,7 @@ export const DESKS: Desk[] = [
     icon: Briefcase,
     bar: 'bg-[#0f766e]',
     tint: 'bg-teal-50 text-teal-800',
-    pages: ['/hq/internship-partners', '/hq/internships', PARTNERS],
+    pages: [CRM, '/hq/internship-partners', '/hq/internships', PARTNERS],
     partnerKind: 'partner-internships',
     sections: ['partner-leads'],
     handles: 'Students’ internship applications, companies’ roles to approve, internships to confirm, and requests from companies to partner.',
@@ -82,7 +84,7 @@ export const DESKS: Desk[] = [
     icon: UserCheck,
     bar: 'bg-[#1d4ed8]',
     tint: 'bg-blue-50 text-blue-800',
-    pages: ['/hq/mentors', '/hq/mentor-sessions', PARTNERS],
+    pages: [CRM, '/hq/mentors', '/hq/mentor-sessions', PARTNERS],
     partnerKind: 'partner-mentoring',
     sections: ['mentors'],
     handles: 'Students’ requests for a mentor, mentor applications, and requests from mentors to partner.',
@@ -94,7 +96,7 @@ export const DESKS: Desk[] = [
     icon: Store,
     bar: 'bg-[#4338ca]',
     tint: 'bg-indigo-50 text-indigo-800',
-    pages: ['/hq/agents', PARTNERS],
+    pages: [CRM, '/hq/agents', PARTNERS],
     partnerKind: 'partner-agents',
     sections: ['agents'],
     handles: 'Students’ enquiries about agents’ products, and requests from education consultants to partner.',
@@ -106,7 +108,7 @@ export const DESKS: Desk[] = [
     icon: HeartHandshake,
     bar: 'bg-[#be123c]',
     tint: 'bg-rose-50 text-rose-800',
-    pages: ['/hq/wellness', PARTNERS],
+    pages: [CRM, '/hq/wellness', PARTNERS],
     partnerKind: 'partner-wellness',
     sections: ['wellness'],
     handles: 'Students’ private requests for support, and requests from counsellors and career guides to partner.',
@@ -134,7 +136,7 @@ export function deskInboxKinds(d: Desk): InboxKind[] {
 /** The desks this person is on: any desk with a page of its own they can open
  *  (Partner requests is on every desk, so it doesn't count). */
 export function myDesks(isAdmin: boolean, sections: StaffSection[]): Desk[] {
-  return DESKS.filter((d) => deskItems(d, isAdmin, sections).some((i) => i.to !== PARTNERS))
+  return DESKS.filter((d) => deskItems(d, isAdmin, sections).some((i) => i.to !== PARTNERS && i.to !== CRM))
 }
 
 /** Which desk an admin address belongs to, if any. */
@@ -199,7 +201,7 @@ export function superAdminGroups(): { label: string; items: NavItem[] }[] {
   const all = ADMIN_GROUPS.flatMap((g) => g.items)
   const pick = (...tos: string[]) => tos.flatMap((to) => all.filter((t) => t.to === to && !t.hideWith).slice(0, 1))
   return [
-    { label: 'Dashboard, Inbox & Requests', items: pick('/hq', '/hq/inbox', PARTNERS) },
+    { label: 'Dashboard, Inbox & Requests', items: pick('/hq', '/hq/crm', '/hq/inbox', PARTNERS) },
     { label: 'Team & Roles', items: pick('/hq/team', '/hq/activity') },
     {
       label: 'Partner desks',
