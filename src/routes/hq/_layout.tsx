@@ -17,7 +17,7 @@ import { useInboxItems } from '@/lib/adminInbox'
 import { requireStaffSession } from '@/lib/guards'
 import { StaffAccessContext, useStaffAccess, type StaffSection } from '@/lib/staffAccess'
 import { ADMIN_GROUPS as GROUPS, visibleGroups, type NavItem } from '@/lib/adminNav'
-import { DESKS, deskHome, deskItems, deskOfPath, forgetDesk, homeDesk, isChief, isDeskPath, myDesks, rememberDesk, superAdminGroups, type Desk } from '@/lib/desks'
+import { DESKS, deskHome, deskItems, deskOfPath, deskPaths, forgetDesk, homeDesk, isChief, isDeskPath, myDesks, rememberDesk, superAdminGroups, type Desk } from '@/lib/desks'
 import { EmptyState, Skeleton } from '@/components/ui'
 
 /**
@@ -176,7 +176,7 @@ function deskGroups(desk: Desk, desks: Desk[], isAdmin: boolean, sections: Staff
     groups.unshift({ label: isAdmin ? 'Super admin' : 'Everything', items: [{ to: '/hq', label: 'Control centre', icon: LayoutGrid, exact: true, section: 'any' }] })
   } else {
     // Pages their role opens outside any desk (Programme leads, Blog…).
-    const deskPages = new Set(DESKS.flatMap((d) => d.pages))
+    const deskPages = new Set(DESKS.flatMap(deskPaths))
     const extra = visibleGroups(isAdmin, sections)
       .flatMap((g) => g.items)
       .filter((t) => t.section !== 'any' && !deskPages.has(t.to))

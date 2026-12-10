@@ -101,10 +101,11 @@ export const sectionLabel = (id: string) =>
 export const DESK_PRESETS: { label: string; hint: string; sections: StaffSection[] }[] = [
   { label: 'Internships desk', hint: 'Companies, internship roles, applications, offers and completions', sections: ['partner-leads'] },
   { label: 'Study abroad desk', hint: 'Programmes abroad by country, and the students applying', sections: ['study-abroad'] },
+  { label: 'Study in India desk', hint: 'Colleges and universities in India, and students applying to them', sections: ['study-india'] },
   {
-    label: 'Study in India desk',
-    hint: 'Colleges, universities and training institutes in India, and their leads',
-    sections: ['study-india', 'institution-partners', 'demo-requests'],
+    label: 'Academies & institutions desk',
+    hint: 'Academies and training institutes, and students interested in them',
+    sections: ['institution-partners', 'demo-requests'],
   },
   { label: 'Mentoring desk', hint: 'Mentors, students’ requests for them, and their sessions', sections: ['mentors'] },
   { label: 'Agents manager', hint: 'Every agent, their listings and enquiries', sections: ['agents'] },

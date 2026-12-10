@@ -76,7 +76,7 @@ export function MyWork({ claimed, leads }: { claimed: InboxItem[] | null; leads:
           {leads.length === 0 ? (
             <p className="mt-2 text-sm text-ink-600">
               None open.{' '}
-              <Link to="/hq/institution-leads" className="font-semibold text-brand-700 hover:underline">
+              <Link to="/hq/crm" className="font-semibold text-brand-700 hover:underline">
                 See every lead
               </Link>
             </p>
@@ -86,7 +86,7 @@ export function MyWork({ claimed, leads }: { claimed: InboxItem[] | null; leads:
                 const late = l.follow_up_on != null && l.follow_up_on <= today
                 return (
                   <li key={l.id}>
-                    <Link to="/hq/institution-leads" search={{ lead: l.id }} className="group flex items-center gap-3 py-2.5">
+                    <Link to="/hq/crm" className="group flex items-center gap-3 py-2.5">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-ink-900 group-hover:text-brand-700">{l.full_name}</p>
                         <p className="truncate text-xs text-ink-500">
@@ -105,7 +105,7 @@ export function MyWork({ claimed, leads }: { claimed: InboxItem[] | null; leads:
               })}
               {leads.length > 6 && (
                 <li className="pt-2.5 text-xs">
-                  <Link to="/hq/institution-leads" className="font-semibold text-brand-700 hover:underline">
+                  <Link to="/hq/crm" className="font-semibold text-brand-700 hover:underline">
                     {leads.length - 6} more
                   </Link>
                 </li>

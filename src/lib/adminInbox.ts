@@ -65,8 +65,8 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
     plural: 'Institution applications',
     to: '/hq/institution-partners',
   },
-  'institution-lead': { label: 'Institution lead', plural: 'New institution leads', to: '/hq/institution-leads' },
-  'lead-follow-up': { label: 'Lead follow-up', plural: 'Lead follow-ups due', to: '/hq/institution-leads' },
+  'institution-lead': { label: 'Institution lead', plural: 'New institution leads', to: '/hq/crm' },
+  'lead-follow-up': { label: 'Lead follow-up', plural: 'Lead follow-ups due', to: '/hq/crm' },
   'support-request': { label: 'Support request', plural: 'Support requests', to: '/hq/wellness' },
   'internship-lead': { label: 'Internship company', plural: 'Internship companies to contact', to: '/hq/internship-partners' },
   'cr-lead': { label: 'Programme lead', plural: 'Programme leads', to: '/hq/cr-leads' },
@@ -92,10 +92,9 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   feedback: { label: 'New feedback', plural: 'New feedback', to: '/hq/feedback' },
 }
 
-/** Where an item is dealt with; a lead opens on its own row. */
+/** Where an item is dealt with (institution leads: in Leads, Paul 10 Dec 2026). */
 export function inboxLink(i: Pick<InboxItem, 'kind' | 'ref'>): { to: string; search?: { lead: string } } {
-  const to = INBOX_KINDS[i.kind].to
-  return i.kind === 'institution-lead' || i.kind === 'lead-follow-up' ? { to, search: { lead: i.ref } } : { to }
+  return { to: INBOX_KINDS[i.kind].to }
 }
 
 const DAY = 24 * 60 * 60 * 1000

@@ -42,8 +42,9 @@ import type { InboxKind } from './adminInbox'
 /** The partner-request kinds, one per desk (lib/adminInbox.ts PARTNER_KINDS). */
 const PARTNER_KINDS = ['partner-india', 'partner-abroad', 'partner-agents', 'partner-internships', 'partner-mentoring', 'partner-wellness'] as const
 
-/** Who can open Partner requests: every desk (each sees its own), and 'portal-access' (all). */
-export const PARTNER_SECTIONS: StaffSection[] = ['portal-access', 'study-india', 'study-abroad', 'leads', 'agents', 'partner-leads', 'mentors', 'wellness']
+/** Who can open Partner requests: the super admin, and 'portal-access'. Not the
+ *  desks: partners are onboarded by the super admin (Paul, 10 Dec 2026). */
+export const PARTNER_SECTIONS: StaffSection[] = ['portal-access']
 
 /** Who can open the Leads CRM: anyone on a desk (each sees their desks' leads). */
 export const CRM_SECTIONS: StaffSection[] = ['study-india', 'institution-partners', 'demo-requests', 'study-abroad', 'leads', 'partner-leads', 'mentors', 'agents', 'wellness']

@@ -8,12 +8,12 @@
  * A desk is a set of existing admin pages: nothing here grants access (RLS
  * and <RequireSection> still do that), it only decides what is shown together.
  */
-import { Briefcase, HeartHandshake, Landmark, Plane, Store, UserCheck } from 'lucide-react'
+import { Briefcase, GraduationCap, HeartHandshake, Landmark, Plane, Store, UserCheck } from 'lucide-react'
 import { ADMIN_GROUPS, visibleGroups, type NavItem } from './adminNav'
 import { PARTNER_KINDS, type InboxKind } from './adminInbox'
 import type { StaffSection } from './staffAccess'
 
-export type DeskId = 'internships' | 'study-abroad' | 'study-india' | 'mentoring' | 'agents' | 'wellness'
+export type DeskId = 'internships' | 'study-abroad' | 'study-india' | 'institutions' | 'mentoring' | 'agents' | 'wellness'
 
 export interface Desk {
   id: DeskId
@@ -26,32 +26,48 @@ export interface Desk {
   tint: string
   /** The admin pages that make up the desk, in order. */
   pages: string[]
-  /** Its partner requests' Inbox kind (docs/supabase-partner-desks.sql). */
-  partnerKind: InboxKind
+  /** Pages that belong to the desk but aren't in its menu (a lead's own record). */
+  hidden?: string[]
+  /** Inbox kinds that arrive as leads, so they have no page of their own on the desk. */
+  leadKinds?: InboxKind[]
   /** The access a person on this desk gets (Team & roles). */
   sections: StaffSection[]
   /** The enquiries and applications the desk handles, in plain words. */
   handles: string
 }
 
-// Every desk has Partner requests: it lists only that desk's (and everything
-// for 'portal-access'), so the page is shared.
+// Partner requests are the super admin's, not a desk's (Paul, 10 Dec 2026):
+// no partner is added without onboarding.
 const PARTNERS = '/hq/partner-verification'
-// The Leads CRM is on every desk too; on a desk it shows only that desk's leads.
+// The Leads CRM is on every desk, first: a desk's leads are handled there and
+// nowhere else (Paul, 10 Dec 2026). On a desk it shows only that desk's leads.
 const CRM = '/hq/crm'
 
 export const DESKS: Desk[] = [
   {
     id: 'study-india',
     name: 'Study in India',
-    purpose: 'Every college, university and training institute in India, and every student who wants to join one.',
+    purpose: 'Colleges and universities in India, and every student who wants to join one.',
     icon: Landmark,
     bar: 'bg-[#9a3412]',
     tint: 'bg-orange-50 text-orange-800',
-    pages: [CRM, '/hq/study-in-india', '/hq/institution-partners', '/hq/institution-leads', PARTNERS],
-    partnerKind: 'partner-india',
-    sections: ['study-india', 'institution-partners', 'demo-requests'],
-    handles: 'Students’ enquiries and applications to colleges and institutes in India, institution leads, and requests from colleges and training institutes to partner.',
+    pages: [CRM, '/hq/study-in-india'],
+    sections: ['study-india'],
+    handles: 'Students’ enquiries and applications to colleges and universities in India.',
+  },
+  // Academies and training institutes, apart from colleges (Paul, 10 Dec 2026).
+  {
+    id: 'institutions',
+    name: 'Academies & institutions',
+    purpose: 'Academies and training institutes, and the students interested in joining one.',
+    icon: GraduationCap,
+    bar: 'bg-[#a16207]',
+    tint: 'bg-amber-50 text-amber-800',
+    pages: [CRM, '/hq/institution-partners'],
+    hidden: ['/hq/institution-leads'],
+    leadKinds: ['institution-lead', 'lead-follow-up'],
+    sections: ['institution-partners', 'demo-requests'],
+    handles: 'Students interested in an academy or training institute: calls, visits and enrolment.',
   },
   {
     id: 'study-abroad',
@@ -60,10 +76,9 @@ export const DESKS: Desk[] = [
     icon: Plane,
     bar: 'bg-[#86198f]',
     tint: 'bg-fuchsia-50 text-fuchsia-800',
-    pages: [CRM, '/hq/study-abroad', '/hq/cr-leads', PARTNERS],
-    partnerKind: 'partner-abroad',
+    pages: [CRM, '/hq/study-abroad', '/hq/cr-leads'],
     sections: ['study-abroad', 'leads'],
-    handles: 'Students’ enquiries and applications to study abroad, programme leads, and requests from colleges abroad to partner.',
+    handles: 'Students’ enquiries and applications to study abroad, programme leads.',
   },
   {
     id: 'internships',
@@ -72,10 +87,9 @@ export const DESKS: Desk[] = [
     icon: Briefcase,
     bar: 'bg-[#0f766e]',
     tint: 'bg-teal-50 text-teal-800',
-    pages: [CRM, '/hq/internship-partners', '/hq/internships', PARTNERS],
-    partnerKind: 'partner-internships',
+    pages: [CRM, '/hq/internship-partners', '/hq/internships'],
     sections: ['partner-leads'],
-    handles: 'Students’ internship applications, companies’ roles to approve, internships to confirm, and requests from companies to partner.',
+    handles: 'Students’ internship applications, companies’ roles to approve, internships to confirm.',
   },
   {
     id: 'mentoring',
@@ -84,10 +98,9 @@ export const DESKS: Desk[] = [
     icon: UserCheck,
     bar: 'bg-[#1d4ed8]',
     tint: 'bg-blue-50 text-blue-800',
-    pages: [CRM, '/hq/mentors', '/hq/mentor-sessions', PARTNERS],
-    partnerKind: 'partner-mentoring',
+    pages: [CRM, '/hq/mentors', '/hq/mentor-sessions'],
     sections: ['mentors'],
-    handles: 'Students’ requests for a mentor, mentor applications, and requests from mentors to partner.',
+    handles: 'Students’ requests for a mentor, mentor applications.',
   },
   {
     id: 'agents',
@@ -96,10 +109,9 @@ export const DESKS: Desk[] = [
     icon: Store,
     bar: 'bg-[#4338ca]',
     tint: 'bg-indigo-50 text-indigo-800',
-    pages: [CRM, '/hq/agents', PARTNERS],
-    partnerKind: 'partner-agents',
+    pages: [CRM, '/hq/agents'],
     sections: ['agents'],
-    handles: 'Students’ enquiries about agents’ products, and requests from education consultants to partner.',
+    handles: 'Students’ enquiries about agents’ products.',
   },
   {
     id: 'wellness',
@@ -108,12 +120,13 @@ export const DESKS: Desk[] = [
     icon: HeartHandshake,
     bar: 'bg-[#be123c]',
     tint: 'bg-rose-50 text-rose-800',
-    pages: [CRM, '/hq/wellness', PARTNERS],
-    partnerKind: 'partner-wellness',
+    pages: [CRM, '/hq/wellness'],
     sections: ['wellness'],
-    handles: 'Students’ private requests for support, and requests from counsellors and career guides to partner.',
+    handles: 'Students’ private requests for support.',
   },
 ]
+
+export const deskPaths = (d: Desk) => [...d.pages, ...(d.hidden ?? [])]
 
 export const deskById = (id: string | undefined): Desk | undefined => DESKS.find((d) => d.id === id)
 
@@ -125,26 +138,26 @@ export function deskItems(d: Desk, isAdmin: boolean, sections: StaffSection[]): 
   return d.pages.flatMap((to) => visible.filter((t) => t.to === to).slice(0, 1))
 }
 
-/** Every Inbox kind the desk deals with: its pages' kinds, but of the partner
- *  requests only its own. */
+/** Every Inbox kind the desk deals with: its pages' kinds and its leads'
+ *  (never partner requests, which are the super admin's). */
 export function deskInboxKinds(d: Desk): InboxKind[] {
   const all = ADMIN_GROUPS.flatMap((g) => g.items)
   const kinds = d.pages.flatMap((to) => all.filter((t) => t.to === to).flatMap((t) => t.inbox ?? []))
-  return [...new Set(kinds.filter((k) => !PARTNER_KINDS.includes(k) || k === d.partnerKind))]
+  return [...new Set([...kinds, ...(d.leadKinds ?? [])].filter((k) => !PARTNER_KINDS.includes(k)))]
 }
 
 /** The desks this person is on: any desk with a page of its own they can open
- *  (Partner requests is on every desk, so it doesn't count). */
+ *  (Leads is on every desk, so it doesn't count). */
 export function myDesks(isAdmin: boolean, sections: StaffSection[]): Desk[] {
-  return DESKS.filter((d) => deskItems(d, isAdmin, sections).some((i) => i.to !== PARTNERS && i.to !== CRM))
+  return DESKS.filter((d) => deskItems(d, isAdmin, sections).some((i) => i.to !== CRM))
 }
 
 /** Which desk an admin address belongs to, if any. */
 export function deskOfPath(pathname: string): Desk | undefined {
   const m = /^\/hq\/desk\/([a-z-]+)/.exec(pathname)
   if (m) return deskById(m[1])
-  const on = DESKS.filter((d) => d.pages.some((p) => pathname === p || pathname.startsWith(`${p}/`)))
-  // A page on every desk (Partner requests) stays on the desk they came from;
+  const on = DESKS.filter((d) => deskPaths(d).some((p) => pathname === p || pathname.startsWith(`${p}/`)))
+  // A page on every desk (Leads) stays on the desk they came from;
   // from the control centre it belongs to none.
   return on.length > 1 ? on.find((d) => d.id === lastDesk()) : on[0]
 }
@@ -173,7 +186,7 @@ export function rememberDesk(id: DeskId) {
 }
 
 /** Forget the last desk: the super admin went back to the control centre or
- *  their own menu, so a shared page (Partner requests) opens there, not
+ *  their own menu, so a shared page (Leads) opens there, not
  *  inside the desk they happened to visit before. */
 export function forgetDesk() {
   try {
@@ -185,7 +198,7 @@ export function forgetDesk() {
 
 /** Whether an address is one of any desk's pages (or a desk's home). */
 export const isDeskPath = (pathname: string) =>
-  /^\/hq\/desk\//.test(pathname) || DESKS.some((d) => d.pages.some((p) => pathname === p || pathname.startsWith(`${p}/`)))
+  /^\/hq\/desk\//.test(pathname) || DESKS.some((d) => deskPaths(d).some((p) => pathname === p || pathname.startsWith(`${p}/`)))
 
 /** The desk a desk person returns to: the last one they used, else their first. */
 export function homeDesk(desks: Desk[]): Desk | undefined {
