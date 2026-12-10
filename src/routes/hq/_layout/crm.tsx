@@ -455,6 +455,7 @@ function CrmPage() {
                 <thead className="border-b border-ink-900/[0.06] bg-ink-50/60 text-xs uppercase tracking-wide text-ink-500">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Lead</th>
+                    {!onDesk && <th className="px-4 py-3 font-semibold">Desk</th>}
                     <th className="hidden px-4 py-3 font-semibold md:table-cell">About</th>
                     <th className="px-4 py-3 font-semibold">Stage</th>
                     <th className="hidden px-4 py-3 font-semibold lg:table-cell">Owner</th>
@@ -473,10 +474,18 @@ function CrmPage() {
                         <td className="px-4 py-3">
                           <p className="font-semibold text-ink-900">{l.name}</p>
                           <p className="text-xs text-ink-500">
-                            {!onDesk && d && <span className={`mr-1.5 rounded px-1.5 py-0.5 font-medium ${d.tint}`}>{d.name}</span>}
                             {KIND[l.kind].label} · {ago(l.created_at)}
                           </p>
                         </td>
+                        {!onDesk && (
+                          <td className="px-4 py-3">
+                            {d && (
+                              <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${d.tint}`}>
+                                <d.icon size={12} /> {d.name}
+                              </span>
+                            )}
+                          </td>
+                        )}
                         <td className="hidden max-w-xs truncate px-4 py-3 text-ink-700 md:table-cell">{l.about}</td>
                         <td className="px-4 py-3">
                           <StagePill stage={l.stage} desk={l.desk} />
