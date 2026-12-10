@@ -5,24 +5,13 @@ import {
   Activity,
   ArrowDownRight,
   ArrowUpRight,
-  Award,
-  BarChart3,
   Briefcase,
   Building2,
-  CalendarCheck,
-  ClipboardCheck,
   FileText,
   Gauge,
-  Globe,
   GraduationCap,
-  HeartHandshake,
   Minus,
   Repeat,
-  School,
-  ShieldCheck,
-  Star,
-  Target,
-  UserCheck,
   UserPlus,
   Users,
 } from 'lucide-react'
@@ -32,7 +21,8 @@ import { useStaffAccessContext } from '@/lib/staffAccess'
 import { fetchInternshipOverview, type InternshipOverview } from '@/lib/internships'
 import { Alert, PageHeader, Skeleton } from '@/components/ui'
 import { DeskBoard } from '@/components/admin/ControlCentre'
-import { deskHome, homeDesk, isChief, myDesks } from '@/lib/desks'
+import { DESKS, deskHome, homeDesk, isChief, myDesks } from '@/lib/desks'
+import { fetchCrmLeads, isDue, isOpen, stageLabel, STAGES, type CrmLead, type CrmStage } from '@/lib/crm'
 
 // The numbers, and only the numbers: how many users, how many come back, and
 // how the programmes, partners and internships are growing. What needs doing
@@ -114,51 +104,6 @@ function DayBars({ title, total, days, pick, tone }: { title: string; total: str
 
 type Step = { label: string; count: number }
 
-/* ------------------------------------------------- scores and programmes */
-
-/** How the students spread across the score bands. */
-function ScoreDistribution({ s }: { s: AdminOverviewV2['score'] }) {
-  const bands = [
-    { label: 'Standout', count: s.standout, cls: 'bg-emerald-500' },
-    { label: 'Strong', count: s.strong, cls: 'bg-brand-600' },
-    { label: 'Building', count: s.building, cls: 'bg-brand-300' },
-    { label: 'Getting started', count: s.getting_started, cls: 'bg-ink-300' },
-  ]
-  const total = Math.max(s.students, 1)
-  return (
-    <div className="card p-5 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">Global Readiness Score</p>
-          <p className="mt-1 font-display text-3xl font-semibold text-ink-900">
-            {s.average ?? '—'}
-            <span className="text-base font-normal text-ink-500"> average · {s.students} students</span>
-          </p>
-        </div>
-        <p className="text-sm text-ink-600">
-          <span className="font-semibold text-emerald-700">{s.verified_share}%</span> of all points earned are verified
-        </p>
-      </div>
-      <div className="mt-5 flex h-3 overflow-hidden rounded-full bg-ink-100">
-        {bands.map((b) => (
-          <div key={b.label} className={b.cls} style={{ width: `${(b.count / total) * 100}%` }} title={`${b.label}: ${b.count}`} />
-        ))}
-      </div>
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {bands.map((b) => (
-          <li key={b.label} className="flex items-start gap-2">
-            <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${b.cls}`} />
-            <span>
-              <span className="block font-display text-lg font-semibold leading-tight text-ink-900">{b.count}</span>
-              <span className="text-xs text-ink-600">{b.label}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 /** A programme's steps, each bar relative to the biggest step. */
 function Funnel({ title, steps }: { title: string; steps: Step[] }) {
   const top = Math.max(...steps.map((x) => x.count), 1)
@@ -180,6 +125,124 @@ function Funnel({ title, steps }: { title: string; steps: Step[] }) {
       </ol>
     </div>
   )
+}
+
+/* --------------------------------------------------------------- desks */
+
+const DAY = 86_400_000
+
+/** Each desk's leads from the CRM: how many came in, where they stand, how many converted. */
+function DeskInsights() {
+  const [leads, setLeads] = useState<CrmLead[] | null | undefined>(undefined)
+  const [error, setError] = useState<string>()
+  useEffect(() => {
+    let active = true
+    fetchCrmLeads()
+      .then((x) => active && setLeads(x))
+      .catch((e) => active && setError(errorMessage(e)))
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const since = Date.now() - 30 * DAY
+  return (
+    <>
+      <SectionLabel
+        action={
+          <Link to="/hq/crm" className="text-sm font-semibold text-brand-700 hover:underline">
+            Open Leads
+          </Link>
+        }
+      >
+        Leads by desk
+      </SectionLabel>
+      {error ? (
+        <Alert tone="danger" title="Couldn’t load the desks’ leads">
+          <p>{error}</p>
+        </Alert>
+      ) : leads === undefined ? (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {DESKS.map((d) => (
+            <Skeleton key={d.id} className="h-56 w-full" />
+          ))}
+        </div>
+      ) : leads === null ? (
+        <Alert tone="info" title="Desk numbers need the Leads SQL">
+          <p>
+            Run <code>docs/supabase-desk-crm.sql</code> in Supabase.
+          </p>
+        </Alert>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {DESKS.map((d) => {
+            const mine = leads.filter((l) => l.desk === d.id)
+            const won = mine.filter((l) => l.stage === 'won').length
+            const lost = mine.filter((l) => l.stage === 'lost').length
+            const open = mine.length - won - lost
+            const recent = mine.filter((l) => new Date(l.created_at).getTime() >= since).length
+            const due = mine.filter(isDue).length
+            const nobody = mine.filter((l) => isOpen(l) && !l.owner_id).length
+            const closed = won + lost
+            return (
+              <Link key={d.id} to={deskHome(d)} className="card block p-5 transition hover:shadow-md sm:p-6">
+                <div className="flex items-center gap-3">
+                  <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${d.tint}`}>
+                    <d.icon size={17} />
+                  </span>
+                  <h3 className="font-display text-base font-semibold text-ink-900">{d.name}</h3>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-3">
+                  {[
+                    { label: 'Leads', n: mine.length, sub: `${recent} in 30 days` },
+                    { label: 'Open', n: open, sub: `${nobody} unassigned` },
+                    { label: stageLabel('won', d.id), n: won, sub: closed > 0 ? `${pct(won, closed)}% of closed` : 'none closed' },
+                  ].map((x) => (
+                    <div key={x.label}>
+                      <p className="font-display text-2xl font-semibold leading-none tabular-nums text-ink-900">{x.n}</p>
+                      <p className="mt-1 text-xs font-medium text-ink-700">{x.label}</p>
+                      <p className="text-[11px] text-ink-500">{x.sub}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-ink-100" role="img" aria-label={`${d.name} leads by stage`}>
+                  {STAGES.map((st) => {
+                    const n = mine.filter((l) => l.stage === st).length
+                    return n > 0 ? (
+                      <div key={st} className={STAGE_BAR[st]} style={{ width: `${(n / mine.length) * 100}%` }} title={`${stageLabel(st, d.id)}: ${n}`} />
+                    ) : null
+                  })}
+                </div>
+                <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-600">
+                  {STAGES.map((st) => {
+                    const n = mine.filter((l) => l.stage === st).length
+                    return n > 0 ? (
+                      <li key={st} className="flex items-center gap-1">
+                        <span className={`h-2 w-2 rounded-full ${STAGE_BAR[st]}`} />
+                        {stageLabel(st, d.id)} {n}
+                      </li>
+                    ) : null
+                  })}
+                </ul>
+                <p className={`mt-3 text-xs font-semibold ${due > 0 ? 'text-red-700' : 'text-ink-500'}`}>
+                  {due > 0 ? `${due} follow-up${due === 1 ? '' : 's'} due` : 'No follow-ups due'}
+                </p>
+              </Link>
+            )
+          })}
+        </div>
+      )}
+    </>
+  )
+}
+
+const STAGE_BAR: Record<CrmStage, string> = {
+  new: 'bg-sky-400',
+  contacted: 'bg-violet-500',
+  interested: 'bg-amber-400',
+  in_progress: 'bg-orange-500',
+  won: 'bg-emerald-500',
+  lost: 'bg-ink-300',
 }
 
 /* ---------------------------------------------------------------- page */
@@ -231,25 +294,6 @@ function DashboardPage() {
     }
   }, [canSeeInternships])
 
-  const dm: Step[] = stats
-    ? [
-        { label: 'Took the aptitude assessment', count: stats.digital_marketing.aptitude },
-        { label: 'Practising', count: stats.digital_marketing.practising },
-        { label: 'All 8 tracks practised', count: stats.digital_marketing.all_tracks },
-        { label: 'Foundation assessment done', count: stats.digital_marketing.foundation },
-        { label: 'Submitted a project', count: stats.digital_marketing.review_asked },
-        { label: 'Project passed', count: stats.digital_marketing.signed_off },
-      ]
-    : []
-  const cr: Step[] = stats
-    ? [
-        { label: 'Took the Leadership Aptitude Test', count: stats.career_readiness.aptitude },
-        { label: 'Started the modules', count: stats.career_readiness.started },
-        { label: 'All 14 modules written', count: stats.career_readiness.all_modules },
-        { label: 'Submitted a project', count: stats.career_readiness.review_asked },
-        { label: 'Project passed', count: stats.career_readiness.signed_off },
-      ]
-    : []
   // From applying to a confirmed internship, in students.
   const internSteps: Step[] = interns
     ? [
@@ -260,9 +304,7 @@ function DashboardPage() {
       ]
     : []
   const w = extra?.weeks
-  const c = extra?.community
   const u = more?.users
-  const leads = more?.leads
   const grid = 'grid gap-3 sm:grid-cols-2 xl:grid-cols-4'
 
   const internshipsSection = interns && (
@@ -309,8 +351,8 @@ function DashboardPage() {
         title={chief ? 'Control centre' : 'Dashboard'}
         subtitle={
           chief
-            ? 'Every desk and what is waiting on it, then how MySkills is growing.'
-            : 'How MySkills is growing: users, programmes, mentors, institutions and internships.'
+            ? 'Every desk and what is waiting on it, then users and each desk’s leads.'
+            : 'Users and each desk’s leads.'
         }
       />
       {chief && <DeskBoard />}
@@ -390,84 +432,7 @@ function DashboardPage() {
             </div>
           )}
 
-          <SectionLabel>Programmes</SectionLabel>
-          <div className={grid}>
-            <Kpi label="Digital Marketing" value={num(more?.programmes?.dm)} icon={BarChart3}>
-              <Sub>students · {num(stats.digital_marketing.practising)} practising</Sub>
-            </Kpi>
-            <Kpi label="Global Leadership" value={num(more?.programmes?.gl)} icon={Globe}>
-              <Sub>students · {num(stats.career_readiness.started)} writing modules</Sub>
-            </Kpi>
-            <Kpi
-              label="Projects passed"
-              value={num(stats.digital_marketing.signed_off + stats.career_readiness.signed_off)}
-              icon={ClipboardCheck}
-            >
-              <Sub>{num(stats.digital_marketing.review_asked + stats.career_readiness.review_asked)} submitted</Sub>
-            </Kpi>
-            <Kpi label="Certificates issued" value={num(stats.activity.certificates)} icon={Award} />
-            <Kpi label="Practice attempts" value={num(stats.activity.practice_this_week)} icon={Target}>
-              <Sub>this week</Sub>
-            </Kpi>
-            <Kpi label="Live sessions" value={num(stats.activity.live_sessions_this_month)} icon={CalendarCheck}>
-              <Sub>in the last 30 days</Sub>
-            </Kpi>
-            <Kpi label="Average score" value={stats.score.average ?? '—'} icon={Gauge}>
-              <Sub>out of 100 · {stats.score.verified_share}% of points verified</Sub>
-            </Kpi>
-            <Kpi
-              label="App rating"
-              value={stats.activity.avg_rating === null ? '—' : `${stats.activity.avg_rating}/10`}
-              icon={Star}
-            >
-              <Sub>from students’ feedback</Sub>
-            </Kpi>
-          </div>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <Funnel title="Digital Marketing" steps={dm} />
-            <Funnel title="Global Leadership" steps={cr} />
-          </div>
-          <div className="mt-4">
-            <ScoreDistribution s={stats.score} />
-          </div>
-
-          {(c || leads) && (
-            <>
-              <SectionLabel>Mentors &amp; institutions</SectionLabel>
-              <div className={grid}>
-                <Kpi label="Mentors" value={num(c?.mentors_listed)} icon={UserCheck}>
-                  {c && <Sub>{num(c.mentors_taking)} taking students</Sub>}
-                </Kpi>
-                <Kpi label="Mentored students" value={num(c?.students_with_mentor)} icon={Users}>
-                  {c && <Sub>{num(c.mentor_requests_waiting)} waiting for a mentor</Sub>}
-                </Kpi>
-                <Kpi label="Institutions" value={num(c?.institutions_listed)} icon={School}>
-                  <Sub>listed for students</Sub>
-                </Kpi>
-                <Kpi label="Institution leads" value={num(leads?.institution_total)} icon={Target}>
-                  {leads && (
-                    <Sub>
-                      {num(leads.institution_open)} open · {num(leads.institution_enrolled)} enrolled
-                    </Sub>
-                  )}
-                </Kpi>
-                <Kpi label="Partner accounts" value={num(c?.partner_accounts)} icon={ShieldCheck}>
-                  {c && <Sub>{num(c.signups_waiting)} sign-ups to verify</Sub>}
-                </Kpi>
-                <Kpi label="Leadership leads" value={num(leads?.gl_total)} icon={Globe}>
-                  <Sub>asked about Global Leadership</Sub>
-                </Kpi>
-                <Kpi label="Guidance" value={num(c?.students_with_provider)} icon={HeartHandshake}>
-                  <Sub>students with a counsellor or guide</Sub>
-                </Kpi>
-                <Kpi label="Partner sessions" value={num(c?.sessions_30d)} icon={CalendarCheck}>
-                  <Sub>in the last 30 days</Sub>
-                </Kpi>
-              </div>
-            </>
-          )}
-
-          {internshipsSection}
+          <DeskInsights />
         </>
       )}
     </>
