@@ -17,7 +17,7 @@ import { useInboxItems } from '@/lib/adminInbox'
 import { requireStaffSession } from '@/lib/guards'
 import { StaffAccessContext, useStaffAccess, type StaffSection } from '@/lib/staffAccess'
 import { ADMIN_GROUPS as GROUPS, visibleGroups, type NavItem } from '@/lib/adminNav'
-import { DESKS, deskHome, deskItems, deskOfPath, homeDesk, isChief, myDesks, rememberDesk, superAdminGroups, type Desk } from '@/lib/desks'
+import { DESKS, deskHome, deskItems, deskOfPath, forgetDesk, homeDesk, isChief, isDeskPath, myDesks, rememberDesk, superAdminGroups, type Desk } from '@/lib/desks'
 import { EmptyState, Skeleton } from '@/components/ui'
 
 /**
@@ -269,7 +269,10 @@ function AdminLayout() {
   const desk = onDesk && desks.some((d) => d.id === onDesk.id) ? onDesk : chief ? undefined : homeDesk(desks)
   useEffect(() => {
     if (desk && onDesk?.id === desk.id) rememberDesk(desk.id)
-  }, [desk, onDesk])
+    // The super admin left the desks (control centre, Team & roles…): the
+    // next shared page opens in the control centre, not the old desk.
+    else if (chief && !isDeskPath(pathname)) forgetDesk()
+  }, [desk, onDesk, chief, pathname])
 
   if (isAdmin === null || sections === null) {
     return (
