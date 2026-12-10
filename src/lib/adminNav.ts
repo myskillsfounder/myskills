@@ -33,6 +33,7 @@ import {
   UserCheck,
   UserCog,
   Users,
+  Contact,
 } from 'lucide-react'
 import type { ReviewProgramme } from './mentorReview'
 import type { StaffSection } from './staffAccess'
@@ -43,6 +44,9 @@ const PARTNER_KINDS = ['partner-india', 'partner-abroad', 'partner-agents', 'par
 
 /** Who can open Partner requests: every desk (each sees its own), and 'portal-access' (all). */
 export const PARTNER_SECTIONS: StaffSection[] = ['portal-access', 'study-india', 'study-abroad', 'leads', 'agents', 'partner-leads', 'mentors', 'wellness']
+
+/** Who can open the Leads CRM: anyone on a desk (each sees their desks' leads). */
+export const CRM_SECTIONS: StaffSection[] = ['study-india', 'institution-partners', 'demo-requests', 'study-abroad', 'leads', 'partner-leads', 'mentors', 'agents', 'wellness']
 
 export type NavItem = {
   to: string
@@ -72,6 +76,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       // Everyone starts on the Dashboard; its numbers need the 'overview' section.
       { to: '/hq', label: 'Dashboard', icon: BarChart3, exact: true, section: 'any' },
       { to: '/hq/inbox', label: 'Inbox', icon: Inbox, section: 'any' },
+      { to: '/hq/crm', label: 'Leads', icon: Contact, section: CRM_SECTIONS },
       // Beside the Inbox: a partner can do nothing until they are verified.
       // Every desk sees its own partner requests here; 'portal-access' sees them all.
       { to: '/hq/partner-verification', label: 'Partner requests', icon: BadgeCheck, section: PARTNER_SECTIONS, inbox: [...PARTNER_KINDS] },
