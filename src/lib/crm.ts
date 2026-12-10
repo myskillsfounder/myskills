@@ -52,6 +52,7 @@ export const STAGES: CrmStage[] = ['new', 'contacted', 'interested', 'in_progres
 /** "Won" in each desk's own words. */
 const WON: Record<DeskId, string> = {
   'study-india': 'Enrolled',
+  institutions: 'Enrolled',
   'study-abroad': 'Enrolled',
   internships: 'Placed',
   mentoring: 'Matched',
