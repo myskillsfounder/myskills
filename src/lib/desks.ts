@@ -28,6 +28,10 @@ export interface Desk {
   pages: string[]
   /** Its partner requests' Inbox kind (docs/supabase-partner-desks.sql). */
   partnerKind: InboxKind
+  /** The access a person on this desk gets (Team & roles). */
+  sections: StaffSection[]
+  /** The enquiries and applications the desk handles, in plain words. */
+  handles: string
 }
 
 // Every desk has Partner requests: it lists only that desk's (and everything
@@ -44,6 +48,8 @@ export const DESKS: Desk[] = [
     tint: 'bg-orange-50 text-orange-800',
     pages: ['/hq/study-in-india', '/hq/institution-partners', '/hq/institution-leads', PARTNERS],
     partnerKind: 'partner-india',
+    sections: ['study-india', 'institution-partners', 'demo-requests'],
+    handles: 'Students’ enquiries and applications to colleges and institutes in India, institution leads, and requests from colleges and training institutes to partner.',
   },
   {
     id: 'study-abroad',
@@ -54,6 +60,8 @@ export const DESKS: Desk[] = [
     tint: 'bg-fuchsia-50 text-fuchsia-800',
     pages: ['/hq/study-abroad', '/hq/cr-leads', PARTNERS],
     partnerKind: 'partner-abroad',
+    sections: ['study-abroad', 'leads'],
+    handles: 'Students’ enquiries and applications to study abroad, programme leads, and requests from colleges abroad to partner.',
   },
   {
     id: 'internships',
@@ -64,6 +72,8 @@ export const DESKS: Desk[] = [
     tint: 'bg-teal-50 text-teal-800',
     pages: ['/hq/internship-partners', '/hq/internships', PARTNERS],
     partnerKind: 'partner-internships',
+    sections: ['partner-leads'],
+    handles: 'Students’ internship applications, companies’ roles to approve, internships to confirm, and requests from companies to partner.',
   },
   {
     id: 'mentoring',
@@ -74,6 +84,8 @@ export const DESKS: Desk[] = [
     tint: 'bg-blue-50 text-blue-800',
     pages: ['/hq/mentors', '/hq/mentor-sessions', PARTNERS],
     partnerKind: 'partner-mentoring',
+    sections: ['mentors'],
+    handles: 'Students’ requests for a mentor, mentor applications, and requests from mentors to partner.',
   },
   {
     id: 'agents',
@@ -84,6 +96,8 @@ export const DESKS: Desk[] = [
     tint: 'bg-indigo-50 text-indigo-800',
     pages: ['/hq/agents', PARTNERS],
     partnerKind: 'partner-agents',
+    sections: ['agents'],
+    handles: 'Students’ enquiries about agents’ products, and requests from education consultants to partner.',
   },
   {
     id: 'wellness',
@@ -94,6 +108,8 @@ export const DESKS: Desk[] = [
     tint: 'bg-rose-50 text-rose-800',
     pages: ['/hq/wellness', PARTNERS],
     partnerKind: 'partner-wellness',
+    sections: ['wellness'],
+    handles: 'Students’ private requests for support, and requests from counsellors and career guides to partner.',
   },
 ]
 
@@ -180,3 +196,13 @@ export function superAdminGroups(): { label: string; items: NavItem[] }[] {
     { label: 'Blog & feedback', items: pick('/hq/blog', '/hq/feedback') },
   ]
 }
+
+/** The desks someone is on, from their access: every desk whose access they
+ *  have in full. */
+export const desksOfSections = (sections: StaffSection[]): Desk[] =>
+  DESKS.filter((d) => d.sections.every((s) => sections.includes(s)))
+
+/** The access for a set of desks. */
+export const sectionsOfDesks = (ids: DeskId[]): StaffSection[] => [
+  ...new Set(DESKS.filter((d) => ids.includes(d.id)).flatMap((d) => d.sections)),
+]
