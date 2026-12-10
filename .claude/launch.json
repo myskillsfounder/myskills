@@ -4,8 +4,31 @@
     {
       "name": "myskills-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5173
+    },
+    {
+      "name": "myskills-dev-direct",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "wedding-card",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5510",
+        "--directory",
+        "E:/WebApp/paul-chithira-wedding"
+      ],
+      "port": 5510
     }
   ]
 }
