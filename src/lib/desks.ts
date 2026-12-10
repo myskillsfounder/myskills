@@ -174,7 +174,7 @@ export function superAdminGroups(): { label: string; items: NavItem[] }[] {
       label: 'Partner desks',
       items: DESKS.map((d) => ({ to: deskHome(d), label: d.name, icon: d.icon, exact: true, section: 'any' as const, inbox: deskInboxKinds(d) })),
     },
-    { label: 'Students', items: pick('/hq/users', '/hq/verification', '/hq/aptitude', '/hq/practice', '/hq/foundation', '/hq/certificates') },
+    { label: 'Students', items: pick('/hq/users', '/hq/verification') },
     // Only these for now (Paul, 10 Dec 2026); he'll ask for other pages when needed.
     { label: 'Workbook & AI agents', items: pick('/hq/programmes', '/hq/ai-agents', '/hq/agent-work') },
     { label: 'Blog & feedback', items: pick('/hq/blog', '/hq/feedback') },
