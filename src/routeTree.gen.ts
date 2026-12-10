@@ -82,6 +82,7 @@ import { Route as HqLayoutInstitutionLeadsRouteImport } from './routes/hq/_layou
 import { Route as HqLayoutInboxRouteImport } from './routes/hq/_layout/inbox'
 import { Route as HqLayoutFoundationRouteImport } from './routes/hq/_layout/foundation'
 import { Route as HqLayoutFeedbackRouteImport } from './routes/hq/_layout/feedback'
+import { Route as HqLayoutCrmRouteImport } from './routes/hq/_layout/crm'
 import { Route as HqLayoutCrLeadsRouteImport } from './routes/hq/_layout/cr-leads'
 import { Route as HqLayoutCertificatesRouteImport } from './routes/hq/_layout/certificates'
 import { Route as HqLayoutBlogRouteImport } from './routes/hq/_layout/blog'
@@ -470,6 +471,11 @@ const HqLayoutFeedbackRoute = HqLayoutFeedbackRouteImport.update({
   path: '/feedback',
   getParentRoute: () => HqLayoutRoute,
 } as any)
+const HqLayoutCrmRoute = HqLayoutCrmRouteImport.update({
+  id: '/crm',
+  path: '/crm',
+  getParentRoute: () => HqLayoutRoute,
+} as any)
 const HqLayoutCrLeadsRoute = HqLayoutCrLeadsRouteImport.update({
   id: '/cr-leads',
   path: '/cr-leads',
@@ -606,6 +612,7 @@ export interface FileRoutesByFullPath {
   '/hq/blog': typeof HqLayoutBlogRoute
   '/hq/certificates': typeof HqLayoutCertificatesRoute
   '/hq/cr-leads': typeof HqLayoutCrLeadsRoute
+  '/hq/crm': typeof HqLayoutCrmRoute
   '/hq/feedback': typeof HqLayoutFeedbackRoute
   '/hq/foundation': typeof HqLayoutFoundationRoute
   '/hq/inbox': typeof HqLayoutInboxRoute
@@ -694,6 +701,7 @@ export interface FileRoutesByTo {
   '/hq/blog': typeof HqLayoutBlogRoute
   '/hq/certificates': typeof HqLayoutCertificatesRoute
   '/hq/cr-leads': typeof HqLayoutCrLeadsRoute
+  '/hq/crm': typeof HqLayoutCrmRoute
   '/hq/feedback': typeof HqLayoutFeedbackRoute
   '/hq/foundation': typeof HqLayoutFoundationRoute
   '/hq/inbox': typeof HqLayoutInboxRoute
@@ -785,6 +793,7 @@ export interface FileRoutesById {
   '/hq/_layout/blog': typeof HqLayoutBlogRoute
   '/hq/_layout/certificates': typeof HqLayoutCertificatesRoute
   '/hq/_layout/cr-leads': typeof HqLayoutCrLeadsRoute
+  '/hq/_layout/crm': typeof HqLayoutCrmRoute
   '/hq/_layout/feedback': typeof HqLayoutFeedbackRoute
   '/hq/_layout/foundation': typeof HqLayoutFoundationRoute
   '/hq/_layout/inbox': typeof HqLayoutInboxRoute
@@ -877,6 +886,7 @@ export interface FileRouteTypes {
     | '/hq/blog'
     | '/hq/certificates'
     | '/hq/cr-leads'
+    | '/hq/crm'
     | '/hq/feedback'
     | '/hq/foundation'
     | '/hq/inbox'
@@ -965,6 +975,7 @@ export interface FileRouteTypes {
     | '/hq/blog'
     | '/hq/certificates'
     | '/hq/cr-leads'
+    | '/hq/crm'
     | '/hq/feedback'
     | '/hq/foundation'
     | '/hq/inbox'
@@ -1055,6 +1066,7 @@ export interface FileRouteTypes {
     | '/hq/_layout/blog'
     | '/hq/_layout/certificates'
     | '/hq/_layout/cr-leads'
+    | '/hq/_layout/crm'
     | '/hq/_layout/feedback'
     | '/hq/_layout/foundation'
     | '/hq/_layout/inbox'
@@ -1651,6 +1663,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HqLayoutFeedbackRouteImport
       parentRoute: typeof HqLayoutRoute
     }
+    '/hq/_layout/crm': {
+      id: '/hq/_layout/crm'
+      path: '/crm'
+      fullPath: '/hq/crm'
+      preLoaderRoute: typeof HqLayoutCrmRouteImport
+      parentRoute: typeof HqLayoutRoute
+    }
     '/hq/_layout/cr-leads': {
       id: '/hq/_layout/cr-leads'
       path: '/cr-leads'
@@ -1789,6 +1808,7 @@ interface HqLayoutRouteChildren {
   HqLayoutBlogRoute: typeof HqLayoutBlogRoute
   HqLayoutCertificatesRoute: typeof HqLayoutCertificatesRoute
   HqLayoutCrLeadsRoute: typeof HqLayoutCrLeadsRoute
+  HqLayoutCrmRoute: typeof HqLayoutCrmRoute
   HqLayoutFeedbackRoute: typeof HqLayoutFeedbackRoute
   HqLayoutFoundationRoute: typeof HqLayoutFoundationRoute
   HqLayoutInboxRoute: typeof HqLayoutInboxRoute
@@ -1827,6 +1847,7 @@ const HqLayoutRouteChildren: HqLayoutRouteChildren = {
   HqLayoutBlogRoute: HqLayoutBlogRoute,
   HqLayoutCertificatesRoute: HqLayoutCertificatesRoute,
   HqLayoutCrLeadsRoute: HqLayoutCrLeadsRoute,
+  HqLayoutCrmRoute: HqLayoutCrmRoute,
   HqLayoutFeedbackRoute: HqLayoutFeedbackRoute,
   HqLayoutFoundationRoute: HqLayoutFoundationRoute,
   HqLayoutInboxRoute: HqLayoutInboxRoute,
