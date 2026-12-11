@@ -65,7 +65,7 @@ export const DESKS: Desk[] = [
     tint: 'bg-amber-50 text-amber-800',
     pages: [CRM, '/hq/institution-partners'],
     hidden: ['/hq/institution-leads'],
-    leadKinds: ['institution-lead', 'lead-follow-up'],
+    leadKinds: ['institution-lead', 'lead-follow-up', 'academy-enquiry'],
     sections: ['institution-partners', 'demo-requests'],
     handles: 'Students interested in an academy or training institute: calls, visits and enrolment.',
   },

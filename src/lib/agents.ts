@@ -16,20 +16,22 @@ export type ListingKind = 'institution' | 'product'
 
 /** Where an institution is; it decides which desk follows up its enquiries
  *  (docs/supabase-enquiry-routing.sql). Products have none. */
-export type Destination = 'india' | 'abroad'
+export type Destination = 'india' | 'abroad' | 'academy'
 
 export const DESTINATION_LABEL: Record<Destination, string> = {
   india: 'In India',
   abroad: 'Abroad',
+  academy: 'Academy in India',
 }
 
 /** Who follows up an enquiry. */
-export type EnquiryDesk = 'agents' | 'study-india' | 'study-abroad'
+export type EnquiryDesk = 'agents' | 'study-india' | 'study-abroad' | 'institutions'
 
 export const DESK_LABEL: Record<EnquiryDesk, string> = {
   agents: 'Agent',
   'study-india': 'Study in India desk',
   'study-abroad': 'Study abroad desk',
+  institutions: 'Academies & institutions desk',
 }
 
 export const KIND_LABEL: Record<ListingKind, { one: string; many: string }> = {
@@ -177,7 +179,7 @@ export interface ListingDraft {
 export const SUMMARY_MAX = 240
 
 export function listingProblem(d: ListingDraft): string | null {
-  if (d.kind === 'institution' && !d.destination) return 'Choose whether the institution is in India or abroad.'
+  if (d.kind === 'institution' && !d.destination) return 'Choose whether the institution is in India, abroad, or an academy in India.'
   if (d.title.trim().length < 2) return 'Enter the name.'
   const s = d.summary.trim().length
   if (s < 10) return 'Write a short description (at least 10 characters).'
