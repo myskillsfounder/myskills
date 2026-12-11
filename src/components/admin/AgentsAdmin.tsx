@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Building2, ChevronDown, Eye, EyeOff, Landmark, Mail, MapPin, Package, Pencil, Phone, Plane, Plus, Store, Trash2 } from 'lucide-react'
+import { Building2, ChevronDown, Eye, EyeOff, GraduationCap, Landmark, Mail, MapPin, Package, Pencil, Phone, Plane, Plus, Store, Trash2 } from 'lucide-react'
 import { errorMessage } from '@/lib/errors'
 import {
   deleteListing,
@@ -23,6 +23,8 @@ import {
   type ListingKind,
 } from '@/lib/agents'
 import { Badge, Button, Chip, EmptyState, Input, Textarea } from '@/components/ui'
+
+const DESTINATION_ICON = { india: Landmark, academy: GraduationCap, abroad: Plane } as const satisfies Record<Destination, unknown>
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -181,8 +183,8 @@ function ListingForm({
         <div>
           <p className="text-sm font-medium text-ink-800">Where is it?</p>
           <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Where is it?">
-            {(['india', 'abroad'] as const satisfies readonly Destination[]).map((x) => (
-              <Chip key={x} active={d.destination === x} icon={x === 'india' ? Landmark : Plane} onClick={() => setD((v) => ({ ...v, destination: x }))}>
+            {(['india', 'academy', 'abroad'] as const satisfies readonly Destination[]).map((x) => (
+              <Chip key={x} active={d.destination === x} icon={DESTINATION_ICON[x]} onClick={() => setD((v) => ({ ...v, destination: x }))}>
                 {DESTINATION_LABEL[x]}
               </Chip>
             ))}
@@ -192,7 +194,9 @@ function ListingForm({
               ? 'Students’ enquiries go to the Study in India desk.'
               : d.destination === 'abroad'
                 ? 'Students’ enquiries go to the Study abroad desk.'
-                : 'This decides which desk follows up students’ enquiries.'}
+                : d.destination === 'academy'
+                  ? 'An academy or training institute: students’ enquiries go to the Academies & institutions desk.'
+                  : 'This decides which desk follows up students’ enquiries.'}
           </p>
         </div>
       )}
@@ -293,7 +297,7 @@ function ListingRow({ l, onEdit, onChanged }: { l: AdminListing; onEdit: () => v
             {KIND_LABEL[l.kind].one}
           </Badge>
           {l.kind === 'institution' && l.destination && (
-            <Badge tone="neutral" icon={l.destination === 'india' ? Landmark : Plane}>
+            <Badge tone="neutral" icon={DESTINATION_ICON[l.destination]}>
               {DESTINATION_LABEL[l.destination]}
             </Badge>
           )}
