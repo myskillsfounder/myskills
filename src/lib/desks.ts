@@ -147,7 +147,9 @@ export function deskItems(d: Desk, isAdmin: boolean, sections: StaffSection[]): 
 export function deskInboxKinds(d: Desk): InboxKind[] {
   const all = ADMIN_GROUPS.flatMap((g) => g.items)
   const kinds = d.pages.flatMap((to) => all.filter((t) => t.to === to).flatMap((t) => t.inbox ?? []))
-  return [...new Set([...kinds, ...(d.leadKinds ?? [])].filter((k) => !PARTNER_KINDS.includes(k)))]
+  // Leads is on every desk, so its due follow-ups are too (the SQL lists only
+  // the follow-ups of desks the person works).
+  return [...new Set([...kinds, ...(d.leadKinds ?? []), 'crm-follow-up' as const].filter((k) => !PARTNER_KINDS.includes(k)))]
 }
 
 /** The desks this person is on: any desk with a page of its own they can open,

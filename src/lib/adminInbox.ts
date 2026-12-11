@@ -14,6 +14,7 @@ export type InboxKind =
   | 'institution-application'
   | 'institution-lead'
   | 'lead-follow-up'
+  | 'crm-follow-up'
   | 'support-request'
   | 'internship-lead'
   | 'cr-lead'
@@ -68,6 +69,8 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   },
   'institution-lead': { label: 'Institution lead', plural: 'New institution leads', to: '/hq/crm' },
   'lead-follow-up': { label: 'Lead follow-up', plural: 'Lead follow-ups due', to: '/hq/crm' },
+  // A follow-up date set in Leads that has come round (docs/supabase-inbox-follows-leads.sql).
+  'crm-follow-up': { label: 'Follow-up due', plural: 'Follow-ups due in Leads', to: '/hq/crm' },
   'support-request': { label: 'Support request', plural: 'Support requests', to: '/hq/wellness' },
   'internship-lead': { label: 'Internship company', plural: 'Internship companies to contact', to: '/hq/internship-partners' },
   'cr-lead': { label: 'Programme lead', plural: 'Programme leads', to: '/hq/crm' },
