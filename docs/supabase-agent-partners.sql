@@ -268,7 +268,7 @@ begin
         || public.notify_row('About', v_l.title)
         || public.notify_row('Agent', v_agent.name)
         || coalesce(public.notify_row('Message', nullif(btrim(coalesce(p_message, '')), '')), ''),
-        'Open enquiries', 'https://myskills.org.in/admin/agents'));
+        'Open enquiries', 'https://myskills.org.in/hq/agents'));
   exception when others then
     null;
   end;

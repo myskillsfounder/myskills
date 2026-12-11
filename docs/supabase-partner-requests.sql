@@ -115,7 +115,7 @@ begin
         || public.notify_row('Email', v_email)
         || public.notify_row('Phone', btrim(p_phone))
         || coalesce(public.notify_row('Message', nullif(btrim(coalesce(p_message, '')), '')), ''),
-        'Open partner requests', 'https://myskills.org.in/admin/partner-verification'));
+        'Open partner requests', 'https://myskills.org.in/hq/partner-verification'));
   exception when others then
     null;
   end;

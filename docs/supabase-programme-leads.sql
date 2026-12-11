@@ -53,7 +53,7 @@ begin
       || public.notify_row('City', new.city)
       || public.notify_row('Total leads for it', v_total::text),
       'Open the leads',
-      'https://myskills.org.in/admin/cr-leads'
+      'https://myskills.org.in/hq/crm'
     )
   );
   return null;

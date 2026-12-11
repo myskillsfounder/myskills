@@ -291,7 +291,7 @@ begin
         || public.notify_row('Submission', new.attempt::text || ' of 3')
         || public.notify_row('Note', new.student_note),
         'Open the queue',
-        'https://myskills.org.in/admin/mentor-reviews'
+        'https://myskills.org.in/hq/mentor-reviews'
       )
     );
   elsif old.status = 'requested' and new.status in ('approved', 'changes_requested') then

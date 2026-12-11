@@ -158,8 +158,8 @@ begin
       'Notifications are wired up',
       public.notify_row('Status', 'If you are reading this, the pipeline works end to end.')
       || public.notify_row('Sent at', to_char(now(), 'DD Mon YYYY, HH24:MI')),
-      'Open admin',
-      'https://myskills.org.in/admin'
+      'Open HQ',
+      'https://myskills.org.in/hq'
     )
   );
   return 'Queued. Check ' || public.notify_email_to() || ' in a few seconds, then: '
@@ -199,8 +199,8 @@ begin
       || public.notify_row('Email', new.email)
       || public.notify_row('Phone', new.phone)
       || public.notify_row('Message', new.message),
-      'Open in admin',
-      'https://myskills.org.in/admin/wellness'
+      'Open in HQ',
+      'https://myskills.org.in/hq/wellness'
     )
   );
   return null;
@@ -235,7 +235,7 @@ begin
       || public.notify_row('LinkedIn', new.linkedin_url)
       || public.notify_row('Motivation', new.motivation),
       'Review application',
-      'https://myskills.org.in/admin/mentors'
+      'https://myskills.org.in/hq/mentors'
     )
   );
   return null;
@@ -272,7 +272,7 @@ begin
       || public.notify_row('Website', new.website_url)
       || public.notify_row('Notes', new.additional_info),
       'Review application',
-      'https://myskills.org.in/admin/institution-partners'
+      'https://myskills.org.in/hq/institution-partners'
     )
   );
   return null;
@@ -307,8 +307,8 @@ begin
       || public.notify_row('Email', new.email)
       || public.notify_row('Phone', new.phone)
       || public.notify_row('Message', new.message),
-      'Open in admin',
-      'https://myskills.org.in/admin/demo-requests'
+      'Open in HQ',
+      'https://myskills.org.in/hq/crm'
     )
   );
   return null;
@@ -391,7 +391,7 @@ begin
       || public.notify_row('Review', new.review)
       || public.notify_row('Suggestion', new.suggestion),
       'Open feedback',
-      'https://myskills.org.in/admin/feedback'
+      'https://myskills.org.in/hq/feedback'
     )
   );
   return null;

@@ -215,9 +215,9 @@ begin
         || public.notify_row('Agent', v_agent.name)
         || coalesce(public.notify_row('Message', nullif(btrim(coalesce(p_message, '')), '')), ''),
         'Open enquiries',
-        case v_desk when 'study-india' then 'https://myskills.org.in/admin/study-in-india'
-                    when 'study-abroad' then 'https://myskills.org.in/admin/study-abroad'
-                    else 'https://myskills.org.in/admin/agents' end));
+        case v_desk when 'study-india' then 'https://myskills.org.in/hq/study-in-india'
+                    when 'study-abroad' then 'https://myskills.org.in/hq/study-abroad'
+                    else 'https://myskills.org.in/hq/agents' end));
   exception when others then
     null;
   end;

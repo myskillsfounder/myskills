@@ -259,7 +259,7 @@ begin
     format('Internship role to approve: %s', v_title),
     'An internship role is waiting for approval',
     public.notify_row('Company', v_org) || public.notify_row('Role', v_title),
-    'Review it', 'https://myskills.org.in/admin/internships');
+    'Review it', 'https://myskills.org.in/hq/internships');
   return v_id;
 end;
 $$;
@@ -427,7 +427,7 @@ begin
 
   perform public.internship_notify(null, format('Internship to confirm: %s', v_org), 'A company has signed off an intern',
     public.notify_row('Company', v_org) || public.notify_row('Role', v_title) || public.notify_row('Supervisor', v_supervisor),
-    'Confirm it', 'https://myskills.org.in/admin/internships');
+    'Confirm it', 'https://myskills.org.in/hq/internships');
 end;
 $$;
 revoke execute on function public.request_internship_signoff(uuid, text, date) from public, anon;

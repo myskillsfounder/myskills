@@ -163,7 +163,7 @@ begin
           || public.notify_row('Programme', v_prog)
           || public.notify_row('Their note', new.student_note),
           'Answer it in Admin',
-          'https://myskills.org.in/admin/mentor-sessions'
+          'https://myskills.org.in/hq/mentor-sessions'
         )
       );
     end if;

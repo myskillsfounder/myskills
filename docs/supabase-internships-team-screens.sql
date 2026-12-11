@@ -241,7 +241,7 @@ begin
     || public.notify_row('Company', coalesce((select nullif(btrim(c.organisation), '') from public.community_access c
                                                where c.user_id = r.provider_id and c.resource = 'internships'), 'A partner company'))
     || public.notify_row('Student', coalesce(v_name, 'A MySkills student')),
-    'Review it', 'https://myskills.org.in/admin/internships');
+    'Review it', 'https://myskills.org.in/hq/internships');
   return v_id;
 end;
 $$;
