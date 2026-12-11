@@ -32,7 +32,6 @@ import { AppShell } from '@/components/app/AppShell'
 import { ApplyDialog } from '@/components/community/InstitutionApply'
 import { CommunityHero, HowItWorks } from '@/components/community/CommunityHero'
 import { Alert, EmptyState, Skeleton } from '@/components/ui'
-import { ListingsLink } from '@/components/community/ListingsLink'
 
 // The parent /community layout allows signed-out visitors through (its index
 // page is a public marketing page), so this leaf needs its own guard to stay
@@ -390,7 +389,6 @@ function InstitutionsPage() {
           </div>
         )}
 
-        <ListingsLink className="mt-6" />
 
         <Link
           to="/become-a-partner-institution"

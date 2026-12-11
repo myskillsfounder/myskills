@@ -27,7 +27,6 @@ import {
   MessageSquare,
   Plane,
   ShieldCheck,
-  Store,
   Sparkles,
   Target,
   UserCheck,
@@ -47,7 +46,7 @@ const PARTNER_KINDS = ['partner-india', 'partner-abroad', 'partner-agents', 'par
 export const PARTNER_SECTIONS: StaffSection[] = ['portal-access']
 
 /** Who can open the Leads CRM: anyone on a desk (each sees their desks' leads). */
-export const CRM_SECTIONS: StaffSection[] = ['study-india', 'institution-partners', 'demo-requests', 'study-abroad', 'leads', 'partner-leads', 'mentors', 'agents', 'wellness']
+export const CRM_SECTIONS: StaffSection[] = ['study-india', 'institution-partners', 'demo-requests', 'study-abroad', 'leads', 'partner-leads', 'mentors', 'wellness']
 
 export type NavItem = {
   to: string
@@ -130,7 +129,7 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Admissions',
     items: [
       { to: '/hq/cr-leads', label: 'Programme leads', icon: Users, section: 'leads', inbox: ['cr-lead'] },
-      { to: '/hq/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'], inbox: ['abroad-enquiry', 'abroad-application'] },
+      { to: '/hq/study-abroad', label: 'Study abroad', icon: Plane, section: ['leads', 'study-abroad'], inbox: ['abroad-application'] },
     ],
   },
   // Internships end to end, under one section: every company however it came,
@@ -154,18 +153,9 @@ export const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Study in India',
     items: [
-      { to: '/hq/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india', inbox: ['india-enquiry', 'india-application'] },
+      { to: '/hq/study-in-india', label: 'Colleges & courses', icon: Landmark, section: 'study-india', inbox: ['india-application'] },
       { to: '/hq/institution-partners', label: 'Institutions', icon: GraduationCap, section: 'institution-partners', inbox: ['institution-application'] },
       { to: '/hq/institution-leads', label: 'Institution leads', icon: Target, section: 'demo-requests', inbox: ['institution-lead', 'lead-follow-up'] },
-    ],
-  },
-  // Agents represent several institutions and products; the team lists them and follows up enquiries.
-  {
-    label: 'Agents',
-    items: [
-      { to: '/hq/agents', label: 'Agents & listings', icon: Store, section: 'agents', inbox: ['agent-enquiry'] },
-      // An agent's own view of the same page.
-      { to: '/hq/agents', label: 'My listings', icon: Store, section: 'agent-listings', hideWith: 'agents', inbox: ['agent-enquiry'] },
     ],
   },
   {

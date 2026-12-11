@@ -8,12 +8,12 @@
  * A desk is a set of existing admin pages: nothing here grants access (RLS
  * and <RequireSection> still do that), it only decides what is shown together.
  */
-import { Briefcase, GraduationCap, HeartHandshake, Landmark, Plane, Store, UserCheck } from 'lucide-react'
+import { Briefcase, GraduationCap, HeartHandshake, Landmark, Plane, UserCheck } from 'lucide-react'
 import { ADMIN_GROUPS, visibleGroups, type NavItem } from './adminNav'
 import { PARTNER_KINDS, type InboxKind } from './adminInbox'
 import type { StaffSection } from './staffAccess'
 
-export type DeskId = 'internships' | 'study-abroad' | 'study-india' | 'institutions' | 'mentoring' | 'agents' | 'wellness'
+export type DeskId = 'internships' | 'study-abroad' | 'study-india' | 'institutions' | 'mentoring' | 'wellness'
 
 export interface Desk {
   id: DeskId
@@ -65,7 +65,7 @@ export const DESKS: Desk[] = [
     tint: 'bg-amber-50 text-amber-800',
     pages: [CRM, '/hq/institution-partners'],
     hidden: ['/hq/institution-leads'],
-    leadKinds: ['institution-lead', 'lead-follow-up', 'academy-enquiry'],
+    leadKinds: ['institution-lead', 'lead-follow-up'],
     sections: ['institution-partners', 'demo-requests'],
     handles: 'Students interested in an academy or training institute: calls, visits and enrolment.',
   },
@@ -105,17 +105,6 @@ export const DESKS: Desk[] = [
     pages: [CRM, '/hq/mentors', '/hq/mentor-sessions'],
     sections: ['mentors'],
     handles: 'Students’ requests for a mentor, mentor applications.',
-  },
-  {
-    id: 'agents',
-    name: 'Agents',
-    purpose: 'Agents, the institutions and products they list, and students’ enquiries about products.',
-    icon: Store,
-    bar: 'bg-[#4338ca]',
-    tint: 'bg-indigo-50 text-indigo-800',
-    pages: [CRM, '/hq/agents'],
-    sections: ['agents'],
-    handles: 'Students’ enquiries about agents’ products.',
   },
   {
     id: 'wellness',

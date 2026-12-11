@@ -108,7 +108,6 @@ function CommunityBoard({ mentors, institutions }: { mentors: Mentor[]; institut
   ]
   const open: BoardTile[] = [
     { key: 'o-college', kind: 'College', name: 'Your courses', detail: 'In India or abroad', open: Landmark },
-    { key: 'o-consultant', kind: 'Education consultant', name: 'Your colleges', detail: 'Open to join', open: Globe },
     { key: 'o-company', kind: 'Company', name: 'Your internship roles', detail: 'Open to join', open: Briefcase },
     { key: 'o-mentor', kind: 'Mentor', name: 'Your profile', detail: 'Open to join', open: GraduationCap },
   ]

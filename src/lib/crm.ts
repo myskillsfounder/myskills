@@ -11,7 +11,6 @@ export type CrmKind =
   | 'india-application'
   | 'abroad-application'
   | 'institution-lead'
-  | 'agent-enquiry'
   | 'cr-lead'
   | 'internship-application'
   | 'mentor-request'
@@ -57,7 +56,6 @@ const WON: Record<DeskId, string> = {
   'study-abroad': 'Enrolled',
   internships: 'Placed',
   mentoring: 'Matched',
-  agents: 'Converted',
   wellness: 'Supported',
 }
 
@@ -80,7 +78,6 @@ export const KIND: Record<CrmKind, { label: string; to: string }> = {
   'india-application': { label: 'Application', to: '/hq/study-in-india' },
   'abroad-application': { label: 'Application', to: '/hq/study-abroad' },
   'institution-lead': { label: 'Institute enquiry', to: '/hq/institution-leads' },
-  'agent-enquiry': { label: 'Enquiry', to: '/hq/agents' },
   'cr-lead': { label: 'Programme lead', to: '/hq/cr-leads' },
   'internship-application': { label: 'Internship application', to: '/hq/internships' },
   'mentor-request': { label: 'Mentor request', to: '/hq/mentor-sessions' },
@@ -132,7 +129,6 @@ export async function fetchTimeline(l: Pick<CrmLead, 'kind' | 'ref'>): Promise<C
 
 export interface CrmChange {
   stage?: CrmStage
-  owner?: string | null
   followUp?: string | null
   lostReason?: string
 }
@@ -142,8 +138,6 @@ export async function updateLead(l: Pick<CrmLead, 'kind' | 'ref'>, c: CrmChange)
     p_kind: l.kind,
     p_ref: l.ref,
     p_stage: c.stage ?? null,
-    p_owner: c.owner ?? null,
-    p_clear_owner: c.owner === null,
     p_follow_up: c.followUp ?? null,
     p_clear_follow_up: c.followUp === null,
     p_lost_reason: c.lostReason ?? null,
@@ -153,6 +147,25 @@ export async function updateLead(l: Pick<CrmLead, 'kind' | 'ref'>, c: CrmChange)
 
 export async function logActivity(l: Pick<CrmLead, 'kind' | 'ref'>, type: CrmActivityType, body: string): Promise<void> {
   const { error } = await supabase.rpc('crm_log_activity', { p_kind: l.kind, p_ref: l.ref, p_type: type, p_body: body })
+  if (error) fail(error)
+}
+
+/** Each desk's owner, who owns every lead on it (super admin only).
+ *  docs/supabase-remove-agents-desk-owners.sql. */
+export interface DeskOwner {
+  desk: DeskId
+  user_id: string
+  name: string
+}
+
+export async function fetchDeskOwners(): Promise<DeskOwner[]> {
+  const { data, error } = await supabase.rpc('crm_desk_owners_list')
+  if (error) fail(error)
+  return (data ?? []) as DeskOwner[]
+}
+
+export async function setDeskOwner(desk: DeskId, userId: string | null): Promise<void> {
+  const { error } = await supabase.rpc('crm_set_desk_owner', { p_desk: desk, p_user: userId })
   if (error) fail(error)
 }
 

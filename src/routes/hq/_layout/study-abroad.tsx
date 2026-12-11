@@ -17,7 +17,6 @@ import {
   type StudyProgrammeDraft,
   type StudyTheme,
 } from '@/lib/studyAbroad'
-import { DeskEnquiries, useDeskEnquiries } from '@/components/admin/DeskEnquiries'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
 import { Markdown } from '@/components/admin/programme/Markdown'
 import { FeaturedCard, Flag, ProgrammeCard, THEMES } from '@/components/studyAbroad/Cards'
@@ -340,7 +339,7 @@ function InterestCard() {
 function StudyAbroadAdmin() {
   const [data, setData] = useState<{ programmes: AdminStudyProgramme[]; applications: AdminStudyApplication[] } | null>()
   const [error, setError] = useState<string>()
-  const [tab, setTab] = useState<'applications' | 'programmes' | 'enquiries'>('applications')
+  const [tab, setTab] = useState<'applications' | 'programmes'>('applications')
   const [editing, setEditing] = useState<StudyProgrammeDraft | null>(null)
   const [programme, setProgramme] = useState('all')
 
@@ -349,7 +348,6 @@ function StudyAbroadAdmin() {
   }, [])
   useEffect(load, [load])
 
-  const desk = useDeskEnquiries('study-abroad')
   const newCount = data?.applications.filter((a) => a.status === 'applied').length ?? 0
   const apps = (data?.applications ?? []).filter((a) => programme === 'all' || a.programme_id === programme)
 
@@ -404,16 +402,6 @@ function StudyAbroadAdmin() {
                 {t === 'applications' && newCount > 0 && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{newCount} new</span>}
               </button>
             ))}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'enquiries'}
-              onClick={() => setTab('enquiries')}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === 'enquiries' ? 'bg-ink-900 text-white' : 'text-ink-600 hover:bg-ink-100'}`}
-            >
-              Enquiries <span className="opacity-60">{desk.enquiries?.length ?? 0}</span>
-              {desk.open > 0 && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{desk.open} open</span>}
-            </button>
           </div>
 
           {tab === 'programmes' &&
@@ -454,7 +442,6 @@ function StudyAbroadAdmin() {
               </ul>
             ))}
 
-          {tab === 'enquiries' && <DeskEnquiries enquiries={desk.enquiries} onSaved={desk.reload} />}
 
           {tab === 'applications' && (
             <>

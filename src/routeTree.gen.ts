@@ -53,7 +53,6 @@ import { Route as StudyAbroadSlugRouteImport } from './routes/study-abroad.$slug
 import { Route as HqLoginRouteImport } from './routes/hq/login'
 import { Route as HqLayoutRouteImport } from './routes/hq/_layout'
 import { Route as CommunityMentorsRouteImport } from './routes/community/mentors'
-import { Route as CommunityListingsRouteImport } from './routes/community/listings'
 import { Route as CommunityInternshipsRouteImport } from './routes/community/internships'
 import { Route as CommunityInstitutionsRouteImport } from './routes/community/institutions'
 import { Route as CareerModuleSlugRouteImport } from './routes/career-module.$slug'
@@ -89,7 +88,6 @@ import { Route as HqLayoutBlogRouteImport } from './routes/hq/_layout/blog'
 import { Route as HqLayoutAssessmentQuestionsRouteImport } from './routes/hq/_layout/assessment-questions'
 import { Route as HqLayoutAptitudeRouteImport } from './routes/hq/_layout/aptitude'
 import { Route as HqLayoutAiAgentsRouteImport } from './routes/hq/_layout/ai-agents'
-import { Route as HqLayoutAgentsRouteImport } from './routes/hq/_layout/agents'
 import { Route as HqLayoutAgentWorkRouteImport } from './routes/hq/_layout/agent-work'
 import { Route as HqLayoutActivityRouteImport } from './routes/hq/_layout/activity'
 import { Route as HqLayoutUsersIndexRouteImport } from './routes/hq/_layout/users.index'
@@ -322,11 +320,6 @@ const CommunityMentorsRoute = CommunityMentorsRouteImport.update({
   path: '/mentors',
   getParentRoute: () => CommunityRoute,
 } as any)
-const CommunityListingsRoute = CommunityListingsRouteImport.update({
-  id: '/listings',
-  path: '/listings',
-  getParentRoute: () => CommunityRoute,
-} as any)
 const CommunityInternshipsRoute = CommunityInternshipsRouteImport.update({
   id: '/internships',
   path: '/internships',
@@ -507,11 +500,6 @@ const HqLayoutAiAgentsRoute = HqLayoutAiAgentsRouteImport.update({
   path: '/ai-agents',
   getParentRoute: () => HqLayoutRoute,
 } as any)
-const HqLayoutAgentsRoute = HqLayoutAgentsRouteImport.update({
-  id: '/agents',
-  path: '/agents',
-  getParentRoute: () => HqLayoutRoute,
-} as any)
 const HqLayoutAgentWorkRoute = HqLayoutAgentWorkRouteImport.update({
   id: '/agent-work',
   path: '/agent-work',
@@ -590,7 +578,6 @@ export interface FileRoutesByFullPath {
   '/career-module/$slug': typeof CareerModuleSlugRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
   '/community/internships': typeof CommunityInternshipsRoute
-  '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/hq': typeof HqLayoutRouteWithChildren
   '/hq/login': typeof HqLoginRoute
@@ -605,7 +592,6 @@ export interface FileRoutesByFullPath {
   '/study-rooms/': typeof StudyRoomsIndexRoute
   '/hq/activity': typeof HqLayoutActivityRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
-  '/hq/agents': typeof HqLayoutAgentsRoute
   '/hq/ai-agents': typeof HqLayoutAiAgentsRoute
   '/hq/aptitude': typeof HqLayoutAptitudeRoute
   '/hq/assessment-questions': typeof HqLayoutAssessmentQuestionsRoute
@@ -680,7 +666,6 @@ export interface FileRoutesByTo {
   '/career-module/$slug': typeof CareerModuleSlugRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
   '/community/internships': typeof CommunityInternshipsRoute
-  '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/hq/login': typeof HqLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
@@ -694,7 +679,6 @@ export interface FileRoutesByTo {
   '/study-rooms': typeof StudyRoomsIndexRoute
   '/hq/activity': typeof HqLayoutActivityRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
-  '/hq/agents': typeof HqLayoutAgentsRoute
   '/hq/ai-agents': typeof HqLayoutAiAgentsRoute
   '/hq/aptitude': typeof HqLayoutAptitudeRoute
   '/hq/assessment-questions': typeof HqLayoutAssessmentQuestionsRoute
@@ -771,7 +755,6 @@ export interface FileRoutesById {
   '/career-module/$slug': typeof CareerModuleSlugRoute
   '/community/institutions': typeof CommunityInstitutionsRoute
   '/community/internships': typeof CommunityInternshipsRoute
-  '/community/listings': typeof CommunityListingsRoute
   '/community/mentors': typeof CommunityMentorsRoute
   '/hq/_layout': typeof HqLayoutRouteWithChildren
   '/hq/login': typeof HqLoginRoute
@@ -786,7 +769,6 @@ export interface FileRoutesById {
   '/study-rooms/': typeof StudyRoomsIndexRoute
   '/hq/_layout/activity': typeof HqLayoutActivityRoute
   '/hq/_layout/agent-work': typeof HqLayoutAgentWorkRoute
-  '/hq/_layout/agents': typeof HqLayoutAgentsRoute
   '/hq/_layout/ai-agents': typeof HqLayoutAiAgentsRoute
   '/hq/_layout/aptitude': typeof HqLayoutAptitudeRoute
   '/hq/_layout/assessment-questions': typeof HqLayoutAssessmentQuestionsRoute
@@ -864,7 +846,6 @@ export interface FileRouteTypes {
     | '/career-module/$slug'
     | '/community/institutions'
     | '/community/internships'
-    | '/community/listings'
     | '/community/mentors'
     | '/hq'
     | '/hq/login'
@@ -879,7 +860,6 @@ export interface FileRouteTypes {
     | '/study-rooms/'
     | '/hq/activity'
     | '/hq/agent-work'
-    | '/hq/agents'
     | '/hq/ai-agents'
     | '/hq/aptitude'
     | '/hq/assessment-questions'
@@ -954,7 +934,6 @@ export interface FileRouteTypes {
     | '/career-module/$slug'
     | '/community/institutions'
     | '/community/internships'
-    | '/community/listings'
     | '/community/mentors'
     | '/hq/login'
     | '/study-abroad/$slug'
@@ -968,7 +947,6 @@ export interface FileRouteTypes {
     | '/study-rooms'
     | '/hq/activity'
     | '/hq/agent-work'
-    | '/hq/agents'
     | '/hq/ai-agents'
     | '/hq/aptitude'
     | '/hq/assessment-questions'
@@ -1044,7 +1022,6 @@ export interface FileRouteTypes {
     | '/career-module/$slug'
     | '/community/institutions'
     | '/community/internships'
-    | '/community/listings'
     | '/community/mentors'
     | '/hq/_layout'
     | '/hq/login'
@@ -1059,7 +1036,6 @@ export interface FileRouteTypes {
     | '/study-rooms/'
     | '/hq/_layout/activity'
     | '/hq/_layout/agent-work'
-    | '/hq/_layout/agents'
     | '/hq/_layout/ai-agents'
     | '/hq/_layout/aptitude'
     | '/hq/_layout/assessment-questions'
@@ -1460,13 +1436,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommunityMentorsRouteImport
       parentRoute: typeof CommunityRoute
     }
-    '/community/listings': {
-      id: '/community/listings'
-      path: '/listings'
-      fullPath: '/community/listings'
-      preLoaderRoute: typeof CommunityListingsRouteImport
-      parentRoute: typeof CommunityRoute
-    }
     '/community/internships': {
       id: '/community/internships'
       path: '/internships'
@@ -1712,13 +1681,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HqLayoutAiAgentsRouteImport
       parentRoute: typeof HqLayoutRoute
     }
-    '/hq/_layout/agents': {
-      id: '/hq/_layout/agents'
-      path: '/agents'
-      fullPath: '/hq/agents'
-      preLoaderRoute: typeof HqLayoutAgentsRouteImport
-      parentRoute: typeof HqLayoutRoute
-    }
     '/hq/_layout/agent-work': {
       id: '/hq/_layout/agent-work'
       path: '/agent-work'
@@ -1781,7 +1743,6 @@ declare module '@tanstack/react-router' {
 interface CommunityRouteChildren {
   CommunityInstitutionsRoute: typeof CommunityInstitutionsRoute
   CommunityInternshipsRoute: typeof CommunityInternshipsRoute
-  CommunityListingsRoute: typeof CommunityListingsRoute
   CommunityMentorsRoute: typeof CommunityMentorsRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
 }
@@ -1789,7 +1750,6 @@ interface CommunityRouteChildren {
 const CommunityRouteChildren: CommunityRouteChildren = {
   CommunityInstitutionsRoute: CommunityInstitutionsRoute,
   CommunityInternshipsRoute: CommunityInternshipsRoute,
-  CommunityListingsRoute: CommunityListingsRoute,
   CommunityMentorsRoute: CommunityMentorsRoute,
   CommunityIndexRoute: CommunityIndexRoute,
 }
@@ -1801,7 +1761,6 @@ const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
 interface HqLayoutRouteChildren {
   HqLayoutActivityRoute: typeof HqLayoutActivityRoute
   HqLayoutAgentWorkRoute: typeof HqLayoutAgentWorkRoute
-  HqLayoutAgentsRoute: typeof HqLayoutAgentsRoute
   HqLayoutAiAgentsRoute: typeof HqLayoutAiAgentsRoute
   HqLayoutAptitudeRoute: typeof HqLayoutAptitudeRoute
   HqLayoutAssessmentQuestionsRoute: typeof HqLayoutAssessmentQuestionsRoute
@@ -1840,7 +1799,6 @@ interface HqLayoutRouteChildren {
 const HqLayoutRouteChildren: HqLayoutRouteChildren = {
   HqLayoutActivityRoute: HqLayoutActivityRoute,
   HqLayoutAgentWorkRoute: HqLayoutAgentWorkRoute,
-  HqLayoutAgentsRoute: HqLayoutAgentsRoute,
   HqLayoutAiAgentsRoute: HqLayoutAiAgentsRoute,
   HqLayoutAptitudeRoute: HqLayoutAptitudeRoute,
   HqLayoutAssessmentQuestionsRoute: HqLayoutAssessmentQuestionsRoute,

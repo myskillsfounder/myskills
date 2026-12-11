@@ -20,10 +20,6 @@ export type InboxKind =
   | 'cr-lead'
   | 'unlinked-mentor'
   | 'mentor-request'
-  | 'agent-enquiry'
-  | 'india-enquiry'
-  | 'abroad-enquiry'
-  | 'academy-enquiry'
   | 'india-application'
   | 'abroad-application'
   | 'internship-application'
@@ -77,11 +73,7 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'cr-lead': { label: 'Programme lead', plural: 'Programme leads', to: '/hq/crm' },
   'unlinked-mentor': { label: 'Mentor to link', plural: 'Mentors to link', to: '/hq/mentors' },
   'mentor-request': { label: 'Mentor request', plural: 'Mentor requests', to: '/hq/mentor-sessions' },
-  'agent-enquiry': { label: 'Enquiry for an agent', plural: 'Enquiries for agents', to: '/hq/agents' },
   // Agents' institutions, routed by where they are (docs/supabase-enquiry-routing.sql).
-  'india-enquiry': { label: 'Study in India enquiry', plural: 'Study in India enquiries', to: '/hq/study-in-india' },
-  'abroad-enquiry': { label: 'Study abroad enquiry', plural: 'Study abroad enquiries', to: '/hq/study-abroad' },
-  'academy-enquiry': { label: 'Academy enquiry', plural: 'Academy enquiries', to: '/hq/crm' },
   // Applications waiting for their desk (docs/supabase-hq-queues.sql).
   'india-application': { label: 'Study in India application', plural: 'Study in India applications', to: '/hq/study-in-india' },
   'abroad-application': { label: 'Study abroad application', plural: 'Study abroad applications', to: '/hq/study-abroad' },
