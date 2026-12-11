@@ -127,7 +127,7 @@ begin
       public.notify_layout('A student is interested in an institution',
         public.notify_row('Student', v_name) || public.notify_row('Institution', v_inst.legal_name)
         || public.notify_row('Course', coalesce(nullif(btrim(coalesce(p_course, '')), ''), 'Not said')),
-        'Open the lead', 'https://myskills.org.in/admin/institution-leads'));
+        'Open the lead', 'https://myskills.org.in/hq/crm'));
   exception when others then
     null;
   end;

@@ -5,7 +5,7 @@
 --
 -- The email says who applied, for which kind of internship, how to reach them,
 -- their headline, skills and Global Readiness Score, and their note. It does NOT
--- carry the CV: that stays in the private bucket, and "Open in admin" takes the team
+-- carry the CV: that stays in the private bucket, and "Open in Leads" takes the team
 -- to Admin > Internships, where Open CV makes a short-lived link.
 --
 -- Goes to the address in notify_email_to() (one place to change who gets it).
@@ -58,8 +58,8 @@ begin
       || public.notify_row('Readiness score', v_score::text)
       || public.notify_row('Note', new.note)
       || public.notify_row('CV', new.cv_name),
-      'Open in admin',
-      'https://myskills.org.in/admin/internships'
+      'Open in Leads',
+      'https://myskills.org.in/hq/crm'
     )
   );
   return null;

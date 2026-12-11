@@ -154,7 +154,7 @@ begin
       || public.notify_row('Phone', v_phone)
       || public.notify_row('Message', v_msg),
       'Verify and decide',
-      'https://myskills.org.in/admin/community-portal'
+      'https://myskills.org.in/hq/partner-verification'
     )
   );
 

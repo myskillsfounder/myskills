@@ -311,7 +311,7 @@ begin
         || public.notify_row('Phone', new.phone)
         || public.notify_row('Preferred times', new.preferred_times),
         'Open the verification queue',
-        'https://myskills.org.in/admin/verification'
+        'https://myskills.org.in/hq/verification'
       )
     );
   elsif new.status = 'scheduled' and new.scheduled_at is not null
