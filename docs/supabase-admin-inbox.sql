@@ -88,7 +88,12 @@ begin
    where not l.contacted and public.has_section_access('partner-leads')
 
   union all
-  select 'cr-lead', l.id, l.full_name, null::text, l.created_at
+  select 'cr-lead', l.id, l.full_name,
+         case to_jsonb(l)->>'programme' when 'entrepreneurship' then 'Entrepreneurship'
+              when 'data-analytics' then 'Data Analytics'
+              else 'Global Leadership' end
+           || coalesce(' · ' || nullif(btrim(l.city), ''), ''),
+         l.created_at
     from public.career_readiness_leads l
    where not l.contacted and public.has_section_access('partner-leads')
 
