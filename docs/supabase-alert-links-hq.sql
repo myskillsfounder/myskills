@@ -35,6 +35,10 @@ declare
   ];
   i int;
 begin
+  -- Don't re-check each function's body while rewriting its link: a leftover that
+  -- uses a dropped table (claim_mentor_invite) would otherwise stop the run.
+  -- Only for this transaction.
+  perform set_config('check_function_bodies', 'off', true);
   for r in
     select p.oid
     from pg_proc p
