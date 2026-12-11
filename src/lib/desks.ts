@@ -91,6 +91,7 @@ export const DESKS: Desk[] = [
     bar: 'bg-[#0f766e]',
     tint: 'bg-teal-50 text-teal-800',
     pages: [CRM, '/hq/internship-partners', '/hq/internships'],
+    leadKinds: ['internship-interest'],
     sections: ['partner-leads'],
     handles: 'Students’ internship applications, companies’ roles to approve, internships to confirm.',
   },

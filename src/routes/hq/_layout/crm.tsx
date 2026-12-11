@@ -4,6 +4,7 @@ import {
   AlarmClock,
   ArrowUpRight,
   CalendarClock,
+  FileText,
   Mail,
   MessageCircle,
   Phone,
@@ -28,6 +29,7 @@ import {
   fetchDeskPeople,
   fetchTimeline,
   isDue,
+  leadCvLink,
   isOpen,
   logActivity,
   stageLabel,
@@ -104,6 +106,18 @@ function LeadPanel({ lead, onClose, onChanged }: { lead: CrmLead; onClose: () =>
     fetchDeskPeople(lead.desk).then(setPeople, () => setPeople([]))
   }, [lead.kind, lead.ref, lead.desk, loadTimeline])
 
+  async function openCv() {
+    setBusy(true)
+    setError(undefined)
+    try {
+      window.open(await leadCvLink(lead.ref), '_blank', 'noopener,noreferrer')
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function run(fn: () => Promise<void>) {
     setBusy(true)
     setError(undefined)
@@ -154,6 +168,16 @@ function LeadPanel({ lead, onClose, onChanged }: { lead: CrmLead; onClose: () =>
             <a href={`mailto:${lead.email}`} className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-ink-900/10 px-3 py-2 text-sm font-medium text-ink-800 hover:bg-ink-50">
               <Mail size={14} /> <span className="truncate">{lead.email}</span>
             </a>
+          )}
+          {lead.kind === 'internship-interest' && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void openCv()}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-ink-900/10 px-3 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50 disabled:opacity-50"
+            >
+              <FileText size={14} /> Open CV
+            </button>
           )}
           {!lead.phone && !lead.email && <p className="text-sm text-ink-500">No contact details.</p>}
         </div>

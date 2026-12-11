@@ -16,6 +16,7 @@ export type CrmKind =
   | 'internship-application'
   | 'mentor-request'
   | 'support-request'
+  | 'internship-interest'
 export type CrmActivityType = 'call' | 'whatsapp' | 'email' | 'meeting' | 'note' | 'stage' | 'owner' | 'follow_up'
 
 export interface CrmLead {
@@ -84,6 +85,8 @@ export const KIND: Record<CrmKind, { label: string; to: string }> = {
   'internship-application': { label: 'Internship application', to: '/hq/internships' },
   'mentor-request': { label: 'Mentor request', to: '/hq/mentor-sessions' },
   'support-request': { label: 'Support request', to: '/hq/wellness' },
+  // Applied with a CV from Home (docs/supabase-internship-cv-leads.sql).
+  'internship-interest': { label: 'Internship application (CV)', to: '/hq/internships' },
 }
 
 export const ACTIVITY_LABEL: Record<CrmActivityType, string> = {
@@ -157,6 +160,16 @@ export async function fetchDeskPeople(desk: DeskId): Promise<{ user_id: string; 
   const { data, error } = await supabase.rpc('crm_desk_people', { p_desk: desk })
   if (error) fail(error)
   return (data ?? []) as { user_id: string; name: string }[]
+}
+
+/** A short-lived link to the CV of an 'internship-interest' lead (Internships desk only). */
+export async function leadCvLink(ref: string): Promise<string> {
+  const { data, error } = await supabase.rpc('admin_internship_interest_cv', { p_id: ref })
+  if (error) fail(error)
+  if (!data) throw new Error('This application has no CV any more.')
+  const signed = await supabase.storage.from('cvs').createSignedUrl(data as string, 300)
+  if (signed.error || !signed.data?.signedUrl) throw new Error('Couldn’t open that CV.')
+  return signed.data.signedUrl
 }
 
 /** A phone number as WhatsApp wants it: digits only, India's code if missing. */
