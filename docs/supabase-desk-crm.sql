@@ -151,9 +151,12 @@ as $$
          null::uuid, null::date, e.student_id
     from public.agent_enquiries e
   union all
-  -- Global Leadership programme leads (on the Study abroad desk).
+  -- Programme leads (on the Study abroad desk), named by the programme they asked about.
   select 'cr-lead', l.id, 'study-abroad', l.full_name, to_jsonb(l)->>'email', l.phone,
-         'Global Leadership · ' || l.city, null::text,
+         case to_jsonb(l)->>'programme' when 'entrepreneurship' then 'Entrepreneurship'
+              when 'data-analytics' then 'Data Analytics'
+              else 'Global Leadership' end
+           || coalesce(' · ' || nullif(btrim(l.city), ''), ''), null::text,
          case when l.contacted then 'contacted' else 'new' end, coalesce(l.contacted_at, l.created_at), l.created_at,
          case when l.contacted then 'contacted' else 'new' end,
          null::uuid, null::date, l.user_id
