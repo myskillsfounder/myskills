@@ -26,12 +26,14 @@ import {
   STAGES,
   STAGE_TONE,
   fetchCrmLeads,
+  fetchDeskOwners,
   fetchDeskPeople,
   fetchTimeline,
   isDue,
   leadCvLink,
   isOpen,
   logActivity,
+  setDeskOwner,
   stageLabel,
   today,
   updateLead,
@@ -40,7 +42,9 @@ import {
   type CrmActivityType,
   type CrmLead,
   type CrmStage,
+  type DeskOwner,
 } from '@/lib/crm'
+import { useStaffAccessContext } from '@/lib/staffAccess'
 
 // The desks' CRM (Paul, 10 Dec 2026): the super admin sees every desk's
 // leads; on a desk, only that desk's. docs/supabase-desk-crm.sql.
@@ -68,7 +72,7 @@ function addDays(n: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-type View = 'open' | 'mine' | 'due' | 'unassigned' | 'won' | 'lost' | 'all'
+type View = 'open' | 'mine' | 'due' | 'new' | 'won' | 'lost' | 'all'
 
 function StagePill({ stage, desk }: { stage: CrmStage; desk: DeskId }) {
   return <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${STAGE_TONE[stage]}`}>{stageLabel(stage, desk)}</span>
@@ -87,7 +91,6 @@ function FollowUp({ l }: { l: CrmLead }) {
 function LeadPanel({ lead, onClose, onChanged }: { lead: CrmLead; onClose: () => void; onChanged: () => Promise<void> }) {
   const desk = deskById(lead.desk)!
   const [timeline, setTimeline] = useState<CrmActivity[] | null>(null)
-  const [people, setPeople] = useState<{ user_id: string; name: string }[]>([])
   const [type, setType] = useState<CrmActivityType>('call')
   const [body, setBody] = useState('')
   const [losing, setLosing] = useState(false)
@@ -103,7 +106,6 @@ function LeadPanel({ lead, onClose, onChanged }: { lead: CrmLead; onClose: () =>
     setLosing(false)
     setError(undefined)
     loadTimeline()
-    fetchDeskPeople(lead.desk).then(setPeople, () => setPeople([]))
   }, [lead.kind, lead.ref, lead.desk, loadTimeline])
 
   async function openCv() {
@@ -231,23 +233,11 @@ function LeadPanel({ lead, onClose, onChanged }: { lead: CrmLead; onClose: () =>
 
         {/* Owner and follow-up */}
         <section className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-semibold text-ink-900">
-            Owner
-            <select
-              className="field mt-1.5 block w-full font-normal"
-              disabled={busy}
-              value={lead.owner_id ?? ''}
-              onChange={(e) => void run(() => updateLead(lead, { owner: e.target.value || null }))}
-            >
-              <option value="">Nobody yet</option>
-              {people.map((p) => (
-                <option key={p.user_id} value={p.user_id}>
-                  {p.name}
-                </option>
-              ))}
-              {lead.owner_id && !people.some((p) => p.user_id === lead.owner_id) && <option value={lead.owner_id}>{lead.owner_name ?? 'Someone'}</option>}
-            </select>
-          </label>
+          <div className="text-sm">
+            <p className="font-semibold text-ink-900">Owner</p>
+            <p className="mt-1.5 text-ink-800">{lead.owner_name ?? <span className="text-amber-700">No desk owner yet</span>}</p>
+            <p className="mt-1 text-xs text-ink-500">The {desk.name} desk’s owner owns every lead on it.</p>
+          </div>
           <div>
             <label className="block text-sm font-semibold text-ink-900">
               Next follow-up
@@ -335,11 +325,96 @@ function LeadPanel({ lead, onClose, onChanged }: { lead: CrmLead; onClose: () =>
   )
 }
 
+/* ------------------------------------------------------- desk owners */
+
+// The super admin picks one owner per desk; they own every lead on it
+// (Paul, 11 Dec 2026). docs/supabase-remove-agents-desk-owners.sql.
+function DeskOwners({ onChanged }: { onChanged: () => Promise<void> }) {
+  const [owners, setOwners] = useState<DeskOwner[] | null>()
+  const [people, setPeople] = useState<Partial<Record<DeskId, { user_id: string; name: string }[]>>>({})
+  const [busy, setBusy] = useState<DeskId>()
+  const [error, setError] = useState<string>()
+
+  const load = useCallback(() => {
+    fetchDeskOwners().then(setOwners, () => setOwners(null))
+  }, [])
+  useEffect(() => {
+    load()
+    for (const d of DESKS) {
+      fetchDeskPeople(d.id).then(
+        (p) => setPeople((x) => ({ ...x, [d.id]: p })),
+        () => setPeople((x) => ({ ...x, [d.id]: [] })),
+      )
+    }
+  }, [load])
+
+  async function change(desk: DeskId, userId: string) {
+    setBusy(desk)
+    setError(undefined)
+    try {
+      await setDeskOwner(desk, userId || null)
+      load()
+      await onChanged()
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setBusy(undefined)
+    }
+  }
+
+  if (owners === null) {
+    return (
+      <div className="mb-5">
+        <Alert tone="info" title="Desk owners aren’t set up yet">
+          <p>Run docs/supabase-remove-agents-desk-owners.sql in Supabase, then reload this page.</p>
+        </Alert>
+      </div>
+    )
+  }
+
+  return (
+    <section className="card mb-5 p-4 sm:p-5">
+      <h2 className="font-display text-lg font-semibold text-ink-900">Desk owners</h2>
+      <p className="mt-0.5 text-sm text-ink-600">Each desk’s owner owns every lead on it. Change the owner and all the desk’s leads move to them.</p>
+      {error && <p className="mt-2 text-sm font-medium text-red-700">{error}</p>}
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {DESKS.map((d) => {
+          const owner = owners?.find((o) => o.desk === d.id)
+          const list = people[d.id] ?? []
+          return (
+            <label key={d.id} className="block text-sm">
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${d.tint}`}>
+                <d.icon size={12} /> {d.name}
+              </span>
+              <select
+                className="field mt-1.5 block w-full"
+                disabled={owners === undefined || busy === d.id}
+                value={owner?.user_id ?? ''}
+                onChange={(e) => void change(d.id, e.target.value)}
+                aria-label={`Owner of the ${d.name} desk`}
+              >
+                <option value="">No owner yet</option>
+                {list.map((p) => (
+                  <option key={p.user_id} value={p.user_id}>
+                    {p.name}
+                  </option>
+                ))}
+                {owner && !list.some((p) => p.user_id === owner.user_id) && <option value={owner.user_id}>{owner.name}</option>}
+              </select>
+            </label>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 /* ------------------------------------------------------------- the page */
 
 function CrmPage() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const { user } = useAuthUser()
+  const { isAdmin } = useStaffAccessContext()
   // Inside a desk, only that desk's leads; from the control centre, every desk.
   const onDesk = deskOfPath(pathname)
   const [leads, setLeads] = useState<CrmLead[] | null | undefined>(undefined)
@@ -369,7 +444,7 @@ function CrmPage() {
     open: isOpen,
     mine: (l) => isOpen(l) && l.owner_id === user?.id,
     due: isDue,
-    unassigned: (l) => isOpen(l) && !l.owner_id,
+    new: (l) => l.stage === 'new',
     won: (l) => l.stage === 'won',
     lost: (l) => l.stage === 'lost',
     all: () => true,
@@ -383,7 +458,6 @@ function CrmPage() {
   const open = leads?.find((l) => key(l) === openKey)
 
   const count = (v: View) => inDesk.filter(tests[v]).length
-  const newToday = inDesk.filter((l) => l.stage === 'new' && !l.owner_id).length
   const wonMonth = inDesk.filter((l) => l.stage === 'won' && l.created_at.slice(0, 7) === today().slice(0, 7)).length
   const deskCounts = DESKS.map((d) => ({ d, n: (leads ?? []).filter((l) => l.desk === d.id && isOpen(l)).length }))
 
@@ -419,7 +493,7 @@ function CrmPage() {
           <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: AlarmClock, tone: 'bg-red-50 text-red-700', label: 'Follow-ups due', n: count('due'), v: 'due' as View },
-              { icon: UserX, tone: 'bg-amber-50 text-amber-700', label: 'New, nobody has them', n: newToday, v: 'unassigned' as View },
+              { icon: UserX, tone: 'bg-amber-50 text-amber-700', label: 'New, not contacted yet', n: count('new'), v: 'new' as View },
               { icon: Users, tone: 'bg-sky-50 text-sky-700', label: 'Open leads', n: count('open'), v: 'open' as View },
               { icon: CalendarClock, tone: 'bg-emerald-50 text-emerald-700', label: 'Won, came in this month', n: wonMonth, v: 'won' as View },
             ].map((t) => (
@@ -434,6 +508,8 @@ function CrmPage() {
               </button>
             ))}
           </div>
+
+          {isAdmin && !onDesk && <DeskOwners onChanged={load} />}
 
           {/* Desks (only from the control centre) */}
           {!onDesk && (
@@ -455,7 +531,7 @@ function CrmPage() {
                 ['open', 'Open'],
                 ['mine', 'Mine'],
                 ['due', 'Due'],
-                ['unassigned', 'Nobody has them'],
+                ['new', 'New'],
                 ['won', stageLabel('won', onDesk?.id)],
                 ['lost', 'Lost'],
                 ['all', 'All'],
@@ -517,7 +593,7 @@ function CrmPage() {
                         <td className="hidden px-4 py-3 text-ink-700 lg:table-cell">
                           {l.owner_name ?? (
                             <span className="inline-flex items-center gap-1 text-amber-700">
-                              <UserRound size={13} /> Nobody
+                              <UserRound size={13} /> No desk owner
                             </span>
                           )}
                         </td>

@@ -38,7 +38,7 @@ import { Input, Textarea } from '@/components/ui'
  */
 export const Route = createFileRoute('/partner-with-us')({
   validateSearch: (s: Record<string, unknown>): { role?: PortalRole } => ({
-    role: isPortalRole(s.role) ? s.role : undefined,
+    role: isPortalRole(s.role) && s.role !== 'consultant' ? s.role : undefined,
   }),
   component: PartnerRequestPage,
 })
@@ -57,7 +57,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** The kinds, grouped the way a partner thinks of themselves. */
 const GROUPS: { label: string; roles: PortalRole[] }[] = [
-  { label: 'Study in India and abroad', roles: ['college', 'consultant', 'institutions'] },
+  { label: 'Study in India and abroad', roles: ['college', 'institutions'] },
   { label: 'Internships and mentoring', roles: ['internships', 'mentor'] },
   { label: 'Student wellbeing', roles: ['wellness', 'guidance'] },
 ]
@@ -163,7 +163,7 @@ function PartnerRequestPage() {
           <h1 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
             {info ? info.blurb : 'Connect with students on MySkills'}
           </h1>
-          {!info && <p className="mt-2 text-sm text-white/65">For colleges, education consultants, companies and mentors.</p>}
+          {!info && <p className="mt-2 text-sm text-white/65">For colleges, institutes, companies and mentors.</p>}
           <ul className="mt-5 space-y-2.5">
             {(info?.perks ?? WHY).map((p) => (
               <li key={p} className="flex items-start gap-2.5 text-sm text-white/85">
