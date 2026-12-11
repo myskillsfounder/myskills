@@ -86,5 +86,9 @@ $do$;
 
 notify pgrst, 'reload schema';
 
--- Check (as you, the super admin): what the Inbox lists now, by kind.
-select kind, count(*) as items from public.admin_inbox() group by 1 order by 1;
+-- Check. (admin_inbox() itself only answers a signed-in team member, so the
+-- SQL editor can't call it; these read the tables instead.)
+select position('crm_inbox_worked' in pg_get_functiondef('public.admin_inbox()'::regprocedure)) > 0 as inbox_follows_leads,
+       (select count(*) from public.crm_leads where stage <> 'new') as worked_leads_leaving_inbox,
+       (select count(*) from public.crm_leads
+         where next_follow_up <= current_date and stage not in ('won', 'lost')) as follow_ups_due_now;
