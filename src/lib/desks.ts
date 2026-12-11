@@ -76,7 +76,10 @@ export const DESKS: Desk[] = [
     icon: Plane,
     bar: 'bg-[#86198f]',
     tint: 'bg-fuchsia-50 text-fuchsia-800',
-    pages: [CRM, '/hq/study-abroad', '/hq/cr-leads'],
+    pages: [CRM, '/hq/study-abroad'],
+    // Programme leads are handled in Leads (Paul, 11 Dec 2026).
+    hidden: ['/hq/cr-leads'],
+    leadKinds: ['cr-lead'],
     sections: ['study-abroad', 'leads'],
     handles: 'Students’ enquiries and applications to study abroad, programme leads.',
   },
@@ -146,10 +149,11 @@ export function deskInboxKinds(d: Desk): InboxKind[] {
   return [...new Set([...kinds, ...(d.leadKinds ?? [])].filter((k) => !PARTNER_KINDS.includes(k)))]
 }
 
-/** The desks this person is on: any desk with a page of its own they can open
- *  (Leads is on every desk, so it doesn't count). */
+/** The desks this person is on: any desk with a page of its own they can open,
+ *  in its menu or not (Leads is on every desk, so it doesn't count). */
 export function myDesks(isAdmin: boolean, sections: StaffSection[]): Desk[] {
-  return DESKS.filter((d) => deskItems(d, isAdmin, sections).some((i) => i.to !== CRM))
+  const visible = visibleGroups(isAdmin, sections).flatMap((g) => g.items)
+  return DESKS.filter((d) => deskPaths(d).some((to) => to !== CRM && visible.some((t) => t.to === to)))
 }
 
 /** Which desk an admin address belongs to, if any. */

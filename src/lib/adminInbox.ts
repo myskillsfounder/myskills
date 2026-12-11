@@ -69,7 +69,7 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'lead-follow-up': { label: 'Lead follow-up', plural: 'Lead follow-ups due', to: '/hq/crm' },
   'support-request': { label: 'Support request', plural: 'Support requests', to: '/hq/wellness' },
   'internship-lead': { label: 'Internship company', plural: 'Internship companies to contact', to: '/hq/internship-partners' },
-  'cr-lead': { label: 'Programme lead', plural: 'Programme leads', to: '/hq/cr-leads' },
+  'cr-lead': { label: 'Programme lead', plural: 'Programme leads', to: '/hq/crm' },
   'unlinked-mentor': { label: 'Mentor to link', plural: 'Mentors to link', to: '/hq/mentors' },
   'mentor-request': { label: 'Mentor request', plural: 'Mentor requests', to: '/hq/mentor-sessions' },
   'agent-enquiry': { label: 'Enquiry for an agent', plural: 'Enquiries for agents', to: '/hq/agents' },
