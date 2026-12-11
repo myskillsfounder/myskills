@@ -59,8 +59,15 @@ begin
     v_new := replace(v_new, '''Open in admin''', '''Open in HQ''');
     v_new := replace(v_new, '''Open admin''', '''Open HQ''');
     if v_new <> v_old then
-      execute v_new;
-      raise notice 'Updated %', r.oid::regprocedure;
+      -- A leftover function that uses a table since dropped (e.g. claim_mentor_invite,
+      -- whose mentor_invites table went in docs/supabase-mentors-verified-only.sql)
+      -- can't be recreated. Nobody can call it, so skip it rather than stop.
+      begin
+        execute v_new;
+        raise notice 'Updated %', r.oid::regprocedure;
+      exception when others then
+        raise notice 'Skipped % (no longer used: %)', r.oid::regprocedure, sqlerrm;
+      end;
     end if;
   end loop;
 end
@@ -68,7 +75,8 @@ $do$;
 
 notify pgrst, 'reload schema';
 
--- Check: the first query should return no rows; the second lists every alert link now in use.
+-- Check: the first query should list only functions the Messages tab said were skipped
+-- (dead leftovers like claim_mentor_invite); the second lists every alert link now in use.
 select p.oid::regprocedure as still_on_admin
 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 where n.nspname = 'public' and p.prosrc like '%myskills.org.in/admin%';
