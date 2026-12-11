@@ -25,6 +25,7 @@ export type InboxKind =
   | 'india-application'
   | 'abroad-application'
   | 'internship-application'
+  | 'internship-interest'
   | 'partner-india'
   | 'partner-abroad'
   | 'partner-agents'
@@ -80,6 +81,8 @@ export const INBOX_KINDS: Record<InboxKind, { label: string; plural: string; to:
   'india-application': { label: 'Study in India application', plural: 'Study in India applications', to: '/hq/study-in-india' },
   'abroad-application': { label: 'Study abroad application', plural: 'Study abroad applications', to: '/hq/study-abroad' },
   'internship-application': { label: 'Internship application', plural: 'Internship applications to screen', to: '/hq/internships' },
+  // Applied with a CV from Home; worked in Leads (docs/supabase-internship-cv-leads.sql).
+  'internship-interest': { label: 'Internship application (CV)', plural: 'Internship applications with a CV', to: '/hq/crm' },
   // A partner request waits on its desk (docs/supabase-partner-desks.sql).
   'partner-india': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
   'partner-abroad': { label: 'Partner request', plural: 'Partner requests', to: '/hq/partner-verification' },
