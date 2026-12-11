@@ -35,6 +35,10 @@ declare
   ];
   i int;
 begin
+  -- Don't re-check each function's body while rewriting its link: a leftover that
+  -- uses a dropped table (claim_mentor_invite) would otherwise stop the run.
+  -- Only for this transaction.
+  perform set_config('check_function_bodies', 'off', true);
   for r in
     select p.oid
     from pg_proc p
@@ -59,8 +63,15 @@ begin
     v_new := replace(v_new, '''Open in admin''', '''Open in HQ''');
     v_new := replace(v_new, '''Open admin''', '''Open HQ''');
     if v_new <> v_old then
-      execute v_new;
-      raise notice 'Updated %', r.oid::regprocedure;
+      -- A leftover function that uses a table since dropped (e.g. claim_mentor_invite,
+      -- whose mentor_invites table went in docs/supabase-mentors-verified-only.sql)
+      -- can't be recreated. Nobody can call it, so skip it rather than stop.
+      begin
+        execute v_new;
+        raise notice 'Updated %', r.oid::regprocedure;
+      exception when others then
+        raise notice 'Skipped % (no longer used: %)', r.oid::regprocedure, sqlerrm;
+      end;
     end if;
   end loop;
 end
