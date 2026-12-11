@@ -17,6 +17,8 @@
 --
 -- Run once. Safe to re-run. No ordering against the deploy: until it is run
 -- the Inbox page says it isn't set up yet.
+-- Programme leads use crm_works_desk() from supabase-desk-crm.sql: run that
+-- first on a new database.
 
 create or replace function public.admin_inbox()
 returns table (
@@ -95,7 +97,7 @@ begin
            || coalesce(' · ' || nullif(btrim(l.city), ''), ''),
          l.created_at
     from public.career_readiness_leads l
-   where not l.contacted and public.has_section_access('partner-leads')
+   where not l.contacted and public.crm_works_desk('study-abroad')
 
   union all
   -- Listed mentors with no account linked: students can't ask them yet.
