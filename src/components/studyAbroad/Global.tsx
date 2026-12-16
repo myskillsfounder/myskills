@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Globe2 } from 'lucide-react'
 import { COMING_SOON, type StudyProgramme } from '@/lib/studyAbroad'
 import { Flag } from './Cards'
@@ -58,19 +59,38 @@ export function GlobalHero({ rows }: { rows: StudyProgramme[] }) {
 
       {/* Where students can go: open first, then coming soon. */}
       <div className="relative mt-6 flex flex-wrap gap-2">
-        {live.map((l) => (
-          <span key={l.country} className="inline-flex items-center gap-2 rounded-full bg-white/15 py-1.5 pl-1.5 pr-3 text-sm font-semibold ring-1 ring-white/25">
-            {l.code ? <Flag code={l.code} className="h-5 w-7" /> : <Globe2 size={18} />}
-            {l.country}
-            <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-950">Open</span>
-          </span>
-        ))}
+        {/* Open countries go straight to their page. */}
+        {live.map((l) => {
+          const inner = (
+            <>
+              {l.code ? <Flag code={l.code} className="h-5 w-7" /> : <Globe2 size={18} />}
+              {l.country}
+              <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-950">Open</span>
+            </>
+          )
+          const cls = 'inline-flex items-center gap-2 rounded-full bg-white/15 py-1.5 pl-1.5 pr-3 text-sm font-semibold ring-1 ring-white/25'
+          return l.code ? (
+            <Link key={l.country} to="/study-abroad/country/$code" params={{ code: l.code }} className={`${cls} transition-colors hover:bg-white/25`}>
+              {inner}
+            </Link>
+          ) : (
+            <span key={l.country} className={cls}>
+              {inner}
+            </span>
+          )
+        })}
+        {/* On a phone, the coming-soon countries fold into one chip. */}
         {soon.map((c) => (
-          <span key={c.code} className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] py-1.5 pl-1.5 pr-3 text-sm text-white/75 ring-1 ring-white/10">
+          <span key={c.code} className="hidden items-center gap-2 rounded-full bg-white/[0.06] py-1.5 pl-1.5 pr-3 text-sm text-white/75 ring-1 ring-white/10 sm:inline-flex">
             <Flag code={c.code} className="h-5 w-7 opacity-80" />
             {c.country}
           </span>
         ))}
+        {soon.length > 0 && (
+          <span className="inline-flex items-center rounded-full bg-white/[0.06] px-3 py-1.5 text-sm text-white/75 ring-1 ring-white/10 sm:hidden">
+            +{soon.length} coming soon
+          </span>
+        )}
       </div>
     </section>
   )

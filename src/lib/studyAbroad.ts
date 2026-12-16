@@ -71,14 +71,29 @@ export const DEGREE_LABEL: Record<StudyDegree, string> = {
   diploma: 'Diploma',
 }
 
-/** The filters on Study abroad: what students look for, not every category. */
-export const COURSE_FILTERS: { id: string; label: string; match: (p: StudyProgramme) => boolean }[] = [
-  { id: 'mbbs', label: 'MBBS', match: (p) => p.category === 'medicine' },
-  { id: 'dental-nursing', label: 'Dental & nursing', match: (p) => p.category === 'dentistry' || p.category === 'nursing' },
-  { id: 'engineering-it', label: 'Engineering & IT', match: (p) => p.category === 'engineering' || p.category === 'computing' },
-  { id: 'business', label: 'Business', match: (p) => p.category === 'business' },
-  { id: 'architecture-design', label: 'Architecture & design', match: (p) => p.category === 'architecture' || p.category === 'design' },
-  { id: 'masters', label: 'Master’s', match: (p) => p.degree === 'master' },
+const isCyber = (p: StudyProgramme) => /cyber/i.test(p.title)
+
+/**
+ * The subjects on Study abroad: what students look for, not every category.
+ * The trending ones lead the page as tiles (Paul, 16 Dec 2026: "show top
+ * trending programmes such as Nursing, Medicine, Cyber security").
+ */
+export const COURSE_FILTERS: { id: string; label: string; blurb: string; trending?: boolean; match: (p: StudyProgramme) => boolean }[] = [
+  { id: 'mbbs', label: 'Medicine (MBBS)', blurb: 'Become a doctor, taught in English', trending: true, match: (p) => p.category === 'medicine' },
+  { id: 'nursing', label: 'Nursing', blurb: 'A nursing degree, and a career in Europe', trending: true, match: (p) => p.category === 'nursing' },
+  { id: 'cyber', label: 'Cyber security', blurb: 'Defend networks, systems and data', trending: true, match: isCyber },
+  {
+    id: 'computing',
+    label: 'Computer science & AI',
+    blurb: 'Software, data and artificial intelligence',
+    trending: true,
+    match: (p) => p.category === 'computing' && !isCyber(p),
+  },
+  { id: 'dentistry', label: 'Dentistry', blurb: 'Dental surgery, taught in English', trending: true, match: (p) => p.category === 'dentistry' },
+  { id: 'business', label: 'Business & MBA', blurb: 'BBA, MBA, finance and economics', trending: true, match: (p) => p.category === 'business' },
+  { id: 'engineering', label: 'Engineering', blurb: 'Mechanical, electrical, chemical and more', match: (p) => p.category === 'engineering' },
+  { id: 'architecture-design', label: 'Architecture & design', blurb: 'Buildings, cities and design', match: (p) => p.category === 'architecture' || p.category === 'design' },
+  { id: 'masters', label: 'Master’s', blurb: 'After your bachelor’s', match: (p) => p.degree === 'master' },
 ]
 
 export interface StudyCountry {
