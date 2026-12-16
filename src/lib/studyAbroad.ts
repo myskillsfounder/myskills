@@ -37,6 +37,92 @@ export interface StudyProgramme {
   apply_by: string | null
   status: StudyStatus
   my_status?: ApplicationStatus | null
+  /* By country, university and course (docs/supabase-study-abroad-countries.sql). */
+  university_id?: string | null
+  category?: StudyCategory | null
+  degree?: StudyDegree | null
+  /** What a student can study after it: "MBA, 2 years". */
+  next_level?: string | null
+  /** Tuition a year, and the whole course with the extras, in US dollars. */
+  fee_usd_year?: number | null
+  fee_usd_total?: number | null
+}
+
+export type StudyCategory = 'medicine' | 'dentistry' | 'nursing' | 'engineering' | 'computing' | 'business' | 'architecture' | 'design' | 'science' | 'other'
+export type StudyDegree = 'bachelor' | 'master' | 'integrated' | 'doctoral' | 'diploma'
+
+export const CATEGORY_LABEL: Record<StudyCategory, string> = {
+  medicine: 'Medicine (MBBS)',
+  dentistry: 'Dentistry',
+  nursing: 'Nursing',
+  engineering: 'Engineering',
+  computing: 'Computing & IT',
+  business: 'Business',
+  architecture: 'Architecture',
+  design: 'Design',
+  science: 'Science',
+  other: 'Other',
+}
+export const DEGREE_LABEL: Record<StudyDegree, string> = {
+  bachelor: 'Bachelor’s',
+  master: 'Master’s',
+  integrated: 'Integrated degree',
+  doctoral: 'Doctorate',
+  diploma: 'Diploma',
+}
+
+/** The filters on Study abroad: what students look for, not every category. */
+export const COURSE_FILTERS: { id: string; label: string; match: (p: StudyProgramme) => boolean }[] = [
+  { id: 'mbbs', label: 'MBBS', match: (p) => p.category === 'medicine' },
+  { id: 'dental-nursing', label: 'Dental & nursing', match: (p) => p.category === 'dentistry' || p.category === 'nursing' },
+  { id: 'engineering-it', label: 'Engineering & IT', match: (p) => p.category === 'engineering' || p.category === 'computing' },
+  { id: 'business', label: 'Business', match: (p) => p.category === 'business' },
+  { id: 'architecture-design', label: 'Architecture & design', match: (p) => p.category === 'architecture' || p.category === 'design' },
+  { id: 'masters', label: 'Master’s', match: (p) => p.degree === 'master' },
+]
+
+export interface StudyCountry {
+  code: string
+  name: string
+  tagline: string | null
+  intro: string | null
+  facts: string[]
+  eligibility: string | null
+  sort: number
+}
+
+export interface FeeRow {
+  label: string
+  usd: number | null
+  note: string | null
+}
+
+export interface StudyUniversity {
+  id: string
+  slug: string
+  country_code: string
+  name: string
+  short_name: string | null
+  city: string | null
+  kind: 'public' | 'private' | null
+  founded: number | null
+  students: string | null
+  ranking: string | null
+  about: string | null
+  website: string | null
+  scholarships: string | null
+  fee_rows: FeeRow[]
+  fee_note: string | null
+  status: 'draft' | 'open'
+  sort: number
+}
+
+export interface StudyCatalogue {
+  countries: StudyCountry[]
+  universities: StudyUniversity[]
+  programmes: StudyProgramme[]
+  usd_inr: number
+  rate_date: string
 }
 
 export interface MyStudyApplication {
@@ -53,6 +139,10 @@ export interface MyStudyApplication {
 export interface StudyProgrammeFull extends StudyProgramme {
   details: string | null
   my_application: MyStudyApplication | null
+  university_info?: StudyUniversity | null
+  country_info?: StudyCountry | null
+  usd_inr?: number | null
+  rate_date?: string | null
 }
 
 export interface AdminStudyProgramme extends StudyProgrammeFull {
@@ -117,6 +207,32 @@ export async function fetchStudyProgrammes(): Promise<StudyProgramme[] | null> {
   return (data ?? []) as StudyProgramme[]
 }
 
+/** Countries, universities and courses in one call. Null until the SQL is run. */
+export async function fetchStudyCatalogue(): Promise<StudyCatalogue | null> {
+  const { data, error } = await supabase.rpc('study_abroad_catalogue')
+  if (error) {
+    if (error.code === 'PGRST202') return null
+    fail(error)
+  }
+  return data as StudyCatalogue
+}
+
+/** "USD 4,000". */
+export const usd = (n: number) => `USD ${Math.round(n).toLocaleString('en-US')}`
+
+/** "₹3.7 lakh", "₹92,000", "₹1.2 crore": how Indian families say it. */
+export function rupees(n: number): string {
+  if (n >= 1e7) return `₹${(n / 1e7).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, '')} crore`
+  if (n >= 1e5) return `₹${(n / 1e5).toFixed(1).replace(/\.0$/, '')} lakh`
+  return `₹${(Math.round(n / 100) * 100).toLocaleString('en-IN')}`
+}
+
+/** "USD 4,000 (about ₹3.7 lakh)" (Paul, 16 Dec 2026: "show USD with rupees"). */
+export function usdWithRupees(n: number | null | undefined, rate: number | null | undefined): string | null {
+  if (n == null) return null
+  return rate ? `${usd(n)} (about ${rupees(n * rate)})` : usd(n)
+}
+
 export async function fetchStudyProgramme(slug: string): Promise<StudyProgrammeFull | null> {
   const { data, error } = await supabase.rpc('study_abroad_programme', { p_slug: slug })
   if (error) {
@@ -163,7 +279,42 @@ export async function fetchAdminStudyAbroad(): Promise<{ programmes: AdminStudyP
   return data as { programmes: AdminStudyProgramme[]; applications: AdminStudyApplication[] }
 }
 
-export type StudyProgrammeDraft = Omit<StudyProgrammeFull, 'id' | 'my_application' | 'my_status'> & { id: string | null }
+export type StudyProgrammeDraft = Omit<StudyProgrammeFull, 'id' | 'my_application' | 'my_status' | 'university_info' | 'country_info' | 'usd_inr' | 'rate_date'> & { id: string | null }
+
+export interface AdminStudyPlaces {
+  countries: StudyCountry[]
+  universities: (StudyUniversity & { courses: number; open_courses: number })[]
+  usd_inr: number
+  rate_date: string
+}
+
+/** Null until the SQL is run. */
+export async function fetchAdminStudyPlaces(): Promise<AdminStudyPlaces | null> {
+  const { data, error } = await supabase.rpc('admin_study_abroad_places')
+  if (error) {
+    if (error.code === 'PGRST202') return null
+    fail(error)
+  }
+  return data as AdminStudyPlaces
+}
+
+export async function saveStudyCountry(c: StudyCountry): Promise<void> {
+  const { error } = await supabase.rpc('admin_save_study_abroad_country', { p: c })
+  if (error) fail(error)
+}
+
+export type StudyUniversityDraft = Omit<StudyUniversity, 'id'> & { id: string | null }
+
+export async function saveStudyUniversity(u: StudyUniversityDraft): Promise<string> {
+  const { error, data } = await supabase.rpc('admin_save_study_abroad_university', { p: u })
+  if (error) fail(error)
+  return data as string
+}
+
+export async function setStudyRate(usdInr: number): Promise<void> {
+  const { error } = await supabase.rpc('admin_set_study_abroad_rate', { p_usd_inr: usdInr })
+  if (error) fail(error)
+}
 
 export async function saveStudyProgramme(p: StudyProgrammeDraft): Promise<string> {
   const { data, error } = await supabase.rpc('admin_save_study_abroad_programme', { p })

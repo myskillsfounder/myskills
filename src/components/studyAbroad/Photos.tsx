@@ -54,3 +54,17 @@ export function ProgrammePhoto({
     </div>
   )
 }
+
+/*
+ * Each country's colours, behind its card until it has a photo: drawn from
+ * its flag, dark enough for white text.
+ */
+const TINT: Record<string, string> = {
+  al: 'from-[#5c0f12] to-[#1f1f1f]',
+  az: 'from-[#0b4f8a] via-[#7a1630] to-[#0f5c3a]',
+  ge: 'from-[#7a0f14] to-[#2b0a0c]',
+  kg: 'from-[#8a1010] to-[#5c3a06]',
+  uz: 'from-[#0b5c8a] via-[#123a5c] to-[#0f5c3a]',
+}
+
+export const countryTint = (code: string | null | undefined) => (code && TINT[code]) || 'from-[#0b2a4a] to-[#0f4c5c]'

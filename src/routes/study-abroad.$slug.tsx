@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeft, CalendarDays, CheckCircle2, Clock, GraduationCap, Languages, Send, Wallet } from 'lucide-react'
+import { ArrowLeft, CalendarDays, CheckCircle2, Clock, ExternalLink, GraduationCap, Languages, MapPin, Send, Wallet } from 'lucide-react'
 import { requireOnboarded } from '@/lib/guards'
 import { errorMessage } from '@/lib/errors'
 import {
@@ -11,6 +11,7 @@ import {
   fetchStudyProgramme,
   withdrawStudyAbroad,
   type StudyApplicationForm,
+  usdWithRupees,
   type StudyProgrammeFull,
 } from '@/lib/studyAbroad'
 import { AppShell } from '@/components/app/AppShell'
@@ -83,9 +84,15 @@ function StudyProgrammePage() {
 
   return (
     <AppShell wide>
-      <Link to="/study-abroad" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-ink-900">
-        <ArrowLeft size={16} /> Study abroad
-      </Link>
+      {p?.country_info ? (
+        <Link to="/study-abroad/country/$code" params={{ code: p.country_info.code }} className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-ink-900">
+          <ArrowLeft size={16} /> Study in {p.country_info.name}
+        </Link>
+      ) : (
+        <Link to="/study-abroad" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-ink-900">
+          <ArrowLeft size={16} /> Study abroad
+        </Link>
+      )}
 
       {p === undefined && !error && <Skeleton className="h-96 w-full" />}
       {p === null && <EmptyState icon={GraduationCap} title="Programme not found" description="It may have closed. See every programme on Study abroad." />}
@@ -122,10 +129,14 @@ function StudyProgrammePage() {
                 {programmePhoto(p) ? <ProgrammePhoto p={p} className="h-48 w-80 rounded-2xl" /> : <Illustration p={p} />}
               </div>
             </header>
-            {p.status === 'draft' && (
+            {(p.status === 'draft' || p.university_info?.status === 'draft') && (
               <div className="mt-3">
                 <Alert tone="warning" title="Draft: only the MySkills team can see this">
-                  <p>Open it in Admin → Study abroad when it has been checked.</p>
+                  <p>
+                    {p.status === 'draft'
+                      ? 'Open it in HQ → Study abroad → Courses when it has been checked.'
+                      : 'Its university is still a draft. Open the university in HQ → Study abroad → Universities when it has been checked.'}
+                  </p>
                 </Alert>
               </div>
             )}
@@ -142,9 +153,35 @@ function StudyProgrammePage() {
               <Fact icon={Clock} label="Duration" value={p.duration} />
               <Fact icon={Languages} label="Taught in" value={p.language} />
               <Fact icon={CalendarDays} label="Starts" value={p.intake} />
-              <Fact icon={Wallet} label="Fees" value={p.fees} />
+              <Fact icon={Wallet} label="Tuition a year" value={usdWithRupees(p.fee_usd_year, p.usd_inr)} />
+              <Fact icon={Wallet} label="Whole course" value={usdWithRupees(p.fee_usd_total, p.usd_inr)} />
+              <Fact icon={Wallet} label={p.fee_usd_year != null || p.fee_usd_total != null ? 'About the fees' : 'Fees'} value={p.fees} />
+              <Fact icon={GraduationCap} label="After this" value={p.next_level ?? null} />
               <Fact icon={Send} label="Apply by" value={p.apply_by ? dateText(p.apply_by) : null} />
             </div>
+
+            {p.university_info && (
+              <div className="card p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">The university</p>
+                <p className="mt-1 font-display text-lg font-semibold leading-snug text-ink-900">{p.university_info.name}</p>
+                <p className="mt-0.5 flex items-center gap-1 text-sm text-ink-600">
+                  <MapPin size={13} /> {[p.university_info.city, p.country_info?.name ?? p.country].filter(Boolean).join(', ')}
+                  {p.university_info.kind && ` · ${p.university_info.kind === 'public' ? 'Public' : 'Private'}`}
+                </p>
+                {p.university_info.about && <p className="mt-2 text-sm leading-relaxed text-ink-700">{p.university_info.about}</p>}
+                {p.university_info.scholarships && <p className="mt-2 text-sm text-emerald-800">Scholarships: {p.university_info.scholarships}</p>}
+                {p.university_info.website && (
+                  <a
+                    href={/^https?:/.test(p.university_info.website) ? p.university_info.website : `https://${p.university_info.website}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:underline"
+                  >
+                    Official website <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
+            )}
 
             <div className="card p-5">
               {error && p && <p className="mb-3 text-sm text-red-700">{error}</p>}

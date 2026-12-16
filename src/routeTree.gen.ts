@@ -59,6 +59,7 @@ import { Route as CareerModuleSlugRouteImport } from './routes/career-module.$sl
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ProgrammesSlugIndexRouteImport } from './routes/programmes.$slug.index'
 import { Route as HqLayoutIndexRouteImport } from './routes/hq/_layout/index'
+import { Route as StudyAbroadCountryCodeRouteImport } from './routes/study-abroad.country.$code'
 import { Route as ProgrammesSlugFinalRouteImport } from './routes/programmes.$slug.final'
 import { Route as ProgrammesSlugAptitudeRouteImport } from './routes/programmes.$slug.aptitude'
 import { Route as HqLayoutWellnessRouteImport } from './routes/hq/_layout/wellness'
@@ -350,6 +351,11 @@ const HqLayoutIndexRoute = HqLayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => HqLayoutRoute,
 } as any)
+const StudyAbroadCountryCodeRoute = StudyAbroadCountryCodeRouteImport.update({
+  id: '/study-abroad/country/$code',
+  path: '/study-abroad/country/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgrammesSlugFinalRoute = ProgrammesSlugFinalRouteImport.update({
   id: '/programmes/$slug/final',
   path: '/programmes/$slug/final',
@@ -621,6 +627,7 @@ export interface FileRoutesByFullPath {
   '/hq/wellness': typeof HqLayoutWellnessRoute
   '/programmes/$slug/aptitude': typeof ProgrammesSlugAptitudeRoute
   '/programmes/$slug/final': typeof ProgrammesSlugFinalRoute
+  '/study-abroad/country/$code': typeof StudyAbroadCountryCodeRoute
   '/hq/': typeof HqLayoutIndexRoute
   '/programmes/$slug/': typeof ProgrammesSlugIndexRoute
   '/hq/desk/$desk': typeof HqLayoutDeskDeskRoute
@@ -708,6 +715,7 @@ export interface FileRoutesByTo {
   '/hq/wellness': typeof HqLayoutWellnessRoute
   '/programmes/$slug/aptitude': typeof ProgrammesSlugAptitudeRoute
   '/programmes/$slug/final': typeof ProgrammesSlugFinalRoute
+  '/study-abroad/country/$code': typeof StudyAbroadCountryCodeRoute
   '/hq': typeof HqLayoutIndexRoute
   '/programmes/$slug': typeof ProgrammesSlugIndexRoute
   '/hq/desk/$desk': typeof HqLayoutDeskDeskRoute
@@ -798,6 +806,7 @@ export interface FileRoutesById {
   '/hq/_layout/wellness': typeof HqLayoutWellnessRoute
   '/programmes/$slug/aptitude': typeof ProgrammesSlugAptitudeRoute
   '/programmes/$slug/final': typeof ProgrammesSlugFinalRoute
+  '/study-abroad/country/$code': typeof StudyAbroadCountryCodeRoute
   '/hq/_layout/': typeof HqLayoutIndexRoute
   '/programmes/$slug/': typeof ProgrammesSlugIndexRoute
   '/hq/_layout/desk/$desk': typeof HqLayoutDeskDeskRoute
@@ -889,6 +898,7 @@ export interface FileRouteTypes {
     | '/hq/wellness'
     | '/programmes/$slug/aptitude'
     | '/programmes/$slug/final'
+    | '/study-abroad/country/$code'
     | '/hq/'
     | '/programmes/$slug/'
     | '/hq/desk/$desk'
@@ -976,6 +986,7 @@ export interface FileRouteTypes {
     | '/hq/wellness'
     | '/programmes/$slug/aptitude'
     | '/programmes/$slug/final'
+    | '/study-abroad/country/$code'
     | '/hq'
     | '/programmes/$slug'
     | '/hq/desk/$desk'
@@ -1065,6 +1076,7 @@ export interface FileRouteTypes {
     | '/hq/_layout/wellness'
     | '/programmes/$slug/aptitude'
     | '/programmes/$slug/final'
+    | '/study-abroad/country/$code'
     | '/hq/_layout/'
     | '/programmes/$slug/'
     | '/hq/_layout/desk/$desk'
@@ -1122,6 +1134,7 @@ export interface RootRouteChildren {
   StudyRoomsIndexRoute: typeof StudyRoomsIndexRoute
   ProgrammesSlugAptitudeRoute: typeof ProgrammesSlugAptitudeRoute
   ProgrammesSlugFinalRoute: typeof ProgrammesSlugFinalRoute
+  StudyAbroadCountryCodeRoute: typeof StudyAbroadCountryCodeRoute
   ProgrammesSlugIndexRoute: typeof ProgrammesSlugIndexRoute
   ProgrammesSlugMModuleRoute: typeof ProgrammesSlugMModuleRoute
 }
@@ -1477,6 +1490,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/hq/'
       preLoaderRoute: typeof HqLayoutIndexRouteImport
       parentRoute: typeof HqLayoutRoute
+    }
+    '/study-abroad/country/$code': {
+      id: '/study-abroad/country/$code'
+      path: '/study-abroad/country/$code'
+      fullPath: '/study-abroad/country/$code'
+      preLoaderRoute: typeof StudyAbroadCountryCodeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/programmes/$slug/final': {
       id: '/programmes/$slug/final'
@@ -1885,6 +1905,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudyRoomsIndexRoute: StudyRoomsIndexRoute,
   ProgrammesSlugAptitudeRoute: ProgrammesSlugAptitudeRoute,
   ProgrammesSlugFinalRoute: ProgrammesSlugFinalRoute,
+  StudyAbroadCountryCodeRoute: StudyAbroadCountryCodeRoute,
   ProgrammesSlugIndexRoute: ProgrammesSlugIndexRoute,
   ProgrammesSlugMModuleRoute: ProgrammesSlugMModuleRoute,
 }
