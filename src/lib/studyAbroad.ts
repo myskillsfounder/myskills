@@ -71,14 +71,17 @@ export const DEGREE_LABEL: Record<StudyDegree, string> = {
   diploma: 'Diploma',
 }
 
-const isCyber = (p: StudyProgramme) => /cyber/i.test(p.title)
+/** What the subject filters look at, so the visitors' summary can use them too. */
+export type CourseLike = Pick<StudyProgramme, 'title' | 'category' | 'degree' | 'country_code' | 'fee_usd_year'>
+
+const isCyber = (p: CourseLike) => /cyber/i.test(p.title)
 
 /**
  * The subjects on Study abroad: what students look for, not every category.
  * The trending ones lead the page as tiles (Paul, 16 Dec 2026: "show top
  * trending programmes such as Nursing, Medicine, Cyber security").
  */
-export const COURSE_FILTERS: { id: string; label: string; blurb: string; trending?: boolean; match: (p: StudyProgramme) => boolean }[] = [
+export const COURSE_FILTERS: { id: string; label: string; blurb: string; trending?: boolean; match: (p: CourseLike) => boolean }[] = [
   { id: 'mbbs', label: 'Medicine (MBBS)', blurb: 'Become a doctor, taught in English', trending: true, match: (p) => p.category === 'medicine' },
   { id: 'nursing', label: 'Nursing', blurb: 'A nursing degree, and a career in Europe', trending: true, match: (p) => p.category === 'nursing' },
   { id: 'cyber', label: 'Cyber security', blurb: 'Defend networks, systems and data', trending: true, match: isCyber },
@@ -230,6 +233,21 @@ export async function fetchStudyCatalogue(): Promise<StudyCatalogue | null> {
     fail(error)
   }
   return data as StudyCatalogue
+}
+
+/** What a visitor who hasn't signed in sees (docs/supabase-study-abroad-glimpse.sql). */
+export interface StudyGlimpse {
+  countries: Pick<StudyCountry, 'code' | 'name' | 'tagline'>[]
+  programmes: Pick<StudyProgramme, 'title' | 'country' | 'country_code' | 'university' | 'category' | 'degree' | 'duration' | 'fee_usd_year' | 'status' | 'featured'>[]
+  usd_inr: number
+  rate_date: string
+}
+
+/** Null until the SQL is run, or if it fails: the page then shows its words only. */
+export async function fetchStudyGlimpse(): Promise<StudyGlimpse | null> {
+  const { data, error } = await supabase.rpc('study_abroad_glimpse')
+  if (error) return null
+  return data as StudyGlimpse
 }
 
 /** "USD 4,000". */

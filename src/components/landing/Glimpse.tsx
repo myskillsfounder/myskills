@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, BadgeCheck, Check, Flame, Lock, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Check, Flame, Lock, Wallet, type LucideIcon } from 'lucide-react'
 import { Flag } from '@/components/studyAbroad/Cards'
 import { ProgrammePhoto } from '@/components/studyAbroad/Photos'
 import { Navbar } from '@/components/landing/Navbar'
@@ -61,6 +61,8 @@ export interface GlimpseTrending {
   partner: string
   body: string
   points: string[]
+  /** The fee, when the page has it: "USD 2,580 (about ₹2.4 lakh) a year". */
+  fee?: string | null
   /** A two-letter country for the flag. */
   country?: string
   /** Nursing gets the drawn nurse (components/studyAbroad/Cards.tsx). */
@@ -90,6 +92,8 @@ export interface GlimpseProps {
   trendingFirst?: boolean
   /** Open on the live internships, with no hero (Internships, Paul 27 Oct 2026). */
   rolesFirst?: boolean
+  /** Live sections after the top, e.g. Study abroad's trending subjects and countries. */
+  extra?: ReactNode
   /** Where a visitor lands after logging in. */
   next: string
 }
@@ -256,6 +260,8 @@ export function Glimpse(g: GlimpseProps) {
 
         {g.trending && !g.trendingFirst && <Trending id={g.id} t={g.trending} />}
 
+        {g.extra}
+
         {/* What you get. */}
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <p className={eyebrow}>What you get</p>
@@ -380,6 +386,11 @@ function Trending({ id, t, first = false }: { id: GlimpseProps['id']; t: Glimpse
                 </li>
               ))}
             </ul>
+            {t.fee && (
+              <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#f0a35e]/30 bg-[#f08c50]/10 px-3.5 py-2 text-sm text-white/85">
+                <Wallet size={15} className="text-[#f7c79c]" /> Fees: <strong className="font-semibold text-white">{t.fee}</strong>
+              </p>
+            )}
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/signup"

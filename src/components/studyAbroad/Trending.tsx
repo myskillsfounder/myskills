@@ -19,7 +19,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react'
-import { COURSE_FILTERS, usdWithRupees, type StudyProgramme } from '@/lib/studyAbroad'
+import { COURSE_FILTERS, usdWithRupees, type CourseLike, type StudyProgramme } from '@/lib/studyAbroad'
 import { Flag } from './Cards'
 import { programmePhoto } from './Photos'
 
@@ -37,14 +37,14 @@ const SUBJECT_LOOK: Record<string, { icon: LucideIcon; tint: string }> = {
 }
 const lookOf = (id: string) => SUBJECT_LOOK[id] ?? { icon: GraduationCap, tint: 'from-[#0b2a4a] to-[#0f4c5c]' }
 
-const countryCodes = (rows: StudyProgramme[]) => [...new Set(rows.map((p) => p.country_code).filter((c): c is string => !!c))]
-const lowestYear = (rows: StudyProgramme[]) => {
+const countryCodes = (rows: CourseLike[]) => [...new Set(rows.map((p) => p.country_code).filter((c): c is string => !!c))]
+const lowestYear = (rows: CourseLike[]) => {
   const fees = rows.map((p) => p.fee_usd_year).filter((n): n is number => n != null)
   return fees.length > 0 ? Math.min(...fees) : null
 }
 
 /** The trending subjects with courses behind them, in the order the team chose. */
-export function trendingSubjects(programmes: StudyProgramme[]) {
+export function trendingSubjects<T extends CourseLike>(programmes: T[]) {
   return COURSE_FILTERS.filter((f) => f.trending)
     .map((f) => ({ ...f, rows: programmes.filter(f.match) }))
     .filter((f) => f.rows.length > 0)
@@ -54,7 +54,7 @@ export function trendingSubjects(programmes: StudyProgramme[]) {
  * The trending subjects as big tiles: what it is, how many courses, where,
  * and where the fees start. Tapping one lists its courses.
  */
-export function SubjectTiles({ programmes, rate, onPick }: { programmes: StudyProgramme[]; rate: number | null; onPick: (id: string) => void }) {
+export function SubjectTiles({ programmes, rate, onPick }: { programmes: CourseLike[]; rate: number | null; onPick: (id: string) => void }) {
   const subjects = trendingSubjects(programmes)
   if (subjects.length === 0) return null
   return (
