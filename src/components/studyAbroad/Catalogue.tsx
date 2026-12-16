@@ -81,6 +81,9 @@ export function CountryCard({ country, universities, programmes, rate }: { count
   const mbbs = programmes.filter((p) => p.category === 'medicine' && p.fee_usd_total != null).map((p) => p.fee_usd_total as number)
   const from = mbbs.length > 0 ? Math.min(...mbbs) : null
   const open = programmes.filter((p) => p.status === 'open').length
+  const yearly = programmes.map((p) => p.fee_usd_year).filter((n): n is number => n != null)
+  const yearFrom = yearly.length > 0 ? Math.min(...yearly) : null
+  const highlight = programmes.find((p) => p.highlight)?.highlight ?? null
   return (
     <Link
       to="/study-abroad/country/$code"
@@ -118,6 +121,14 @@ export function CountryCard({ country, universities, programmes, rate }: { count
               MBBS from <strong className="text-sm font-semibold text-ink-900">{usd(from)}</strong>
               {rate ? ` (${rupees(from * rate)})` : ''} for the whole course
             </p>
+          ) : yearFrom != null ? (
+            <p className="text-xs text-ink-600">
+              Courses from <strong className="text-sm font-semibold text-ink-900">{usd(yearFrom)}</strong>
+              {rate ? ` (${rupees(yearFrom * rate)})` : ''} a year
+            </p>
+          ) : highlight ? (
+            // A country without dollar fees yet (Albania) says what it is known for.
+            <p className="text-xs font-semibold text-ink-700">{highlight}</p>
           ) : (
             <span />
           )}
@@ -175,7 +186,7 @@ export function MbbsCompare({ programmes, universities, rate }: { programmes: St
         <p className="text-sm text-ink-600">Tuition and the university’s other charges for all the years, before travel and visa.</p>
       </div>
       <div className="overflow-x-auto">
-        <table className="mt-3 w-full text-sm">
+        <table className="mt-3 w-full min-w-[34rem] text-sm">
           <thead>
             <tr className="border-y border-ink-900/[0.06] bg-ink-50 text-left text-xs uppercase tracking-wide text-ink-500">
               <th className="px-5 py-2 font-semibold">University</th>
