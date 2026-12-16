@@ -5,9 +5,16 @@ import { errorMessage } from '@/lib/errors'
 import { slugify } from '@/lib/programmeEngine'
 import {
   APPLICATION_STATUS,
+  CATEGORY_LABEL,
   COMING_SOON,
+  DEGREE_LABEL,
   dateText,
   fetchAdminStudyAbroad,
+  fetchAdminStudyPlaces,
+  usdWithRupees,
+  type AdminStudyPlaces,
+  type StudyCategory,
+  type StudyDegree,
   fetchStudyInterestCounts,
   saveStudyProgramme,
   setStudyApplication,
@@ -18,6 +25,7 @@ import {
   type StudyTheme,
 } from '@/lib/studyAbroad'
 import { RequireSection } from '@/components/admin/AdminSectionGate'
+import { CountriesTab, UniversitiesTab } from '@/components/admin/StudyAbroadPlaces'
 import { Markdown } from '@/components/admin/programme/Markdown'
 import { FeaturedCard, Flag, ProgrammeCard, THEMES } from '@/components/studyAbroad/Cards'
 import { Alert, Badge, Button, EmptyState, PageHeader, Skeleton } from '@/components/ui'
@@ -45,19 +53,21 @@ const blank = (): StudyProgrammeDraft => ({
   id: null, slug: '', title: '', country: '', field: '', level: '', summary: '', details: '',
   duration: '', language: '', intake: '', fees: '', apply_by: null, status: 'draft',
   university: '', country_code: '', tags: [], badge: '', highlight: '', featured: false, theme: 'violet',
+  university_id: null, category: null, degree: null, next_level: '', fee_usd_year: null, fee_usd_total: null,
 })
 
-function Input({ label, value, onChange, placeholder, type = 'text' }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string }) {
+function Input({ label, value, onChange, placeholder, hint, type = 'text' }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; hint?: string; type?: string }) {
   return (
     <label className="block text-sm font-medium text-ink-800">
       {label}
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="field mt-1" />
+      {hint && <span className="mt-1 block text-xs font-normal text-ink-500">{hint}</span>}
     </label>
   )
 }
 
 /** Add or edit one programme. */
-function ProgrammeEditor({ start, onSaved, onCancel }: { start: StudyProgrammeDraft; onSaved: () => void; onCancel: () => void }) {
+function ProgrammeEditor({ start, places, onSaved, onCancel }: { start: StudyProgrammeDraft; places: AdminStudyPlaces | null; onSaved: () => void; onCancel: () => void }) {
   const [p, setP] = useState(start)
   const [touchedSlug, setTouchedSlug] = useState(Boolean(start.id))
   const [preview, setPreview] = useState(false)
@@ -103,15 +113,79 @@ function ProgrammeEditor({ start, onSaved, onCancel }: { start: StudyProgrammeDr
           />
           <span className="mt-1 block text-xs font-normal text-ink-500">myskills.org.in/study-abroad/{p.slug || '…'}</span>
         </label>
-        <Input label="Country" value={p.country} onChange={(v) => put('country', v)} placeholder="Albania" />
-        <Input label="Country code (2 letters, for the flag)" value={p.country_code ?? ''} onChange={(v) => put('country_code', v.toLowerCase().replace(/[^a-z]/g, '').slice(0, 2))} placeholder="al" />
-        <Input label="University" value={p.university ?? ''} onChange={(v) => put('university', v)} placeholder="Our Lady of Good Counsel University, Tirana" />
+        {places && places.universities.length > 0 && (
+          <label className="block text-sm font-medium text-ink-800 sm:col-span-2">
+            University
+            <select value={p.university_id ?? ''} onChange={(e) => put('university_id', e.target.value || null)} className="field mt-1">
+              <option value="">None (type the country and university below)</option>
+              {places.countries.map((c) => (
+                <optgroup key={c.code} label={c.name}>
+                  {places.universities
+                    .filter((u) => u.country_code === c.code)
+                    .map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.name}
+                        {u.status === 'draft' ? ' (draft)' : ''}
+                      </option>
+                    ))}
+                </optgroup>
+              ))}
+            </select>
+            <span className="mt-1 block text-xs font-normal text-ink-500">The country comes from the university. Students see the course only once the university is open too.</span>
+          </label>
+        )}
+        {!p.university_id && (
+          <>
+            <Input label="Country" value={p.country} onChange={(v) => put('country', v)} placeholder="Albania" />
+            <Input label="Country code (2 letters, for the flag)" value={p.country_code ?? ''} onChange={(v) => put('country_code', v.toLowerCase().replace(/[^a-z]/g, '').slice(0, 2))} placeholder="al" />
+            <Input label="University" value={p.university ?? ''} onChange={(v) => put('university', v)} placeholder="Our Lady of Good Counsel University, Tirana" />
+          </>
+        )}
+        <label className="block text-sm font-medium text-ink-800">
+          Category (for the filters)
+          <select value={p.category ?? ''} onChange={(e) => put('category', (e.target.value || null) as StudyCategory | null)} className="field mt-1">
+            <option value="">Not set</option>
+            {(Object.keys(CATEGORY_LABEL) as StudyCategory[]).map((c) => (
+              <option key={c} value={c}>
+                {CATEGORY_LABEL[c]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm font-medium text-ink-800">
+          Degree
+          <select value={p.degree ?? ''} onChange={(e) => put('degree', (e.target.value || null) as StudyDegree | null)} className="field mt-1">
+            <option value="">Not set</option>
+            {(Object.keys(DEGREE_LABEL) as StudyDegree[]).map((d) => (
+              <option key={d} value={d}>
+                {DEGREE_LABEL[d]}
+              </option>
+            ))}
+          </select>
+        </label>
         <Input label="Subject" value={p.field ?? ''} onChange={(v) => put('field', v)} placeholder="Nursing" />
         <Input label="Level" value={p.level ?? ''} onChange={(v) => put('level', v)} placeholder="Bachelor’s degree" />
         <Input label="Duration" value={p.duration ?? ''} onChange={(v) => put('duration', v)} placeholder="3 years" />
         <Input label="Taught in" value={p.language ?? ''} onChange={(v) => put('language', v)} placeholder="English" />
         <Input label="Starts" value={p.intake ?? ''} onChange={(v) => put('intake', v)} placeholder="September each year" />
-        <Input label="Fees" value={p.fees ?? ''} onChange={(v) => put('fees', v)} placeholder="About €2,000 a year" />
+        <Input
+          label="Tuition a year (US dollars)"
+          type="number"
+          value={p.fee_usd_year != null ? String(p.fee_usd_year) : ''}
+          onChange={(v) => put('fee_usd_year', v === '' ? null : Number(v))}
+          placeholder="4000"
+          hint={places && p.fee_usd_year != null ? `Students see: ${usdWithRupees(p.fee_usd_year, places.usd_inr)}` : undefined}
+        />
+        <Input
+          label="Whole course with the extras (US dollars)"
+          type="number"
+          value={p.fee_usd_total != null ? String(p.fee_usd_total) : ''}
+          onChange={(v) => put('fee_usd_total', v === '' ? null : Number(v))}
+          placeholder="24800"
+          hint={places && p.fee_usd_total != null ? `Students see: ${usdWithRupees(p.fee_usd_total, places.usd_inr)}` : 'Used to compare MBBS costs'}
+        />
+        <Input label="About the fees (optional)" value={p.fees ?? ''} onChange={(v) => put('fees', v)} placeholder="Hostel and mess extra" />
+        <Input label="After this (optional)" value={p.next_level ?? ''} onChange={(v) => put('next_level', v)} placeholder="MBA, 2 years" />
         <Input label="Apply by (optional)" type="date" value={p.apply_by ?? ''} onChange={(v) => put('apply_by', v || null)} />
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -339,12 +413,14 @@ function InterestCard() {
 function StudyAbroadAdmin() {
   const [data, setData] = useState<{ programmes: AdminStudyProgramme[]; applications: AdminStudyApplication[] } | null>()
   const [error, setError] = useState<string>()
-  const [tab, setTab] = useState<'applications' | 'programmes'>('applications')
+  const [tab, setTab] = useState<'applications' | 'programmes' | 'universities' | 'countries'>('applications')
+  const [places, setPlaces] = useState<AdminStudyPlaces | null>()
   const [editing, setEditing] = useState<StudyProgrammeDraft | null>(null)
   const [programme, setProgramme] = useState('all')
 
   const load = useCallback(() => {
     fetchAdminStudyAbroad().then(setData, (e) => setError(errorMessage(e)))
+    fetchAdminStudyPlaces().then(setPlaces, (e) => setError(errorMessage(e)))
   }, [])
   useEffect(load, [load])
 
@@ -356,7 +432,7 @@ function StudyAbroadAdmin() {
       <PageHeader
         eyebrow="Admissions"
         title="Study abroad"
-        subtitle="Programmes to study in another country, by country, and the students applying. A programme is a draft until you open it; students then see it under Study abroad and apply."
+        subtitle="Countries, their universities and the courses at each, and the students applying. Courses and universities are drafts until you open them; students see a course once both are open."
         actions={
           data && !editing ? (
             <Button
@@ -366,7 +442,7 @@ function StudyAbroadAdmin() {
                 setEditing(blank())
               }}
             >
-              New programme
+              New course
             </Button>
           ) : undefined
         }
@@ -387,8 +463,15 @@ function StudyAbroadAdmin() {
       {data && (
         <>
           <InterestCard />
-          <div className="mb-4 flex gap-1.5" role="tablist">
-            {(['applications', 'programmes'] as const).map((t) => (
+          {places === null && (
+            <div className="mb-4">
+              <Alert tone="info" title="Countries and universities aren’t set up yet">
+                <p>Run docs/supabase-study-abroad-countries.sql in Supabase.</p>
+              </Alert>
+            </div>
+          )}
+          <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
+            {(places ? (['applications', 'programmes', 'universities', 'countries'] as const) : (['applications', 'programmes'] as const)).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -397,8 +480,10 @@ function StudyAbroadAdmin() {
                 onClick={() => setTab(t)}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === t ? 'bg-ink-900 text-white' : 'text-ink-600 hover:bg-ink-100'}`}
               >
-                {t === 'applications' ? 'Applications' : 'Programmes'}{' '}
-                <span className="opacity-60">{t === 'applications' ? data.applications.length : data.programmes.length}</span>
+                {{ applications: 'Applications', programmes: 'Courses', universities: 'Universities', countries: 'Countries' }[t]}{' '}
+                <span className="opacity-60">
+                  {t === 'applications' ? data.applications.length : t === 'programmes' ? data.programmes.length : t === 'universities' ? places?.universities.length : places?.countries.length}
+                </span>
                 {t === 'applications' && newCount > 0 && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{newCount} new</span>}
               </button>
             ))}
@@ -408,6 +493,7 @@ function StudyAbroadAdmin() {
             (editing ? (
               <ProgrammeEditor
                 start={editing}
+                places={places ?? null}
                 onCancel={() => setEditing(null)}
                 onSaved={() => {
                   setEditing(null)
@@ -415,7 +501,7 @@ function StudyAbroadAdmin() {
                 }}
               />
             ) : data.programmes.length === 0 ? (
-              <EmptyState icon={Plane} title="No programmes yet" description="Add the first with “New programme”." />
+              <EmptyState icon={Plane} title="No courses yet" description="Add the first with “New course”." />
             ) : (
               <ul className="card divide-y divide-ink-900/[0.06] overflow-hidden">
                 {data.programmes.map((p) => (
@@ -442,6 +528,9 @@ function StudyAbroadAdmin() {
               </ul>
             ))}
 
+
+          {tab === 'universities' && places && <UniversitiesTab places={places} onSaved={load} />}
+          {tab === 'countries' && places && <CountriesTab places={places} onSaved={load} />}
 
           {tab === 'applications' && (
             <>
