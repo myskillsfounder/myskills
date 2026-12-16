@@ -1,4 +1,4 @@
-import { Bot, Crown, Rocket, TrendingUp, Award, BookOpen, Building2, CalendarCheck, Compass, FileText, Globe2, GraduationCap, MessageSquare, Plane, Trophy, Users, Briefcase, Target } from 'lucide-react'
+import { Bot, Crown, Rocket, TrendingUp, Award, Building2, CalendarCheck, Compass, FileText, Globe2, GraduationCap, MessageSquare, Plane, Trophy, Users, Briefcase, Target, Wallet } from 'lucide-react'
 import type { GlimpseProps } from '@/components/landing/Glimpse'
 
 /*
@@ -58,30 +58,32 @@ export const STUDY_ABROAD_GLIMPSE: GlimpseProps = {
   kicker: 'Study abroad · with a guide at every step',
   title: 'Study abroad,',
   accent: 'without the guesswork.',
-  body: 'Partner universities abroad, help with your applications and the tests you need to get in, all in the same place you learn, so you can prepare for a world being reshaped by AI.',
+  body: 'Medicine, nursing, dentistry, cyber security, computer science and business degrees with partner universities in Georgia, Uzbekistan, Kyrgyzstan, Azerbaijan and Albania. Fees in dollars and rupees, and a guide from application to arrival.',
   photo: 'card-study-abroad',
   photoAlt: 'A university building abroad, with a plane overhead',
+  // Paul, 16 Dec 2026: what the page now has, the real fees and countries.
   features: [
-    { icon: GraduationCap, title: 'Partner universities', body: 'Programmes our team has opened, with the details you need to compare them.' },
-    { icon: FileText, title: 'Application help', body: 'Apply from the platform and follow every step until you have an answer.' },
-    { icon: BookOpen, title: 'Test prep', body: 'Get ready for the tests your university asks for.' },
-    { icon: Globe2, title: 'Counselling', body: 'Talk your options through with someone who knows the process.' },
+    { icon: GraduationCap, title: 'Partner universities', body: 'Universities our team has checked and opened, country by country, with what each is known for.' },
+    { icon: Wallet, title: 'Real fees, in rupees too', body: 'Tuition from each university’s own website, in US dollars with the rupee amount beside it.' },
+    { icon: FileText, title: 'Apply in one place', body: 'Apply from the platform and follow every step until you have an answer.' },
+    { icon: Globe2, title: 'A guide at every step', body: 'Talk your options through, then get help with documents, the visa and arriving.' },
   ],
   steps: [
-    { title: 'Explore programmes', body: 'Browse by country and see what each programme offers.' },
+    { title: 'Pick a subject and country', body: 'Medicine, nursing, cyber security and more: compare courses, fees and what you need.' },
     { title: 'Apply in the platform', body: 'Send your application and track it from your account.' },
-    { title: 'Our team guides you', body: 'We follow up with you and the university until you have an answer.' },
+    { title: 'Our team guides you', body: 'We follow up with you and the university until you have an answer, and help you get there.' },
   ],
+  // Shown until the visitors' summary loads (docs/supabase-study-abroad-glimpse.sql).
   peek: {
-    title: 'Programmes',
-    note: 'Examples. Sign in to see what is open now.',
+    title: 'The courses',
+    note: 'Sign in to see every course, its fees and how to apply.',
     items: [
-      { title: "Master's programme", sub: 'Business and management', photo: 'card-study-abroad' },
-      { title: "Bachelor's programme", sub: 'Computer science' },
-      { title: 'Foundation year', sub: 'A route into your degree' },
-      { title: "Master's programme", sub: 'Data and analytics' },
-      { title: 'Short course', sub: 'Summer school' },
-      { title: 'Test prep', sub: 'Before you apply' },
+      { title: 'Medicine (MD)', sub: 'Georgia' },
+      { title: 'Nursing', sub: 'Albania', photo: 'card-study-abroad' },
+      { title: 'Cyber security', sub: 'Azerbaijan' },
+      { title: 'Dentistry', sub: 'Georgia' },
+      { title: 'Computer science & AI', sub: 'Georgia' },
+      { title: 'MBBS', sub: 'Uzbekistan' },
     ],
   },
   // Trending now (Paul, 27 Oct 2026): nursing in Albania, where MySkills is a

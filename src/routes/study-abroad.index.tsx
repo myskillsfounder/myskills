@@ -5,7 +5,8 @@ import { glimpseOrOnboarded } from '@/lib/guards'
 import { Glimpse } from '@/components/landing/Glimpse'
 import { STUDY_ABROAD_GLIMPSE } from '@/content/glimpses'
 import { errorMessage } from '@/lib/errors'
-import { COURSE_FILTERS, fetchStudyCatalogue, type StudyCatalogue } from '@/lib/studyAbroad'
+import { COURSE_FILTERS, fetchStudyCatalogue, fetchStudyGlimpse, usdWithRupees, type StudyCatalogue, type StudyGlimpse } from '@/lib/studyAbroad'
+import { GuestSections } from '@/components/studyAbroad/GuestSections'
 import { AppShell } from '@/components/app/AppShell'
 import { GlobalHero } from '@/components/studyAbroad/Global'
 import { CountryCard, CourseRow, filterCourses, MbbsCompare, RateNote } from '@/components/studyAbroad/Catalogue'
@@ -22,7 +23,56 @@ export const Route = createFileRoute('/study-abroad/')({
 
 function StudyAbroadRoute() {
   const { guest } = Route.useRouteContext()
-  return guest ? <Glimpse {...STUDY_ABROAD_GLIMPSE} /> : <StudyAbroadPage />
+  return guest ? <GuestStudyAbroad /> : <StudyAbroadPage />
+}
+
+/**
+ * A visitor's Study abroad (Paul, 16 Dec 2026): the trending programme, the
+ * trending subjects and the countries, from the visitors' summary. Until its
+ * SQL is run, the words alone.
+ */
+function roundRobin<T>(rows: T[], key: (r: T) => string): T[] {
+  const byKey = new Map<string, T[]>()
+  for (const r of rows) byKey.set(key(r), [...(byKey.get(key(r)) ?? []), r])
+  const groups = [...byKey.values()]
+  const out: T[] = []
+  for (let i = 0; out.length < rows.length; i++) for (const g of groups) if (g[i]) out.push(g[i])
+  return out
+}
+
+function GuestStudyAbroad() {
+  const [data, setData] = useState<StudyGlimpse | null>(null)
+  useEffect(() => {
+    let live = true
+    fetchStudyGlimpse().then((d) => live && setData(d))
+    return () => {
+      live = false
+    }
+  }, [])
+  const g = STUDY_ABROAD_GLIMPSE
+  const rate = data?.usd_inr ?? null
+  // The trending course's fee, found by its country and subject.
+  const spot = data?.programmes.find((p) => p.country_code === g.trending?.country && p.category === 'nursing')
+  const fee = spot?.fee_usd_year != null ? `${usdWithRupees(spot.fee_usd_year, rate)} a year` : null
+  // A look inside: real courses, blurred until sign-in.
+  // One from each country in turn, so it shows the range.
+  const items = data && roundRobin(data.programmes.filter((p) => p !== spot), (p) => p.country).slice(0, 6)
+  return (
+    <Glimpse
+      {...g}
+      trending={g.trending && { ...g.trending, fee }}
+      extra={data && <GuestSections data={data} />}
+      peek={
+        items && items.length > 0
+          ? {
+              title: 'The courses',
+              note: `Sign in to see all ${data?.programmes.length} courses, their fees and how to apply.`,
+              items: items.map((p) => ({ title: p.title, sub: [p.university, p.country].filter(Boolean).join(' · ') })),
+            }
+          : g.peek
+      }
+    />
+  )
 }
 
 /**
