@@ -4,8 +4,10 @@
 -- The full catalogue stays behind sign-in. A visitor sees a summary: the
 -- countries with courses, and each visible course's title, subject, country,
 -- university and yearly fee, so the page can show the trending subjects and
--- the fees in dollars and rupees. No course details, links, applications or
--- team fields. Safe to re-run. Needs docs/supabase-study-abroad-countries.sql.
+-- the fees in dollars and rupees. Since 17 Dec 2026 ("this should have all
+-- the trending programmes, countries and information about the programmes")
+-- also each course's summary, language, intake and whole-course fee. No
+-- full details, applications or team fields. Safe to re-run. Needs docs/supabase-study-abroad-countries.sql.
 
 create or replace function public.study_abroad_glimpse()
 returns jsonb
@@ -20,10 +22,12 @@ language sql security definer set search_path = public stable as $$
        where exists (select 1 from vis where vis.country_code = c.code)), '[]'::jsonb),
     'programmes', coalesce((
       select jsonb_agg(jsonb_build_object(
-               'title', vis.title, 'country', vis.country, 'country_code', vis.country_code,
-               'university', (select coalesce(u.short_name, u.name) from public.study_abroad_universities u where u.id = vis.university_id),
+               'slug', vis.slug, 'title', vis.title, 'country', vis.country, 'country_code', vis.country_code,
+               'university', coalesce((select u.name from public.study_abroad_universities u where u.id = vis.university_id), vis.university),
+               'summary', vis.summary, 'highlight', vis.highlight, 'language', vis.language, 'intake', vis.intake,
                'category', vis.category, 'degree', vis.degree, 'duration', vis.duration,
-               'fee_usd_year', vis.fee_usd_year, 'status', vis.status, 'featured', vis.featured)
+               'fee_usd_year', vis.fee_usd_year, 'fee_usd_total', vis.fee_usd_total,
+               'status', vis.status, 'featured', vis.featured)
              order by vis.featured desc, vis.country, vis.title)
         from vis), '[]'::jsonb),
     'usd_inr', (select usd_inr from public.study_abroad_settings),

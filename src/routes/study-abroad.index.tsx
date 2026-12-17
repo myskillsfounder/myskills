@@ -31,15 +31,6 @@ function StudyAbroadRoute() {
  * trending subjects and the countries, from the visitors' summary. Until its
  * SQL is run, the words alone.
  */
-function roundRobin<T>(rows: T[], key: (r: T) => string): T[] {
-  const byKey = new Map<string, T[]>()
-  for (const r of rows) byKey.set(key(r), [...(byKey.get(key(r)) ?? []), r])
-  const groups = [...byKey.values()]
-  const out: T[] = []
-  for (let i = 0; out.length < rows.length; i++) for (const g of groups) if (g[i]) out.push(g[i])
-  return out
-}
-
 function GuestStudyAbroad() {
   const [data, setData] = useState<StudyGlimpse | null>(null)
   useEffect(() => {
@@ -54,23 +45,16 @@ function GuestStudyAbroad() {
   // The trending course's fee, found by its country and subject.
   const spot = data?.programmes.find((p) => p.country_code === g.trending?.country && p.category === 'nursing')
   const fee = spot?.fee_usd_year != null ? `${usdWithRupees(spot.fee_usd_year, rate)} a year` : null
-  // A look inside: real courses, blurred until sign-in.
-  // One from each country in turn, so it shows the range.
-  const items = data && roundRobin(data.programmes.filter((p) => p !== spot), (p) => p.country).slice(0, 6)
+  // With the courses on the page, the general cards and the locked look
+  // inside give way to them (Paul, 17 Dec 2026).
+  const full = Boolean(data && data.programmes.length > 0)
   return (
     <Glimpse
       {...g}
       trending={g.trending && { ...g.trending, fee }}
       extra={data && <GuestSections data={data} />}
-      peek={
-        items && items.length > 0
-          ? {
-              title: 'The courses',
-              note: `Sign in to see all ${data?.programmes.length} courses, their fees and how to apply.`,
-              items: items.map((p) => ({ title: p.title, sub: [p.university, p.country].filter(Boolean).join(' · ') })),
-            }
-          : g.peek
-      }
+      features={full ? [] : g.features}
+      peek={full ? undefined : g.peek}
     />
   )
 }

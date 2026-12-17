@@ -86,7 +86,8 @@ export interface GlimpseProps {
   photoAlt: string
   features: { icon: LucideIcon; title: string; body: string }[]
   steps: { title: string; body: string }[]
-  peek: { title: string; note: string; items: GlimpseItem[] }
+  /** A locked look inside; none when the page already shows it (Study abroad). */
+  peek?: { title: string; note: string; items: GlimpseItem[] }
   trending?: GlimpseTrending
   /** Open on the trending card, with no hero (Study Abroad, Paul 27 Oct 2026). */
   trendingFirst?: boolean
@@ -263,6 +264,7 @@ export function Glimpse(g: GlimpseProps) {
         {g.extra}
 
         {/* What you get. */}
+        {g.features.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <p className={eyebrow}>What you get</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -277,6 +279,7 @@ export function Glimpse(g: GlimpseProps) {
             ))}
           </ul>
         </section>
+        )}
 
         {/* How it works. */}
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -296,6 +299,7 @@ export function Glimpse(g: GlimpseProps) {
         </section>
 
         {/* A look inside: locked until they sign in. */}
+        {g.peek && (
         <section className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
           <div className={`${glass} relative overflow-hidden p-6 sm:p-8`}>
             <div className="flex flex-wrap items-end justify-between gap-3">
@@ -348,6 +352,7 @@ export function Glimpse(g: GlimpseProps) {
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <Footer />
