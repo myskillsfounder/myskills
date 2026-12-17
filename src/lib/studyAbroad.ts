@@ -235,10 +235,14 @@ export async function fetchStudyCatalogue(): Promise<StudyCatalogue | null> {
   return data as StudyCatalogue
 }
 
+/** One course as a visitor sees it; the newer fields arrive once the SQL is re-run. */
+export type GlimpseCourse = Pick<StudyProgramme, 'title' | 'country' | 'country_code' | 'university' | 'category' | 'degree' | 'duration' | 'fee_usd_year' | 'status' | 'featured'> &
+  Partial<Pick<StudyProgramme, 'slug' | 'summary' | 'highlight' | 'language' | 'intake' | 'fee_usd_total'>>
+
 /** What a visitor who hasn't signed in sees (docs/supabase-study-abroad-glimpse.sql). */
 export interface StudyGlimpse {
   countries: Pick<StudyCountry, 'code' | 'name' | 'tagline'>[]
-  programmes: Pick<StudyProgramme, 'title' | 'country' | 'country_code' | 'university' | 'category' | 'degree' | 'duration' | 'fee_usd_year' | 'status' | 'featured'>[]
+  programmes: GlimpseCourse[]
   usd_inr: number
   rate_date: string
 }
