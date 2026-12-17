@@ -95,6 +95,8 @@ export interface GlimpseProps {
   rolesFirst?: boolean
   /** Live sections after the top, e.g. Study abroad's trending subjects and countries. */
   extra?: ReactNode
+  /** No top at all: `extra` opens the page (Study abroad, Paul 17 Dec 2026). */
+  noTop?: boolean
   /** Where a visitor lands after logging in. */
   next: string
 }
@@ -156,7 +158,7 @@ export function Glimpse(g: GlimpseProps) {
 
       <main className="relative overflow-hidden bg-[radial-gradient(40rem_32rem_at_75%_15%,rgba(56,64,200,0.42),transparent_70%),radial-gradient(30rem_24rem_at_0%_30%,rgba(124,92,246,0.18),transparent_70%),radial-gradient(50rem_30rem_at_50%_100%,rgba(40,50,150,0.25),transparent_70%)]">
         {/* What it is, or what's trending when the page opens on that. */}
-        {g.rolesFirst ? (
+        {g.noTop ? null : g.rolesFirst ? (
           <OpenRoles />
         ) : g.trendingFirst && g.trending ? (
           <Trending id={g.id} t={g.trending} first />
@@ -259,7 +261,7 @@ export function Glimpse(g: GlimpseProps) {
           </section>
         )}
 
-        {g.trending && !g.trendingFirst && <Trending id={g.id} t={g.trending} />}
+        {g.trending && !g.trendingFirst && !g.noTop && <Trending id={g.id} t={g.trending} />}
 
         {g.extra}
 

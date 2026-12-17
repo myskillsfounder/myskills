@@ -30,14 +30,16 @@ function pickFor(rows: GlimpseCourse[]) {
   return priced[0] ?? rows[0]
 }
 
-function Heading({ icon: Icon, kicker, title, aside }: { icon: typeof Flame; kicker: string; title: string; aside?: string }) {
+function Heading({ icon: Icon, kicker, title, aside, first = false }: { icon: typeof Flame; kicker: string; title: string; aside?: string; first?: boolean }) {
+  // The first section is the page's heading.
+  const H = first ? 'h1' : 'h2'
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <p className={`${eyebrow} flex items-center gap-2`}>
           <Icon size={13} /> {kicker}
         </p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">{title}</h2>
+        <H className={`mt-2 font-display font-bold text-white ${first ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-3xl'}`}>{title}</H>
       </div>
       {aside && <p className="text-sm text-white/60">{aside}</p>}
     </div>
@@ -100,10 +102,11 @@ export function GuestSections({ data }: { data: StudyGlimpse }) {
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:px-8">
         <Heading
+          first
           icon={Flame}
-          kicker="Trending programmes"
+          kicker="Study abroad · trending programmes"
           title="What students are choosing"
           aside={`${plural(rows.length, 'course', 'courses')} in ${plural(data.countries.length, 'country', 'countries')}, fees from the universities’ own websites`}
         />
