@@ -35,6 +35,7 @@ import {
   type MentorListing,
 } from './Marketplace'
 import { InternshipRoleCard, type useInternships } from './Internships'
+import { HomeSlides } from './HomeSlides'
 
 /**
  * The front of Home (Paul, 18 Nov 2026: a modern marketplace, great vibes, a feeling
@@ -203,57 +204,6 @@ export function HomeHero({ firstName }: { firstName: string }) {
   )
 }
 
-/**
- * The first thing on Home after the welcome (Paul, 17 Dec 2026: "change the
- * internship tile to study in india and abroad, mention top programmes and
- * colleges for you"). It was a Digital Marketing internship until then.
- */
-const TOP_PROGRAMMES = ['Medicine (MBBS)', 'Nursing', 'Engineering', 'Cyber security', 'Computer science & AI', 'Business & MBA']
-
-function StudyFeature() {
-  return (
-    <section
-      aria-label="Study in India and abroad"
-      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-indigo-700 to-[#0b2a4a] p-6 text-white shadow-e2 sm:p-8"
-    >
-      <GraduationCap aria-hidden size={200} strokeWidth={1.1} className="pointer-events-none absolute -bottom-12 -right-6 text-white/[0.12]" />
-      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/20">
-            <Sparkles size={13} /> Top programmes and colleges for you
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold leading-tight sm:text-3xl">Study in India and Abroad</h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/90">
-            Compare top programmes and colleges in India and partner universities abroad, with the fees, what you need to get in, and a guide from
-            application to your first day.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {TOP_PROGRAMMES.map((t) => (
-              <li key={t} className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium ring-1 ring-white/20">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-          <Link
-            to="/study-in-india"
-            className="press inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-indigo-800 shadow-e2 transition-transform hover:-translate-y-0.5"
-          >
-            <Landmark size={17} /> Study in India <ArrowRight size={16} />
-          </Link>
-          <Link
-            to="/study-abroad"
-            className="press inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white/15 px-6 text-sm font-semibold text-white ring-1 ring-white/30 transition-colors hover:bg-white/25"
-          >
-            <Plane size={17} /> Study Abroad <ArrowRight size={16} />
-          </Link>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export function HomeBody({
   mentors,
   institutions,
@@ -333,8 +283,8 @@ export function HomeBody({
 
   return (
     <div className="space-y-10">
-      {/* First: study in India and abroad */}
-      <StudyFeature />
+      {/* First: sliding cards, study in India and abroad, AI, nursing, medicine */}
+      <HomeSlides />
 
       {/* Six doors */}
       <section aria-label="Browse">
