@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Bot, ChevronLeft, ChevronRight, GraduationCap, HeartPulse, Landmark, Plane, Sparkles, Stethoscope, type LucideIcon } from 'lucide-react'
 import { fetchStudyGlimpse, usdWithRupees, type StudyGlimpse } from '@/lib/studyAbroad'
-import { cityPhoto, programmePhoto } from '@/components/studyAbroad/Photos'
+import { programmePhoto } from '@/components/studyAbroad/Photos'
 
 /*
  * The first thing on Home after the welcome (Paul, 17 Dec 2026: "lets make this
@@ -27,7 +27,23 @@ interface Slide {
   /** A gradient, and a photo on the right on wider screens. */
   tint: string
   photo?: string | null
+  /** Where to centre the photo, so the face stays in view. */
+  photoPos?: string
   watermark: LucideIcon
+}
+
+/*
+ * Real photographs of Indian students, so every card has a person in it
+ * (Paul, 17 Dec 2026: make every card like the nursing one). All are free
+ * under the Unsplash License; the first three are already used elsewhere on
+ * the site, and the doctor is unsplash.com/photos/3HIroMoyre8.
+ */
+const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`
+const PHOTO = {
+  india: unsplash('photo-1514369118554-e20d93546b30'),
+  abroad: unsplash('photo-1637589308599-3478cc55510d'),
+  ai: unsplash('photo-1654262609484-76d1a8f3b016'),
+  doctor: unsplash('photo-1637059824899-a441006a6875'),
 }
 
 function useGlimpse() {
@@ -61,6 +77,8 @@ function slides(data: StudyGlimpse | null): Slide[] {
       chips: ['Fees in one place', 'Entrance exams', 'Dates and deadlines', 'Help until you have a seat'],
       actions: [{ to: '/study-in-india', label: 'Explore colleges', icon: Landmark }],
       tint: 'from-[#5a2a0b] via-[#9a3412] to-[#0f5c3a]',
+      photo: PHOTO.india,
+      photoPos: 'center 30%',
       watermark: Landmark,
     },
     {
@@ -73,6 +91,8 @@ function slides(data: StudyGlimpse | null): Slide[] {
       fact: rows.length > 0 ? `${rows.length} courses in ${data?.countries.length ?? 0} countries` : null,
       actions: [{ to: '/study-abroad', label: 'Explore the world', icon: Plane }],
       tint: 'from-violet-600 via-indigo-700 to-[#0b2a4a]',
+      photo: PHOTO.abroad,
+      photoPos: '40% 30%',
       watermark: GraduationCap,
     },
     {
@@ -87,6 +107,8 @@ function slides(data: StudyGlimpse | null): Slide[] {
         { to: '/practice', label: 'All skill programmes', icon: Sparkles },
       ],
       tint: 'from-[#1e1b4b] via-[#3b1f8a] to-[#0e7490]',
+      photo: PHOTO.ai,
+      photoPos: '60% 30%',
       watermark: Bot,
     },
     {
@@ -112,7 +134,8 @@ function slides(data: StudyGlimpse | null): Slide[] {
       fact: medFrom != null ? `From ${usdWithRupees(medFrom, rate)} a year` : null,
       actions: [{ to: '/study-abroad/country/ge', label: 'Explore Georgia', icon: Stethoscope }],
       tint: 'from-[#0f4c5c] via-[#0b2a4a] to-[#06142e]',
-      photo: cityPhoto('ge', 900),
+      photo: PHOTO.doctor,
+      photoPos: 'center 10%',
       watermark: Stethoscope,
     },
   ]
@@ -207,7 +230,7 @@ function SlideCard({ s, label }: { s: Slide; label: string }) {
     >
       {s.photo && (
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] lg:block">
-          <img src={s.photo} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: 'center 25%' }} />
+          <img src={s.photo} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: s.photoPos ?? 'center 25%' }} />
           <span className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
         </div>
       )}
