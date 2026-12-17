@@ -12,15 +12,12 @@ import {
   HeartHandshake,
   Landmark,
   MapPin,
-  MoonStar,
   Plane,
   Sparkles,
   Star,
   type LucideIcon,
 } from 'lucide-react'
-import { ROOMS_NOW, useRoomsOnline } from '@/lib/focusRooms'
 import type { InstitutionPartner } from '@/lib/institutionPartners'
-import { OnlineNow, uniqueStudents } from '@/components/focus/OnlineNow'
 import { Skeleton } from '@/components/ui'
 import {
   INTERNSHIP_TRACKS,
@@ -36,11 +33,12 @@ import {
 } from './Marketplace'
 import { InternshipRoleCard, type useInternships } from './Internships'
 import { HomeSlides } from './HomeSlides'
+import { AiProgrammes } from './AiProgrammes'
 
 /**
  * The front of Home (Paul, 18 Nov 2026: a modern marketplace, great vibes, a feeling
- * of discovery). A warm greeting and one clear way in, six colourful doors, who is
- * studying right now, a mentor to meet, then rows you can swipe through: mentors,
+ * of discovery). A warm greeting and one clear way in, six colourful doors, a coach
+ * to meet, programmes in AI and what is coming, then rows you can swipe through: mentors,
  * internships, places to learn, and people to talk to. It shows only real listings
  * (never invented ones: internships say they are examples until a company opens a
  * role). Searching replaces all of this with results, on the page that holds it.
@@ -217,8 +215,6 @@ export function HomeBody({
   loading: boolean
   onOpenRole: (id: string) => void
 }) {
-  const online = useRoomsOnline(ROOMS_NOW)
-  const everyone = uniqueStudents(Object.values(online).flat())
   const [profileOf, setProfileOf] = useState<MentorListing | null>(null)
 
   const hasRoles = roles.length > 0
@@ -291,39 +287,12 @@ export function HomeBody({
         <Doors doors={doors} />
       </section>
 
-      {/* Who is studying right now */}
-      <section
-        aria-label="Studying now"
-        className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5"
-      >
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
-            <MoonStar size={20} />
-            <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-emerald-300 ring-2 ring-emerald-600" />
-          </span>
-          <div className="min-w-0">
-            <p className="font-display text-lg font-semibold text-ink-900">
-              {everyone.length > 0 ? `${plural(everyone.length, 'student is', 'students are')} studying right now` : 'The study rooms are open'}
-            </p>
-            <div className="mt-0.5">
-              <OnlineNow people={everyone} max={5} empty="Be the first in today. Pick a room and start." />
-            </div>
-          </div>
-        </div>
-        <Link
-          to="/study-rooms"
-          className="press inline-flex h-10 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white shadow-e1 transition-colors hover:bg-emerald-700"
-        >
-          Join a Room <ArrowRight size={15} />
-        </Link>
-      </section>
-
       {/* A mentor to meet */}
       {spotlight && (
         <section aria-label="Mentor spotlight" className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-amber-50 p-5 shadow-e1 sm:p-8">
           <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-brand-300/30 blur-3xl" />
           <p className="relative inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">
-            {top ? <Star size={13} className="fill-current" /> : <Sparkles size={13} />} {top ? 'Top Mentor in Digital Marketing' : 'Meet a Mentor'}
+            {top ? <Star size={13} className="fill-current" /> : <Sparkles size={13} />} {top ? 'Top Career Coach & Education Consultant' : 'Meet a Mentor'}
           </p>
           <div className="relative mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
             <MentorAvatar mentor={spotlight} size="large" />
@@ -331,8 +300,13 @@ export function HomeBody({
               <p className="flex flex-wrap items-center gap-1.5 font-display text-2xl font-semibold text-ink-900 sm:text-3xl">
                 {spotlight.name}
                 <BadgeCheck size={20} className="text-emerald-600" aria-label="Verified mentor" />
+                {top && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#2b1400] shadow-e1">
+                    <Star size={11} className="fill-current" /> Top Coach
+                  </span>
+                )}
               </p>
-              <p className="mt-0.5 text-sm font-medium text-brand-700">{spotlight.role}</p>
+              <p className="mt-0.5 text-sm font-medium text-brand-700">{top ? 'Career Coach and Education Consultant' : spotlight.role}</p>
               {spotlight.location && (
                 <p className="mt-1 inline-flex items-center gap-1 text-xs text-ink-500">
                   <MapPin size={12} /> {spotlight.location}
@@ -360,6 +334,9 @@ export function HomeBody({
           </div>
         </section>
       )}
+
+      {/* Programmes in AI, and the future ones coming */}
+      <AiProgrammes />
 
       {/* Mentors */}
       <section aria-label="Mentors">
