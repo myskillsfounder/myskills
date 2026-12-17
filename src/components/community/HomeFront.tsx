@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
+  Award,
   BadgeCheck,
   Briefcase,
   Building2,
@@ -9,6 +10,7 @@ import {
   ChevronRight,
   GraduationCap,
   HeartHandshake,
+  Landmark,
   MapPin,
   MoonStar,
   Plane,
@@ -33,8 +35,6 @@ import {
   type MentorListing,
 } from './Marketplace'
 import { InternshipRoleCard, type useInternships } from './Internships'
-import { InterestDialog } from './InterestDialog'
-import { useMyInterest } from '@/lib/internshipInterest'
 
 /**
  * The front of Home (Paul, 18 Nov 2026: a modern marketplace, great vibes, a feeling
@@ -195,7 +195,7 @@ export function HomeHero({ firstName }: { firstName: string }) {
             Discover What’s Next for You
           </h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-base">
-            Meet mentors who have done it, find internships, explore places to learn, and talk to someone when you need to.
+            Find top programmes and colleges in India and abroad, build your skills, meet mentors who have done it, and find internships.
           </p>
         </div>
       </header>
@@ -204,48 +204,52 @@ export function HomeHero({ firstName }: { firstName: string }) {
 }
 
 /**
- * The first thing on Home after the welcome (Paul, 18 Nov 2026): apply for a Digital
- * Marketing internship, with a CV and the student's MySkills profile.
+ * The first thing on Home after the welcome (Paul, 17 Dec 2026: "change the
+ * internship tile to study in india and abroad, mention top programmes and
+ * colleges for you"). It was a Digital Marketing internship until then.
  */
-function InternshipFeature() {
-  const track = INTERNSHIP_TRACKS[0]
-  const mine = useMyInterest()
-  const existing = mine?.find((m) => m.track_slug === track.slug)
-  const [open, setOpen] = useState(false)
+const TOP_PROGRAMMES = ['Medicine (MBBS)', 'Nursing', 'Engineering', 'Cyber security', 'Computer science & AI', 'Business & MBA']
+
+function StudyFeature() {
   return (
     <section
-      aria-label="Apply for a Digital Marketing internship"
-      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-teal-800 p-6 text-white shadow-e2 sm:p-8"
+      aria-label="Study in India and abroad"
+      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-indigo-700 to-[#0b2a4a] p-6 text-white shadow-e2 sm:p-8"
     >
-      <Briefcase aria-hidden size={190} strokeWidth={1.1} className="pointer-events-none absolute -bottom-10 -right-6 text-white/[0.12]" />
-      <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <GraduationCap aria-hidden size={200} strokeWidth={1.1} className="pointer-events-none absolute -bottom-12 -right-6 text-white/[0.12]" />
+      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/20">
-            <Briefcase size={13} /> Internship
+            <Sparkles size={13} /> Top programmes and colleges for you
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold leading-tight sm:text-3xl">Apply for a Digital Marketing Internship</h2>
+          <h2 className="mt-3 font-display text-2xl font-semibold leading-tight sm:text-3xl">Study in India and Abroad</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-white/90">
-            Attach your CV and apply with your MySkills profile. We share both with partner companies when a Digital Marketing internship opens, and let you know.
+            Compare top programmes and colleges in India and partner universities abroad, with the fees, what you need to get in, and a guide from
+            application to your first day.
           </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {TOP_PROGRAMMES.map((t) => (
+              <li key={t} className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium ring-1 ring-white/20">
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-haspopup="dialog"
-          className="press inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-teal-800 shadow-e2 transition-transform hover:-translate-y-0.5"
-        >
-          {existing ? (
-            <>
-              <BadgeCheck size={17} /> View My Application
-            </>
-          ) : (
-            <>
-              Apply with Your CV <ArrowRight size={16} />
-            </>
-          )}
-        </button>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+          <Link
+            to="/study-in-india"
+            className="press inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-indigo-800 shadow-e2 transition-transform hover:-translate-y-0.5"
+          >
+            <Landmark size={17} /> Study in India <ArrowRight size={16} />
+          </Link>
+          <Link
+            to="/study-abroad"
+            className="press inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white/15 px-6 text-sm font-semibold text-white ring-1 ring-white/30 transition-colors hover:bg-white/25"
+          >
+            <Plane size={17} /> Study Abroad <ArrowRight size={16} />
+          </Link>
+        </div>
       </div>
-      {open && <InterestDialog track={track} existing={existing} onClose={() => setOpen(false)} />}
     </section>
   )
 }
@@ -274,7 +278,33 @@ export function HomeBody({
   const top = mentors.find(isTopMentor) ?? null
   const spotlight = top ?? (accepting.length ? accepting[day % accepting.length] : null)
 
+  // Study in India and abroad lead; skill programmes where Institutions was;
+  // Study rooms left the doors (Paul, 17 Dec 2026). It stays below as "studying now".
   const doors: Door[] = [
+    {
+      to: '/study-in-india',
+      label: 'Study in India',
+      blurb: 'Top programmes and colleges in India for you.',
+      icon: Landmark,
+      grad: 'from-amber-500 to-orange-700',
+      meta: 'Explore colleges',
+    },
+    {
+      to: '/study-abroad',
+      label: 'Study Abroad',
+      blurb: 'MBBS, nursing, cyber security and more, with partner universities.',
+      icon: Plane,
+      grad: 'from-violet-500 to-fuchsia-700',
+      meta: 'Trending programmes',
+    },
+    {
+      to: '/practice',
+      label: 'Skill Programmes',
+      blurb: 'Digital marketing, AI, data and leadership, with a certificate.',
+      icon: Award,
+      grad: 'from-sky-500 to-blue-700',
+      meta: 'Add to your Workbook',
+    },
     {
       to: '/community/mentors',
       label: 'Mentors',
@@ -292,14 +322,6 @@ export function HomeBody({
       meta: hasRoles ? plural(roles.length, 'open role', 'open roles') : 'Apply with your CV',
     },
     {
-      to: '/community/institutions',
-      label: 'Institutions',
-      blurb: 'Verified places for classroom learning.',
-      icon: Building2,
-      grad: 'from-sky-500 to-blue-700',
-      meta: loading ? 'Browse' : institutions.length ? plural(institutions.length, 'institution', 'institutions') : 'Coming soon',
-    },
-    {
       to: '/wellness',
       label: 'Wellness & Guidance',
       blurb: 'Talk privately to a counsellor or career guide.',
@@ -307,28 +329,12 @@ export function HomeBody({
       grad: 'from-rose-500 to-pink-700',
       meta: 'Ask privately',
     },
-    {
-      to: '/study-rooms',
-      label: 'Study Rooms',
-      blurb: 'Study alongside others, camera on, no sound.',
-      icon: MoonStar,
-      grad: 'from-amber-500 to-orange-700',
-      meta: everyone.length ? `${everyone.length} studying now` : 'Join a room',
-    },
-    {
-      to: '/study-abroad',
-      label: 'Study Abroad',
-      blurb: 'Explore countries, universities and what it takes.',
-      icon: Plane,
-      grad: 'from-violet-500 to-fuchsia-700',
-      meta: 'Explore',
-    },
   ]
 
   return (
     <div className="space-y-10">
-      {/* First: apply for a Digital Marketing internship */}
-      <InternshipFeature />
+      {/* First: study in India and abroad */}
+      <StudyFeature />
 
       {/* Six doors */}
       <section aria-label="Browse">
