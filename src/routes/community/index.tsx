@@ -5,6 +5,8 @@ import {
   Building2,
   GraduationCap,
   HeartHandshake,
+  Landmark,
+  Plane,
 } from 'lucide-react'
 import { useAuthUser } from '@/lib/useAuth'
 import { useProfile } from '@/lib/useProfile'
@@ -157,23 +159,6 @@ function HowSupportWorks() {
   )
 }
 
-/** Searches worth suggesting, taken from what is actually listed so each one
- *  finds something: the skills most mentors share, then the cities
- *  institutions are in. */
-function popularSearches(mentors: MentorListing[], institutions: InstitutionPartner[]): string[] {
-  const tally = (words: (string | null | undefined)[]) => {
-    const n = new Map<string, number>()
-    for (const w of words) {
-      const t = (w ?? '').trim()
-      if (t.length >= 2 && t.length <= 24) n.set(t, (n.get(t) ?? 0) + 1)
-    }
-    return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([w]) => w)
-  }
-  const skills = tally(mentors.flatMap((m) => m.expertise)).slice(0, 4)
-  const cities = tally(institutions.map((p) => p.city)).slice(0, 2)
-  return [...skills, ...cities, 'Internship']
-}
-
 /** How many of a kind the front page shows before "See all". */
 const PREVIEW = 3
 
@@ -238,8 +223,8 @@ function CommunityHub() {
     internships: internshipCount,
     institutions: institutionHits.length,
   }
-  // A phone's search finds courses too.
-  const courseHits = phone && q ? COURSES.filter((c) => c.status === 'open' && matches(q, c.title, c.tagline, c.skills)) : []
+  // Search finds courses too, on a phone and a computer (Paul, 17 Dec 2026).
+  const courseHits = q ? COURSES.filter((c) => c.status === 'open' && matches(q, c.title, c.tagline, c.skills)) : []
   const total = counts.mentors + counts.support + counts.internships + counts.institutions + courseHits.length
 
   // The front page: no group chosen and nothing being searched. It shows a
@@ -281,7 +266,7 @@ function CommunityHub() {
             {total} {total === 1 ? 'result' : 'results'} for “{query.trim()}”
           </p>
         )}
-        {courseHits.length > 0 && <PhoneCourseResults courses={courseHits} />}
+        {phone && courseHits.length > 0 && <PhoneCourseResults courses={courseHits} />}
 
         {/* The front page opens on a welcome; searching replaces it with results. */}
         {front && !phone && <HomeHero firstName={firstName} />}
@@ -291,9 +276,12 @@ function CommunityHub() {
           query={query}
           onQuery={setQuery}
           filter={openGroup ? { label: openGroup.label, onClear: () => setCategory('all') } : undefined}
-          popular={loading ? [] : popularSearches(mentors, institutions)}
           resultCount={loading ? null : group === null ? total : counts[group]}
         />}
+        {!phone && courseHits.length > 0 && !group && <PhoneCourseResults courses={courseHits} />}
+
+        {/* Colleges live on their own pages: a search points there too. */}
+        {q && !group && <CollegeSearchCard query={query.trim()} />}
 
         {/* The front page: doors, who is studying, a mentor to meet, and rows to browse. */}
         {front && phone && (
@@ -452,5 +440,26 @@ function CommunityHub() {
         <InternshipRoleDialog role={openRole} onClose={() => setOpenRoleId(null)} onChanged={() => void internships.reload()} />
       )}
     </AppShell>
+  )
+}
+
+/** A search on Home can be for a college or university (Paul, 17 Dec 2026):
+ *  those are on Study in India and Study abroad. */
+function CollegeSearchCard({ query }: { query: string }) {
+  return (
+    <section aria-label="Colleges and universities" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-200 bg-white p-4 shadow-e1">
+      <p className="min-w-0 text-sm text-ink-700">
+        <span className="font-semibold text-ink-900">Looking for a college or university?</span> Find “{query}” among the programmes and colleges in
+        India and abroad.
+      </p>
+      <span className="flex shrink-0 gap-2">
+        <Link to="/study-in-india" className="press inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink-900 px-3.5 text-sm font-semibold text-white hover:bg-ink-800">
+          <Landmark size={15} /> Study in India
+        </Link>
+        <Link to="/study-abroad" className="press inline-flex h-9 items-center gap-1.5 rounded-xl border border-ink-200 px-3.5 text-sm font-semibold text-ink-800 hover:bg-ink-100">
+          <Plane size={15} /> Study Abroad
+        </Link>
+      </span>
+    </section>
   )
 }

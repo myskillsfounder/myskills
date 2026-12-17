@@ -295,7 +295,7 @@ export function HomeBody({
       blurb: 'MBBS, nursing, cyber security and more, with partner universities.',
       icon: Plane,
       grad: 'from-violet-500 to-fuchsia-700',
-      meta: 'Trending programmes',
+      meta: 'Explore the world',
     },
     {
       to: '/practice',
@@ -303,7 +303,7 @@ export function HomeBody({
       blurb: 'Digital marketing, AI, data and leadership, with a certificate.',
       icon: Award,
       grad: 'from-sky-500 to-blue-700',
-      meta: 'Add to your Workbook',
+      meta: 'Find top demanded skills',
     },
     {
       to: '/community/mentors',
@@ -311,7 +311,7 @@ export function HomeBody({
       blurb: 'Learn one to one from someone who has done it.',
       icon: GraduationCap,
       grad: 'from-brand-500 to-brand-800',
-      meta: loading ? 'Browse' : mentors.length ? plural(mentors.length, 'mentor', 'mentors') : 'Coming soon',
+      meta: 'Talk to an expert',
     },
     {
       to: '/community/internships',
