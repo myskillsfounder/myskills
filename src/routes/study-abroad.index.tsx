@@ -32,7 +32,8 @@ function StudyAbroadRoute() {
  * SQL is run, the words alone.
  */
 function GuestStudyAbroad() {
-  const [data, setData] = useState<StudyGlimpse | null>(null)
+  // Undefined while loading, null if the summary isn't there.
+  const [data, setData] = useState<StudyGlimpse | null | undefined>(undefined)
   useEffect(() => {
     let live = true
     fetchStudyGlimpse().then((d) => live && setData(d))
@@ -48,14 +49,32 @@ function GuestStudyAbroad() {
   // With the courses on the page, the general cards and the locked look
   // inside give way to them (Paul, 17 Dec 2026).
   const full = Boolean(data && data.programmes.length > 0)
+  // The trending programmes open the page (Paul, 17 Dec 2026: "make this as
+  // the top of the page, change the old style completely"); the old Albania
+  // card is only for when the summary can't load.
   return (
     <Glimpse
       {...g}
       trending={g.trending && { ...g.trending, fee }}
-      extra={data && <GuestSections data={data} />}
+      noTop={data === undefined || full}
+      extra={data === undefined ? <GuestLoading /> : data && <GuestSections data={data} />}
       features={full ? [] : g.features}
       peek={full ? undefined : g.peek}
     />
+  )
+}
+
+function GuestLoading() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8" aria-busy="true">
+      <span className="block h-4 w-48 animate-pulse rounded bg-white/10" />
+      <span className="mt-3 block h-10 w-80 max-w-full animate-pulse rounded bg-white/10" />
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <span key={i} className="block h-44 animate-pulse rounded-3xl bg-white/[0.06] sm:h-52" />
+        ))}
+      </div>
+    </div>
   )
 }
 
