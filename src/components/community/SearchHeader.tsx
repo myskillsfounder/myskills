@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
-import { Clock, Search, TrendingUp, X } from 'lucide-react'
+import { Clock, Search, X } from 'lucide-react'
 
 type IconType = ComponentType<{ size?: number; className?: string }>
 
@@ -26,9 +26,9 @@ function writeRecent(list: string[]) {
 
 /**
  * Search is the page's main control: one large box, nothing beside it, that
- * stays at the top as you scroll. Focused and empty it offers recent and
- * popular searches; under it, popular searches are a tap away before anything
- * is typed. There is no row of filters: a group is opened from its tile on the
+ * stays at the top as you scroll. Focused and empty it offers the person's
+ * recent searches; there are no suggested keywords under it (Paul, 17 Dec
+ * 2026). There is no row of filters: a group is opened from its tile on the
  * page, and while one is open it shows here as a single tag to clear.
  *
  * Results filter as you type (the page does the filtering); a search is
@@ -38,15 +38,12 @@ export function SearchHeader({
   query,
   onQuery,
   filter,
-  popular,
   resultCount,
 }: {
   query: string
   onQuery: (q: string) => void
   /** The group being looked at, when there is one: named, and cleared, here. */
   filter?: { label: string; onClear: () => void }
-  /** Suggested searches, drawn from what is actually listed. */
-  popular: string[]
   /** Matches for the current search and category; null while loading. */
   resultCount: number | null
 }) {
@@ -83,7 +80,7 @@ export function SearchHeader({
   }
 
   const q = query.trim()
-  const showSuggestions = focused && !q && (recent.length > 0 || popular.length > 0)
+  const showSuggestions = focused && !q && recent.length > 0
 
   return (
     <>
@@ -116,7 +113,7 @@ export function SearchHeader({
                 inputRef.current?.blur()
               }
             }}
-            placeholder={filter ? `Search ${filter.label.toLowerCase()}…` : 'Search a mentor, a skill, a city, or what you need help with…'}
+            placeholder={filter ? `Search ${filter.label.toLowerCase()}…` : 'Search for a course, skill, college or what you need help with…'}
             // The label draws the focus ring, so the box inside it has none of its own.
             style={{ outline: 'none', boxShadow: 'none' }}
             className="min-w-0 flex-1 border-0 bg-transparent text-base text-ink-900 placeholder:text-ink-400 sm:text-lg [&::-webkit-search-cancel-button]:hidden"
@@ -161,12 +158,6 @@ export function SearchHeader({
                 <Chips items={recent} icon={Clock} onPick={pick} />
               </div>
             )}
-            {popular.length > 0 && (
-              <div className={recent.length > 0 ? 'mt-4' : ''}>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Popular</p>
-                <Chips items={popular} icon={TrendingUp} onPick={pick} />
-              </div>
-            )}
           </div>
         )}
       </div>
@@ -194,23 +185,6 @@ export function SearchHeader({
       )}
     </div>
 
-    {/* Before anything is typed: searches that will find something, one tap each. */}
-    {!q && !filter && popular.length > 0 && (
-      <div className="-mt-5 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Popular</span>
-        {popular.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => pick(s)}
-            className="press inline-flex items-center gap-1.5 rounded-full border border-ink-900/[0.1] bg-white px-3 py-1.5 text-sm text-ink-700 hover:border-brand-300 hover:text-brand-800"
-          >
-            <TrendingUp size={13} className="text-ink-400" />
-            {s}
-          </button>
-        ))}
-      </div>
-    )}
     </>
   )
 }
