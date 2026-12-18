@@ -35,13 +35,16 @@ interface Slide {
 /*
  * Real photographs of Indian students, so every card has a person in it
  * (Paul, 17 Dec 2026: make every card like the nursing one). All are free
- * under the Unsplash License; the first three are already used elsewhere on
+ * under the Unsplash License; the India and AI photos are already used on
  * the site, and the doctor is unsplash.com/photos/3HIroMoyre8.
  */
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`
 const PHOTO = {
   india: unsplash('photo-1514369118554-e20d93546b30'),
-  abroad: unsplash('photo-1637589308599-3478cc55510d'),
+  // A student with a backpack (unsplash.com/photos/9R0i13eGT0k, by Fotos, like the
+  // nurse) cut out in front of the flags of the five partner countries, made once
+  // and kept in public/home.
+  abroad: '/home/study-abroad-flags.webp',
   ai: unsplash('photo-1654262609484-76d1a8f3b016'),
   doctor: unsplash('photo-1637059824899-a441006a6875'),
 }
@@ -92,7 +95,7 @@ function slides(data: StudyGlimpse | null): Slide[] {
       actions: [{ to: '/study-abroad', label: 'Explore the world', icon: Plane }],
       tint: 'from-violet-600 via-indigo-700 to-[#0b2a4a]',
       photo: PHOTO.abroad,
-      photoPos: '40% 30%',
+      photoPos: 'center 30%',
       watermark: GraduationCap,
     },
     {
