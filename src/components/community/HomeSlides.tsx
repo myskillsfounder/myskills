@@ -41,10 +41,10 @@ interface Slide {
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`
 const PHOTO = {
   india: unsplash('photo-1514369118554-e20d93546b30'),
-  // An Indian woman in a business suit (unsplash.com/photos/WNuYDylj104, by Fotos,
-  // like the nurse) standing like an ambassador outdoors, under a blue sky
-  // (unsplash.com/photos/dc1f44901825), with the five partner countries' flags
-  // flying on poles behind her; made once and kept in public/home (Paul, 21 Dec 2026).
+  // An Indian student in a blazer (unsplash.com/photos/mKUmiAzBK54, by Vishwanath
+  // Negi) cut out and standing on the square in front of a classic university
+  // building (unsplash.com/photos/e9dSmzb1C-A), with the five partner countries'
+  // flags flying on poles; made once and kept in public/home (Paul, 21 Dec 2026).
   abroad: '/home/study-abroad-flags.webp',
   ai: unsplash('photo-1654262609484-76d1a8f3b016'),
   doctor: unsplash('photo-1637059824899-a441006a6875'),
