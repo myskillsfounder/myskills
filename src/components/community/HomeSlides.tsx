@@ -42,8 +42,9 @@ const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&
 const PHOTO = {
   india: unsplash('photo-1514369118554-e20d93546b30'),
   // An Indian woman in a business suit (unsplash.com/photos/WNuYDylj104, by Fotos,
-  // like the nurse) cut out in front of the flags of the five partner countries,
-  // made once and kept in public/home (Paul, 21 Dec 2026).
+  // like the nurse) standing like an ambassador outdoors, under a blue sky
+  // (unsplash.com/photos/dc1f44901825), with the five partner countries' flags
+  // flying on poles behind her; made once and kept in public/home (Paul, 21 Dec 2026).
   abroad: '/home/study-abroad-flags.webp',
   ai: unsplash('photo-1654262609484-76d1a8f3b016'),
   doctor: unsplash('photo-1637059824899-a441006a6875'),
