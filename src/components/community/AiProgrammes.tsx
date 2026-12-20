@@ -41,6 +41,11 @@ export function AiProgrammes() {
         </Link>
       </div>
 
+      {/* The ChatGPT and Claude scene from the Home slides (Paul, 21 Dec 2026). */}
+      <Link to="/practice" aria-label="Find top demanded skills: all skill programmes" className="theme-light group relative mb-4 block overflow-hidden rounded-2xl shadow-e1">
+        <img src="/home/ai-programmes.webp" alt="A student at a laptop learning AI with ChatGPT and Claude" loading="lazy" className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] sm:h-72" style={{ objectPosition: 'center 16%' }} />
+      </Link>
+
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {open.map((c) => (
           <Link
