@@ -29,6 +29,8 @@ interface Slide {
   photo?: string | null
   /** Where to centre the photo, so the face stays in view. */
   photoPos?: string
+  /** A lighter shade over the photo, when what is in it must stay readable (the AI logos). */
+  softFade?: boolean
   watermark: LucideIcon
 }
 
@@ -46,7 +48,11 @@ const PHOTO = {
   // building (unsplash.com/photos/e9dSmzb1C-A), with the five partner countries'
   // flags flying on poles; made once and kept in public/home (Paul, 21 Dec 2026).
   abroad: '/home/study-abroad-flags.webp',
-  ai: unsplash('photo-1654262609484-76d1a8f3b016'),
+  // A student at a laptop under a brain lit half green, half orange, with the
+  // ChatGPT and Claude logos and "AI" (Paul, 21 Dec 2026, from his reference): the
+  // scene made with ElevenLabs, the logos from Simple Icons put on it, kept in public/home.
+  // The programmes really do teach with both tools.
+  ai: '/home/ai-programmes-slide.webp', // cropped to the two logos for the card
   doctor: unsplash('photo-1637059824899-a441006a6875'),
 }
 
@@ -101,18 +107,19 @@ function slides(data: StudyGlimpse | null): Slide[] {
     },
     {
       id: 'ai',
-      kicker: 'Top programmes in AI',
+      kicker: 'Top skill programmes in AI',
       kickerIcon: Bot,
-      title: 'Learn the skills the AI era asks for',
-      body: 'Work with AI agents, analyse data with AI as your partner, and build a business with AI at its core: each programme ends with a real project and a certificate.',
+      title: 'Learn AI with ChatGPT and Claude',
+      body: 'Learn to use ChatGPT, Claude and AI agents for real work: build agents, analyse data with AI as your partner, and grow a business with AI at its core. Each programme ends with a real project and a certificate.',
       chips: ['Agentic AI', 'AI-Powered Data Analytics', 'AI-Powered Entrepreneurship', 'Digital Marketing with AI'],
       actions: [
         { to: '/agentic-ai', label: 'Agentic AI', icon: Bot },
         { to: '/practice', label: 'All skill programmes', icon: Sparkles },
       ],
-      tint: 'from-[#1e1b4b] via-[#3b1f8a] to-[#0e7490]',
+      tint: 'from-[#064e2b] via-[#0b1220] to-[#7c2d12]',
       photo: PHOTO.ai,
-      photoPos: '60% 30%',
+      photoPos: 'center center',
+      softFade: true,
       watermark: Bot,
     },
     {
@@ -235,7 +242,7 @@ function SlideCard({ s, label }: { s: Slide; label: string }) {
       {s.photo && (
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] lg:block">
           <img src={s.photo} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: s.photoPos ?? 'center 25%' }} />
-          <span className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
+          <span className={`absolute inset-0 bg-gradient-to-r ${s.softFade ? 'from-black/30 via-transparent' : 'from-black/70 via-black/20'} to-transparent`} />
         </div>
       )}
       {!s.photo && <Watermark aria-hidden size={200} strokeWidth={1.1} className="pointer-events-none absolute -bottom-12 -right-6 text-white/[0.12]" />}
