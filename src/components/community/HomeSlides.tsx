@@ -41,9 +41,9 @@ interface Slide {
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`
 const PHOTO = {
   india: unsplash('photo-1514369118554-e20d93546b30'),
-  // A student with a backpack (unsplash.com/photos/9R0i13eGT0k, by Fotos, like the
-  // nurse) cut out in front of the flags of the five partner countries, made once
-  // and kept in public/home.
+  // An Indian woman in a business suit (unsplash.com/photos/WNuYDylj104, by Fotos,
+  // like the nurse) cut out in front of the flags of the five partner countries,
+  // made once and kept in public/home (Paul, 21 Dec 2026).
   abroad: '/home/study-abroad-flags.webp',
   ai: unsplash('photo-1654262609484-76d1a8f3b016'),
   doctor: unsplash('photo-1637059824899-a441006a6875'),
