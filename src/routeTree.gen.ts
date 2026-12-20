@@ -25,6 +25,7 @@ import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as FoundationAssessmentRouteImport } from './routes/foundation-assessment'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as EntrepreneurshipRouteImport } from './routes/entrepreneurship'
 import { Route as DigitalMarketingRouteImport } from './routes/digital-marketing'
 import { Route as DataAnalyticsRouteImport } from './routes/data-analytics'
@@ -176,6 +177,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrepreneurshipRoute = EntrepreneurshipRouteImport.update({
@@ -564,6 +570,7 @@ export interface FileRoutesByFullPath {
   '/data-analytics': typeof DataAnalyticsRoute
   '/digital-marketing': typeof DigitalMarketingRoute
   '/entrepreneurship': typeof EntrepreneurshipRoute
+  '/explore': typeof ExploreRoute
   '/feedback': typeof FeedbackRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/foundation-assessment': typeof FoundationAssessmentRoute
@@ -653,6 +660,7 @@ export interface FileRoutesByTo {
   '/data-analytics': typeof DataAnalyticsRoute
   '/digital-marketing': typeof DigitalMarketingRoute
   '/entrepreneurship': typeof EntrepreneurshipRoute
+  '/explore': typeof ExploreRoute
   '/feedback': typeof FeedbackRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/foundation-assessment': typeof FoundationAssessmentRoute
@@ -743,6 +751,7 @@ export interface FileRoutesById {
   '/data-analytics': typeof DataAnalyticsRoute
   '/digital-marketing': typeof DigitalMarketingRoute
   '/entrepreneurship': typeof EntrepreneurshipRoute
+  '/explore': typeof ExploreRoute
   '/feedback': typeof FeedbackRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/foundation-assessment': typeof FoundationAssessmentRoute
@@ -835,6 +844,7 @@ export interface FileRouteTypes {
     | '/data-analytics'
     | '/digital-marketing'
     | '/entrepreneurship'
+    | '/explore'
     | '/feedback'
     | '/forgot-password'
     | '/foundation-assessment'
@@ -924,6 +934,7 @@ export interface FileRouteTypes {
     | '/data-analytics'
     | '/digital-marketing'
     | '/entrepreneurship'
+    | '/explore'
     | '/feedback'
     | '/forgot-password'
     | '/foundation-assessment'
@@ -1013,6 +1024,7 @@ export interface FileRouteTypes {
     | '/data-analytics'
     | '/digital-marketing'
     | '/entrepreneurship'
+    | '/explore'
     | '/feedback'
     | '/forgot-password'
     | '/foundation-assessment'
@@ -1104,6 +1116,7 @@ export interface RootRouteChildren {
   DataAnalyticsRoute: typeof DataAnalyticsRoute
   DigitalMarketingRoute: typeof DigitalMarketingRoute
   EntrepreneurshipRoute: typeof EntrepreneurshipRoute
+  ExploreRoute: typeof ExploreRoute
   FeedbackRoute: typeof FeedbackRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   FoundationAssessmentRoute: typeof FoundationAssessmentRoute
@@ -1251,6 +1264,13 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrepreneurship': {
@@ -1875,6 +1895,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataAnalyticsRoute: DataAnalyticsRoute,
   DigitalMarketingRoute: DigitalMarketingRoute,
   EntrepreneurshipRoute: EntrepreneurshipRoute,
+  ExploreRoute: ExploreRoute,
   FeedbackRoute: FeedbackRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   FoundationAssessmentRoute: FoundationAssessmentRoute,
