@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowLeft, Flame, Globe2, Plane, Sparkles, Stethoscope } from 'lucide-react'
+import { Flame, Globe2, Plane, Sparkles, Stethoscope } from 'lucide-react'
 import { glimpseOrOnboarded } from '@/lib/guards'
 import { Glimpse } from '@/components/landing/Glimpse'
 import { STUDY_ABROAD_GLIMPSE } from '@/content/glimpses'
@@ -10,13 +10,18 @@ import { GuestSections } from '@/components/studyAbroad/GuestSections'
 import { AppShell } from '@/components/app/AppShell'
 import { GlobalHero } from '@/components/studyAbroad/Global'
 import { CountryCard, CourseRow, filterCourses, MbbsCompare, RateNote } from '@/components/studyAbroad/Catalogue'
-import { Flag } from '@/components/studyAbroad/Cards'
+import { CourseCards, SubjectBanner, SubjectInfo } from '@/components/studyAbroad/SubjectPage'
 import { CourseFinder, HowItWorks, matchesQuery, SubjectTiles, TopPicks } from '@/components/studyAbroad/Trending'
 import { Alert, EmptyState, Skeleton } from '@/components/ui'
 
 // The programmes are behind sign-in; a visitor sees a glimpse of them first
 // (Paul, 27 Oct 2026).
 export const Route = createFileRoute('/study-abroad/')({
+  // The subject is in the address, so Back from a course returns to it and it can be shared.
+  validateSearch: (s: Record<string, unknown>): { subject?: string } => {
+    const id = COURSE_FILTERS.find((f) => f.id === s.subject)?.id
+    return id ? { subject: id } : {}
+  },
   beforeLoad: (ctx) => glimpseOrOnboarded(ctx),
   component: StudyAbroadRoute,
 })
@@ -82,15 +87,16 @@ function GuestLoading() {
  * Study abroad (Paul, 16 Dec 2026: "show top trending programmes such as
  * Nursing, Medicine, Cyber security and Countries. dont forget to include
  * albania"): the world hero, trending subjects, a course to start with in
- * each, every country, MBBS compared, and how applying works. A subject or a
- * search lists every matching course, country by country, instead.
+ * each, every country, MBBS compared, and how applying works. A subject has
+ * its own page here instead (SubjectPage.tsx), and a search lists every
+ * matching course.
  */
 function StudyAbroadPage() {
   const [cat, setCat] = useState<StudyCatalogue | null | undefined>(undefined)
   const [error, setError] = useState<string>()
-  const [filter, setFilter] = useState('all')
+  const { subject: filter = 'all' } = Route.useSearch()
+  const navigate = Route.useNavigate()
   const [query, setQuery] = useState('')
-  const finder = useRef<HTMLDivElement>(null)
   useEffect(() => {
     fetchStudyCatalogue().then(setCat, (e) => setError(errorMessage(e)))
   }, [])
@@ -104,20 +110,21 @@ function StudyAbroadPage() {
   const shown = filterCourses(all, filter).filter((p) => matchesQuery(p, query))
   const subject = COURSE_FILTERS.find((f) => f.id === filter)
 
-  // A subject tile lists its courses and brings the list into view.
+  // A subject opens its own page, from the top.
   const pick = (id: string) => {
-    setFilter(id)
     setQuery('')
-    requestAnimationFrame(() => finder.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-  }
-  const reset = () => {
-    setFilter('all')
-    setQuery('')
+    void navigate({ search: id === 'all' ? {} : { subject: id } })
+    window.scrollTo({ top: 0 })
   }
 
   return (
     <AppShell wide>
-      {cat !== undefined && <GlobalHero rows={all} />}
+      {cat !== undefined &&
+        (subject && all.length > 0 ? (
+          <SubjectBanner subject={subject} rows={filterCourses(all, filter)} rate={rate} onBack={() => pick('all')} />
+        ) : (
+          <GlobalHero rows={all} />
+        ))}
 
       {error && (
         <Alert tone="danger" title="Couldn’t load the programmes">
@@ -159,54 +166,33 @@ function StudyAbroadPage() {
             </>
           )}
 
-          <div ref={finder} className="scroll-mt-24">
+          <div>
             {!listing && (
               <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-ink-900">
                 <Stethoscope size={20} className="text-brand-600" /> Find your course
               </h2>
             )}
-            {listing && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="font-display text-2xl font-semibold text-ink-900">{subject ? subject.label : 'Search results'}</h2>
-                  <p className="text-sm text-ink-600">
-                    {shown.length} {shown.length === 1 ? 'course' : 'courses'}
-                    {subject ? ` · ${subject.blurb}` : ''}
-                  </p>
-                </div>
-                <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-50">
-                  <ArrowLeft size={15} /> All of Study abroad
-                </button>
-              </div>
-            )}
-            <CourseFinder programmes={all} filter={filter} onFilter={setFilter} query={query} onQuery={setQuery} />
+            {listing && !subject && <h2 className="mb-3 font-display text-2xl font-semibold text-ink-900">Search results</h2>}
+            <CourseFinder programmes={all} filter={filter} onFilter={pick} query={query} onQuery={setQuery} />
           </div>
 
           {listing ? (
-            shown.length === 0 ? (
-              <EmptyState icon={Plane} title="No courses match" description="Try another subject or a shorter search." />
-            ) : (
-              // Every matching course, country by country.
-              <div className="space-y-8">
-                {[...new Set(shown.map((p) => p.country))].sort((a, b) => a.localeCompare(b)).map((country) => {
-                  const rows = shown.filter((p) => p.country === country)
-                  return (
-                    <section key={country}>
-                      <h3 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-ink-900">
-                        <Flag code={rows[0].country_code} className="h-5 w-7" /> {country}
-                      </h3>
-                      <ul className="space-y-3">
-                        {rows.map((p) => (
-                          <li key={p.slug}>
-                            <CourseRow p={p} rate={rate} showUniversity />
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  )
-                })}
-              </div>
-            )
+            <div className="space-y-8">
+              {shown.length === 0 ? (
+                <EmptyState icon={Plane} title="No courses match" description="Try another subject or a shorter search." />
+              ) : (
+                <CourseCards key={filter} rows={shown} rate={rate} />
+              )}
+              {subject && (
+                <>
+                  {filter === 'mbbs' && <MbbsCompare programmes={shown} universities={cat.universities} rate={rate} />}
+                  <SubjectInfo subject={subject} rows={filterCourses(all, filter)} />
+                  <Section title="How applying works" sub="Apply here, and a mentor guides you all the way.">
+                    <HowItWorks />
+                  </Section>
+                </>
+              )}
+            </div>
           ) : (
             <>
               {orphans.length > 0 && (

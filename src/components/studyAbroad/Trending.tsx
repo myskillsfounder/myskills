@@ -35,7 +35,7 @@ const SUBJECT_LOOK: Record<string, { icon: LucideIcon; tint: string }> = {
   'architecture-design': { icon: Ruler, tint: 'from-[#5c0f12] to-[#1f1f1f]' },
   masters: { icon: GraduationCap, tint: 'from-[#0b2a4a] to-[#0f4c5c]' },
 }
-const lookOf = (id: string) => SUBJECT_LOOK[id] ?? { icon: GraduationCap, tint: 'from-[#0b2a4a] to-[#0f4c5c]' }
+export const lookOf = (id: string) => SUBJECT_LOOK[id] ?? { icon: GraduationCap, tint: 'from-[#0b2a4a] to-[#0f4c5c]' }
 
 const countryCodes = (rows: CourseLike[]) => [...new Set(rows.map((p) => p.country_code).filter((c): c is string => !!c))]
 const lowestYear = (rows: CourseLike[]) => {
