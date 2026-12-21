@@ -41,8 +41,8 @@ interface Slide {
  * under the Unsplash License, made once and kept in public/home.
  */
 const PHOTO = {
-  // Friends with backpacks taking a selfie on the way to college (Unsplash, photo-1779903597416;
-  // Paul's pick, 21 Dec 2026), kept in public/home.
+  // A smiling student with her books and backpack in class, classmates at their desks
+  // (unsplash.com/photos/iQPr1XkF5F0; Paul's pick, 21 Dec 2026), kept in public/home.
   india: '/home/study-india.webp',
   // An Indian student in a blazer (unsplash.com/photos/mKUmiAzBK54, by Vishwanath
   // Negi) cut out and standing on the square in front of a classic university
@@ -92,7 +92,7 @@ function slides(data: StudyGlimpse | null): Slide[] {
       actions: [{ to: '/study-in-india', label: 'Explore colleges', icon: Landmark }],
       tint: 'from-[#5a2a0b] via-[#9a3412] to-[#0f5c3a]',
       photo: PHOTO.india,
-      photoPos: '70% 35%',
+      photoPos: '55% 20%',
       softFade: true,
       watermark: Landmark,
     },
