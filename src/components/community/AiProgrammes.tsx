@@ -14,10 +14,18 @@ const AI_ORDER: Course['id'][] = ['agentic-ai', 'data-analytics', 'entrepreneurs
 
 /** Not built yet: named so students see what is coming. */
 const COMING = [
-  { title: 'Deep Tech', body: 'How AI chips, robotics, quantum and biotech work, and the problems they are solving.', icon: Atom, bg: 'linear-gradient(135deg, #0f172a, #0e7490)' },
-  { title: 'Robotics', body: 'Sensors, motors and code: how machines see, decide and move.', icon: Bot, bg: 'linear-gradient(135deg, #1e1b4b, #4338ca)' },
-  { title: 'AI Engineering', body: 'Build apps on top of AI models: prompts, tools, data and testing.', icon: Cpu, bg: 'linear-gradient(135deg, #3b0764, #9d174d)' },
+  { title: 'Deep Tech', body: 'How AI chips, robotics, quantum and biotech work, and the problems they are solving.', icon: Atom, photo: '/home/ai/deep-tech.webp' },
+  { title: 'Robotics', body: 'Sensors, motors and code: how machines see, decide and move.', icon: Bot, photo: '/home/ai/robotics.webp' },
+  { title: 'AI Engineering', body: 'Build apps on top of AI models: prompts, tools, data and testing.', icon: Cpu, photo: '/home/ai/ai-engineering.webp' },
 ]
+
+/** A real photo per open programme (Paul, 21 Dec 2026: AI chips and data centres as the look). */
+const PHOTO: Partial<Record<Course['id'], string>> = {
+  'agentic-ai': '/home/ai/agentic-ai.webp',
+  'data-analytics': '/home/ai/data-analytics.webp',
+  entrepreneurship: '/home/ai/entrepreneurship.webp',
+  'digital-marketing': '/home/ai/digital-marketing.webp',
+}
 
 /** guest: a visitor on the website's home: light headings on its dark page, and the public course list instead of the Workbook. */
 export function AiProgrammes({ guest = false }: { guest?: boolean }) {
@@ -53,35 +61,47 @@ export function AiProgrammes({ guest = false }: { guest?: boolean }) {
           <Link
             key={c.id}
             to={c.page ?? all}
-            className={`theme-light group relative flex min-h-[12rem] flex-col overflow-hidden rounded-2xl bg-gradient-to-br p-5 text-white shadow-e1 transition-all hover:-translate-y-1 hover:shadow-e2 ${c.tile}`}
+            className="theme-light group relative flex min-h-[20rem] flex-col overflow-hidden rounded-2xl bg-[#0b0a14] text-white shadow-e1 ring-1 ring-white/10 transition-all hover:-translate-y-1 hover:shadow-e2"
           >
-            <c.icon aria-hidden size={110} strokeWidth={1.2} className="pointer-events-none absolute -bottom-5 -right-4 text-white/15" />
-            <span className="relative flex items-center justify-between gap-2">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/25">
-                <c.icon size={20} />
+            {/* The photo on top, clear like the reference images; the words below it on the dark card. */}
+            <span className="relative block h-36 overflow-hidden sm:h-40">
+              {PHOTO[c.id] && (
+                <img src={PHOTO[c.id]} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              )}
+              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a14] via-transparent to-transparent" />
+              <span aria-hidden className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${c.tile}`} />
+              <span className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3">
+                <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br shadow-e1 ring-1 ring-white/30 ${c.tile}`}>
+                  <c.icon size={20} />
+                </span>
+                {c.id === 'agentic-ai' && <span style={{ background: '#ffffff', color: '#312e81' }} className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">New</span>}
               </span>
-              {c.id === 'agentic-ai' && <span style={{ background: '#ffffff', color: '#312e81' }} className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">New</span>}
             </span>
-            <span className="relative mt-auto pt-4">
+            <span className="relative flex flex-1 flex-col p-5 pt-3">
               <span className="block font-display text-lg font-semibold leading-tight">{c.title}</span>
               <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-white/85">{c.tagline}</span>
-              <span className="mt-2 block text-[11px] font-medium text-white/75">{c.facts.join(' · ')}</span>
+              <span className="mt-2 block text-[11px] font-medium text-white/70">{c.facts.join(' · ')}</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[13px] font-semibold text-white">
+                See the programme
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              </span>
             </span>
           </Link>
         ))}
       </div>
 
-      <p className="mb-3 mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500">Coming soon · the future of tech</p>
+      <p className={`mb-3 mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] ${guest ? 'text-white/60' : 'text-ink-500'}`}>Coming soon · the future of tech</p>
       <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
         {COMING.map((f) => (
-          <div key={f.title} style={{ backgroundImage: f.bg }} className="theme-light relative flex min-h-[8.5rem] flex-col overflow-hidden rounded-2xl p-5 text-white shadow-e1">
-            <f.icon aria-hidden size={90} strokeWidth={1.2} className="pointer-events-none absolute -bottom-4 -right-3 text-white/10" />
+          <div key={f.title} className="theme-light relative flex min-h-[10rem] flex-col overflow-hidden rounded-2xl bg-[#0b0a14] p-5 text-white shadow-e1 ring-1 ring-white/10">
+            <img src={f.photo} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07060d] via-[#07060d]/60 to-transparent" />
             <span className="relative flex items-center gap-2">
               <f.icon size={18} className="text-cyan-200" />
               <span className="font-display text-base font-semibold">{f.title}</span>
-              <span className="ml-auto rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ring-white/20">Coming soon</span>
+              <span className="ml-auto rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ring-white/20 backdrop-blur-sm">Coming soon</span>
             </span>
-            <span className="relative mt-2 text-[13px] leading-snug text-white/80">{f.body}</span>
+            <span className="relative mt-auto pt-6 text-[13px] leading-snug text-white/85">{f.body}</span>
           </div>
         ))}
       </div>
