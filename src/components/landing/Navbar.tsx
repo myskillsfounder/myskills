@@ -6,12 +6,12 @@ import { useAuthUser } from '@/lib/useAuth'
 /*
  * The site's navbar, as in Paul's platform picture (27 Oct 2026): the
  * wordmark with "The Student Development Platform", the platform's parts
- * (Skills, Study in India, Study Abroad, Internships, Mentors, Community), Log
- * in and Get Started. Skills, Study Abroad and Community are open to visitors;
+ * (Learn Skills, Study Abroad, Internships, Mentors, and Community for students),
+ * Log in and Get Started. Learn Skills and Study Abroad are open to visitors;
  * Mentors and Internships are inside the platform, so a visitor gets a glimpse
  * of each first (components/landing/Glimpse.tsx) and a student goes straight in.
  */
-type To = '/' | '/courses' | '/study-in-india' | '/community' | '/community/mentors' | '/community/internships' | '/study-abroad' | '/mentors' | '/internships'
+type To = '/' | '/courses' | '/community' | '/community/mentors' | '/community/internships' | '/study-abroad' | '/mentors' | '/internships'
 interface NavLink {
   label: string
   /** Where it goes: the same for everyone, or a visitor's way in via sign-in. */
@@ -19,20 +19,21 @@ interface NavLink {
   search?: Record<string, unknown>
   visitor?: { to: To; search?: Record<string, unknown>; label?: string }
   exact?: boolean
+  /** Shown only to a signed-in student. */
+  studentsOnly?: boolean
 }
 
 const navLinks: NavLink[] = [
   { label: 'Home', to: '/', exact: true },
   // Skills first, then where to study, then internships and mentors (Paul, 21 Dec 2026).
-  { label: 'Skills', to: '/courses' },
-  // Behind sign-in: a visitor is asked to log in first.
-  { label: 'Study in India', to: '/study-in-india' },
+  // No Study in India until it has more programmes (Paul, 21 Dec 2026).
+  { label: 'Learn Skills', to: '/courses' },
   { label: 'Study Abroad', to: '/study-abroad' },
   { label: 'Internships', to: '/community/internships', visitor: { to: '/internships' } },
   { label: 'Mentors', to: '/community/mentors', visitor: { to: '/mentors' } },
-  // A visitor's /community is the partner page (Paul, 18 Nov 2026: "rename
-  // community as partner with us"); a student's is their marketplace.
-  { label: 'Community', to: '/community', exact: true, visitor: { to: '/community', search: { partners: true }, label: 'Partner With Us' } },
+  // A student's marketplace. Visitors no longer see Partner With Us in the
+  // menu (Paul, 21 Dec 2026).
+  { label: 'Community', to: '/community', exact: true, studentsOnly: true },
 ]
 
 /** What a link says: a visitor may see other words. */
@@ -49,8 +50,8 @@ const THEMES = {
     link: 'relative py-1 text-sm font-medium text-ink-500 transition-colors hover:text-ink-900',
     active: 'text-ink-900 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand-600',
     logIn: 'press inline-flex h-10 items-center rounded-xl border border-ink-200 px-4 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50',
-    toggle: 'flex items-center justify-center rounded-md p-2 text-ink-700 xl:hidden',
-    mobile: 'border-t border-ink-100 px-4 pb-4 xl:hidden',
+    toggle: 'flex items-center justify-center rounded-md p-2 text-ink-700 lg:hidden',
+    mobile: 'border-t border-ink-100 px-4 pb-4 lg:hidden',
     mlink: 'rounded-md px-2 py-2.5 text-sm font-medium text-ink-700 hover:bg-ink-50',
     mLogIn: 'w-full press inline-flex h-11 items-center justify-center rounded-xl border border-ink-300 px-4 text-center text-sm font-semibold text-ink-900',
   },
@@ -62,8 +63,8 @@ const THEMES = {
     link: 'relative py-1 text-sm font-medium text-white/65 transition-colors hover:text-white',
     active: 'text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand-300',
     logIn: 'press inline-flex h-10 items-center rounded-xl border border-white/25 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10',
-    toggle: 'flex items-center justify-center rounded-md p-2 text-white/80 xl:hidden',
-    mobile: 'border-t border-white/10 px-4 pb-4 xl:hidden',
+    toggle: 'flex items-center justify-center rounded-md p-2 text-white/80 lg:hidden',
+    mobile: 'border-t border-white/10 px-4 pb-4 lg:hidden',
     mlink: 'rounded-md px-2 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10',
     mLogIn: 'w-full press inline-flex h-11 items-center justify-center rounded-xl border border-white/25 px-4 text-center text-sm font-semibold text-white',
   },
@@ -76,6 +77,7 @@ export function Navbar({ dark = false }: { dark?: boolean } = {}) {
   const t = THEMES[dark ? 'dark' : 'light']
   const [open, setOpen] = useState(false)
   const { user, loading } = useAuthUser()
+  const links = navLinks.filter((l) => !l.studentsOnly || !!user)
   const target = (l: NavLink) => (!user && l.visitor ? l.visitor : { to: l.to, search: l.search })
 
   return (
@@ -90,8 +92,8 @@ export function Navbar({ dark = false }: { dark?: boolean } = {}) {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-7 whitespace-nowrap xl:flex">
-          {navLinks.map((link) => {
+        <nav className="hidden items-center gap-7 whitespace-nowrap lg:flex">
+          {links.map((link) => {
             const to = target(link)
             return (
               <Link
@@ -108,7 +110,7 @@ export function Navbar({ dark = false }: { dark?: boolean } = {}) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 whitespace-nowrap xl:flex">
+        <div className="hidden items-center gap-3 whitespace-nowrap lg:flex">
           {/* Wait for the session check to avoid a Log in -> profile flash */}
           {!loading &&
             (user ? (
@@ -138,7 +140,7 @@ export function Navbar({ dark = false }: { dark?: boolean } = {}) {
       {open && (
         <div className={t.mobile}>
           <nav className="flex flex-col gap-1 pt-2">
-            {navLinks.map((link) => {
+            {links.map((link) => {
               const to = target(link)
               return (
                 <Link key={link.label} to={to.to} search={to.search as never} onClick={() => setOpen(false)} className={t.mlink}>
