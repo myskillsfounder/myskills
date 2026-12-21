@@ -5,7 +5,7 @@
  *
  *   goal      the goal they picked at sign-up (find a job, start a business...)
  *   skills    their profile: skills, job titles, field of study, headline
- *   practice  the Digital Marketing tracks they practise, and the programmes started
+ *   practice  the AI Marketing tracks they practise, and the programmes started
  *   gap       the weakest area on their skill radar
  *
  * Mentors not taking students are left out; ties keep the team's order.
@@ -92,7 +92,7 @@ export function suggestMentors({
       const words = weakestArea === 'Marketing' ? MARKETING : CAREER
       if (hasAny(text, words)) reasons.push({ score: 2, reason: `Can help with ${weakestArea.toLowerCase()}, your area to grow` })
     }
-    if (dmStarted && hasAny(text, MARKETING)) reasons.push({ score: 1, reason: 'For your Digital Marketing practice' })
+    if (dmStarted && hasAny(text, MARKETING)) reasons.push({ score: 1, reason: 'For your AI Marketing practice' })
     if (crStarted && hasAny(text, CAREER)) reasons.push({ score: 1, reason: 'For your Global Leadership modules' })
 
     const score = reasons.reduce((n, r) => n + r.score, 0)

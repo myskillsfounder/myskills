@@ -281,7 +281,7 @@ export function HomeBody({
 
   const hasRoles = roles.length > 0
   const accepting = mentors.filter((m) => m.accepting !== false)
-  // Paul leads the Digital Marketing mentors; otherwise a different mentor each day.
+  // Paul leads the AI Marketing mentors; otherwise a different mentor each day.
   const day = Math.floor(Date.now() / 86400000)
   const top = mentors.find(isTopMentor) ?? null
   const spotlight = top ?? (accepting.length ? accepting[day % accepting.length] : null)

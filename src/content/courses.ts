@@ -2,7 +2,7 @@ import { BarChart3, Bot, Globe2, Megaphone, Rocket, type LucideIcon } from 'luci
 
 /**
  * The courses on the standard website (routes/courses.tsx), in one place.
- * Digital Marketing and Global Leadership are built into the app; the others
+ * AI Marketing and Global Leadership are built into the app; the others
  * run on the course engine, and their words here are taken from their
  * programme files in docs/programmes/ (keep them in step when those change).
  */
@@ -28,14 +28,14 @@ export interface Course {
 export const COURSES: Course[] = [
   {
     id: 'digital-marketing',
-    title: 'Digital Marketing',
-    tagline: 'SEO, Google and Meta ads, content and analytics, practised on real business scenarios with an AI coach.',
+    title: 'AI Marketing',
+    tagline: 'Marketing for the AI era: SEO, Google and Meta ads, content, analytics and marketing automations that do the repeated work for you, practised on real business scenarios with an AI coach.',
     kind: 'professional',
     status: 'open',
     page: '/digital-marketing',
     test: '/aptitude-assessment',
     facts: ['8 skill tracks', 'Beginner to advanced', 'Free to start'],
-    skills: ['SEO', 'Google Ads', 'Meta Ads', 'Analytics'],
+    skills: ['SEO & AEO', 'Google & Meta Ads', 'Analytics', 'Marketing automation'],
     earn: ['Foundation certificate', 'Mentor-graded project', 'Professional points'],
     icon: Megaphone,
     tile: 'from-brand-400 to-brand-700',
@@ -209,17 +209,18 @@ export const AGENTIC_AI: EngineCourseContent = {
   projectTime: 'About 2–3 weeks',
 }
 
-/** Digital Marketing's own page (routes/digital-marketing.tsx), from
+/** AI Marketing's own page (routes/digital-marketing.tsx), from
  *  docs/programmes/Digital marketing/digital-marketing.json and the skill
  *  tracks in lib/skillTracks.ts. */
 export const DIGITAL_MARKETING: EngineCourseContent = {
   summary:
-    'Eight skill tracks of real business scenarios, from marketing fundamentals to analytics and AI, practised with an AI coach. Then the Foundation assessment and a project with a mentor.',
-  audience: 'Students and graduates in India who want to work in digital marketing, or to market their own work well. No experience needed.',
+    'Eight skill tracks of real business scenarios, from marketing fundamentals to analytics, marketing automation and AI tools, practised with an AI coach. Then the Foundation assessment and a project with a mentor.',
+  audience: 'Students and graduates in India who want to work in marketing in the AI era, or to market their own work well. No experience needed.',
   outcomes: [
     'Make the marketing decisions a real business faces, and explain why',
     'Plan, run and measure campaigns on Google and Meta',
     'Get found in search and AI answers with SEO and AEO',
+    'Set up marketing automations that send replies, tag leads and remind your team on their own',
     'Use content, analytics and AI tools the way employers expect',
     'Earn the Foundation certificate and a mentor-graded project',
   ],

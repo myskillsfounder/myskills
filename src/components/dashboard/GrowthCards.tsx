@@ -11,9 +11,9 @@ import { rememberProgramme } from '@/lib/practiceProgramme'
 import { COURSE_LOOK } from '@/components/dashboard/KeyMeasures'
 import { useEntered } from '@/components/dashboard/ReadinessScoreCard'
 
-/** A programme's part of the score, in its colour: violet for Digital Marketing, green for Global Leadership. */
+/** A programme's part of the score, in its colour: violet for AI Marketing, green for Global Leadership. */
 const LOOK = {
-  1: { label: 'Professional', name: 'Digital Marketing', text: 'text-brand-700', track: 'bg-brand-100', bar: 'bg-gradient-to-r from-brand-400 to-brand-700' },
+  1: { label: 'Professional', name: 'AI Marketing', text: 'text-brand-700', track: 'bg-brand-100', bar: 'bg-gradient-to-r from-brand-400 to-brand-700' },
   2: { label: 'Personal', name: 'Global Leadership', text: 'text-emerald-700', track: 'bg-emerald-100', bar: 'bg-gradient-to-r from-emerald-400 to-teal-600' },
 } as const
 
@@ -37,7 +37,7 @@ function ScoreBreakdownDialog({ programme, readiness, onClose }: { programme: 1 
   const Icon = course.icon
   const part = programme === 1 ? readiness.professional : readiness.personal
   const closeRef = useRef<HTMLButtonElement>(null)
-  // This programme's steps, in journey order: the Foundation assessment is Digital Marketing's.
+  // This programme's steps, in journey order: the Foundation assessment is AI Marketing's.
   const steps: NextAction[] = readiness.nextActions.filter((a) => (a.programme ?? 1) === programme)
   const several = programme === 1 && (part.programmes?.length ?? 0) > 1
 
@@ -418,7 +418,7 @@ export function buildInsights({
       tone: 'warn',
       icon: AlertTriangle,
       title: `${held} ${held === 1 ? 'point' : 'points'} waiting`,
-      body: `Pass your ${heldIn === 2 ? 'Global Leadership' : 'Digital Marketing'} project to release them.`,
+      body: `Pass your ${heldIn === 2 ? 'Global Leadership' : 'AI Marketing'} project to release them.`,
       to: '/practice',
       programme: heldIn,
     })
@@ -439,7 +439,7 @@ export function buildInsights({
       title: `${weakest.label} needs attention`,
       body:
         weakest.key === 'marketing'
-          ? 'Your lowest area on the radar: practise a Digital Marketing track.'
+          ? 'Your lowest area on the radar: practise a AI Marketing track.'
           : `Your lowest area on the radar: start a ${weakest.label.toLowerCase()} module.`,
       to: '/practice',
       programme: weakest.key === 'marketing' ? 1 : 2,

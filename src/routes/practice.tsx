@@ -65,7 +65,7 @@ export const Route = createFileRoute('/practice')({
 })
 
 /**
- * Digital Marketing opens on its modules for now (Paul, 18 Nov 2026: "remove all of
+ * AI Marketing opens on its modules for now (Paul, 18 Nov 2026: "remove all of
  * this and start with module"). Set to true to bring back the score card, What's next
  * and the More row (with Foundation, live training, the project and practice modes).
  * Until then those are not linked from Practice.
@@ -187,9 +187,9 @@ function PracticePage() {
   const [practiceError, setPracticeError] = useState<string>()
   const [selected, setSelected] = useState<string | null>(null)
   const [mode, setMode] = useState<PracticeMode | null>(null)
-  // The Digital Marketing topic page that is open, by skill-track slug.
+  // The AI Marketing topic page that is open, by skill-track slug.
   const [topic, setTopic] = useState<string | null>(null)
-  // Digital Marketing opens on two cards; everything else in the programme is under 'More'.
+  // AI Marketing opens on two cards; everything else in the programme is under 'More'.
   const [more, setMore] = useState(false)
   const topicProgress = useTopicProgress(user?.id ?? 'guest')
   // Braces matter: window.scrollTo returns a Promise in current Chrome, and an effect
@@ -233,7 +233,7 @@ function PracticePage() {
   // last stage of either programme.
   const internshipDone = useInternshipDone()
   const practisedTracks = skillTracks.filter((t) => practice[t.slug])
-  // Digital Marketing shows its progress once there is any of it, aptitude or not.
+  // AI Marketing shows its progress once there is any of it, aptitude or not.
   const dmOpen = dmUnlocked || practisedTracks.length > 0 || dmSessions.length > 0 || Boolean(workbook?.includes('digital-marketing'))
   const practiceAvg = practisedTracks.length
     ? Math.round(practisedTracks.reduce((sum, t) => sum + practice[t.slug].percent, 0) / practisedTracks.length)
@@ -428,7 +428,7 @@ function PracticePage() {
                       Study rooms has its own tab (4 Nov 2026). */}
                   <PracticeHighlights
                     mentors={[
-                      { match: dmMatch.match, programme: 1, label: 'Digital Marketing' },
+                      { match: dmMatch.match, programme: 1, label: 'AI Marketing' },
                       { match: crMatch.match, programme: 2, label: 'Global Leadership' },
                     ]}
                     onOpenProgramme={setProgramme}
@@ -469,7 +469,7 @@ function PracticePage() {
                 />
               )}
 
-              {/* Digital Marketing opens on two cards: the score and what's next
+              {/* AI Marketing opens on two cards: the score and what's next
                   (Paul, 18 Nov 2026). The aptitude test stays first only while it is
                   still to be taken. Everything else is under More. */}
               {programme === 1 && dmOpen && topic === null && !more && (
@@ -529,7 +529,7 @@ function PracticePage() {
                 </>
               )}
 
-              {/* Global Leadership opens on its modules, like Digital Marketing (Paul, 18 Nov
+              {/* Global Leadership opens on its modules, like AI Marketing (Paul, 18 Nov
                   2026: every workbook the new way). The aptitude banner stays first only until
                   the test is taken. The score card, Next up, the programme stages with the
                   mentor project, and live sessions come back with SHOW_OVERVIEW. */}

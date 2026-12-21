@@ -1,6 +1,6 @@
 /**
  * The Foundation assessment — today's knowledge test (the old "initial
- * assessment"), now the SECOND step of the Digital Marketing programme. It
+ * assessment"), now the SECOND step of the AI Marketing programme. It
  * only unlocks once a learner has worked through the Beginner vocabulary.
  *
  * Vocabulary progress is kept with the account (lib/vocabularyProgress.ts),

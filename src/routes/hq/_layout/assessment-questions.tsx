@@ -324,14 +324,14 @@ function InitialAssessmentView({ onBack }: { onBack: () => void }) {
         subtitle="The one-time Foundation assessment, shown here for reference."
       />
 
-      {/* The Foundation assessment is Digital Marketing's `final` in the course
+      {/* The Foundation assessment is AI Marketing's `final` in the course
           engine now; publishing there updates these rows, so editing them
           here as well would be overwritten. */}
       <Alert tone="info" title="Edit these in the Course engine">
         <p>
           Change the Foundation assessment’s questions, options and answers in{' '}
           <Link to="/hq/programmes/$slug" params={{ slug: 'digital-marketing' }} className="font-semibold underline">
-            Course engine → Digital Marketing
+            Course engine → AI Marketing
           </Link>{' '}
           (Foundation assessment tab), then publish.
         </p>

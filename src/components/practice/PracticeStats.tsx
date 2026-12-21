@@ -20,7 +20,7 @@ const R = 34
 const C = 2 * Math.PI * R
 
 /**
- * The Digital Marketing half of /practice, built the same way as the Global
+ * The AI Marketing half of /practice, built the same way as the Global
  * Leadership card beside it (CareerReadinessOverview): the ring is how far
  * through the programme you are, the headline is the Professional Development
  * points the programme has earned you, and one bead per track shows coverage.
@@ -53,7 +53,7 @@ export function PracticeStats({
   project: ProjectStanding
   /** Foundation assessment percent, or null if not taken. */
   foundationPercent: number | null
-  /** Digital Marketing live training sessions, confirmed by whoever ran them. */
+  /** AI Marketing live training sessions, confirmed by whoever ran them. */
   liveSessions: number
 }) {
   const rows = skillTracks.map((t) => ({ slug: t.slug, name: t.name, result: practice[t.slug] }))

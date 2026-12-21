@@ -35,7 +35,7 @@ import { PracticeRound } from './PracticeRound'
 import { STATE_META, trackState } from './practiceStatus'
 
 /**
- * One Digital Marketing topic as a lesson you move through one step at a time
+ * One AI Marketing topic as a lesson you move through one step at a time
  * (Paul, 18 Nov 2026: a better learning experience, colour and UI). A dark
  * header with the progress and a step track, then one step on screen: Read,
  * Check-in, Terms, Task, Practise. Each step has its own colour, and Continue
@@ -187,8 +187,8 @@ function TopicList({
   bare?: boolean
 }) {
   return (
-    <nav aria-label="Digital Marketing modules" className={bare ? '' : 'rounded-2xl border border-ink-200 bg-white p-3 shadow-e1'}>
-      <p className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500">Digital Marketing</p>
+    <nav aria-label="AI Marketing modules" className={bare ? '' : 'rounded-2xl border border-ink-200 bg-white p-3 shadow-e1'}>
+      <p className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500">AI Marketing</p>
       <ul className="space-y-0.5">
         {TOPIC_CHAPTERS.map((c, i) => {
           const steps = topicSteps(c.slug, getLocal(c.slug), learnedIds, practice)

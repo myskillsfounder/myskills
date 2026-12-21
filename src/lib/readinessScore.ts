@@ -14,11 +14,11 @@
  *                      Live sessions are on the record, not scored.
  *         project  15  the mentor's rubric total, 0-20, counted as 0-15
  *   40  Professional development — the professional programmes (method v8):
- *         Digital Marketing, Data Analytics and the rest. Each is worth 40 in
+ *         AI Marketing, Data Analytics and the rest. Each is worth 40 in
  *         the shape below; with several, the score is the AVERAGE of the ones
  *         the student has started, and each finished one is a Completed badge.
- *         This browser copy only knows Digital Marketing; the server (docs/
- *         supabase-score-v8.sql) counts every programme. Digital Marketing:
+ *         This browser copy only knows AI Marketing; the server (docs/
+ *         supabase-score-v8.sql) counts every programme. AI Marketing:
  *         activity 20  per track (best of the last 3 attempts): 0 below 60%,
  *                      0.25 at 60% rising to 1.25 at 100% (8 tracks = 10);
  *                      the Foundation assessment, its % / 20 (up to 5);
@@ -102,13 +102,13 @@ export interface ProgrammeStanding {
   crCoreDone: boolean
   /** Global Leadership live sessions whose attendance was confirmed by whoever ran them. */
   liveSessions: number
-  /** Digital Marketing live training sessions, confirmed the same way. */
+  /** AI Marketing live training sessions, confirmed the same way. */
   dmLiveSessions: number
   crProject: ProjectStanding
   dmProject: ProjectStanding
-  /** The best score on each Digital Marketing track the learner has practised (any order). */
+  /** The best score on each AI Marketing track the learner has practised (any order). */
   dmTrackPercents: number[]
-  /** All 8 tracks practised — only then can the Digital Marketing project be submitted. */
+  /** All 8 tracks practised — only then can the AI Marketing project be submitted. */
   dmPracticeDone: boolean
   /** Foundation assessment percent, or null if it hasn't been taken. */
   foundationPercent: number | null
@@ -164,7 +164,7 @@ export function personalProjectPoints(grade: number): number {
   return (Math.min(grade, PROJECT_MAX) * PERSONAL_PROJECT_POINTS) / PROJECT_MAX
 }
 
-/** Digital Marketing activity before the hold: tracks, Foundation, live training. Out of 20. */
+/** AI Marketing activity before the hold: tracks, Foundation, live training. Out of 20. */
 export function professionalActivity(
   p: Pick<ProgrammeStanding, 'dmTrackPercents' | 'foundationPercent' | 'dmLiveSessions'>,
 ): number {
@@ -325,7 +325,7 @@ export function computeReadiness(standing: ProgrammeStanding = NO_STANDING): Rea
       ? { label: 'Finish a Global Leadership module', upTo: round1(POINTS_PER_MODULE), to: '/practice', programme: 2 }
       : null,
     tracksPassed < PRACTICE_TRACKS
-      ? { label: 'Score 60% or more on a Digital Marketing track', upTo: TRACK_POINTS_MAX, to: '/practice', programme: 1 }
+      ? { label: 'Score 60% or more on a AI Marketing track', upTo: TRACK_POINTS_MAX, to: '/practice', programme: 1 }
       : null,
     s.foundationPercent === null
       ? { label: 'Take the Foundation assessment', upTo: FOUNDATION_MAX_POINTS, to: '/foundation-assessment' }
@@ -334,10 +334,10 @@ export function computeReadiness(standing: ProgrammeStanding = NO_STANDING): Rea
       ? { label: 'Submit your Global Leadership project', upTo: PERSONAL_PROJECT_POINTS, to: '/practice', programme: 2 }
       : null,
     canSubmitDm
-      ? { label: 'Submit your Digital Marketing project', upTo: PROJECT_MAX, to: '/practice', programme: 1 }
+      ? { label: 'Submit your AI Marketing project', upTo: PROJECT_MAX, to: '/practice', programme: 1 }
       : null,
     livePoints(s.dmLiveSessions) < LIVE_SESSIONS_MAX_POINTS
-      ? { label: 'Work with a mentor on Digital Marketing', upTo: POINTS_PER_LIVE_SESSION, to: '/practice', programme: 1 }
+      ? { label: 'Work with a mentor on AI Marketing', upTo: POINTS_PER_LIVE_SESSION, to: '/practice', programme: 1 }
       : null,
   ]
   const nextActions = journey.filter((step): step is NextAction => step !== null)

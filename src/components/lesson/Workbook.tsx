@@ -7,7 +7,7 @@ import { CheckIn } from '@/components/practice/CheckIn'
 /**
  * A course-engine module's interactive workbook chapter (ModuleWorkbook), shown
  * as steps inside the lesson before the Learn cards: the big idea, key terms,
- * "Try it with AI" and a check-in. The same look as Digital Marketing's topic
+ * "Try it with AI" and a check-in. The same look as AI Marketing's topic
  * pages. None of it is graded: which steps are done is kept on this device.
  */
 

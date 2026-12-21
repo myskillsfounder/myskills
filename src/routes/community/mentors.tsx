@@ -62,7 +62,7 @@ function MentorsPage() {
 
         <YourMentors
           matches={[
-            { match: dmMatch.match, programme: 1, label: 'Digital Marketing' },
+            { match: dmMatch.match, programme: 1, label: 'AI Marketing' },
             { match: crMatch.match, programme: 2, label: 'Global Leadership' },
           ]}
         />

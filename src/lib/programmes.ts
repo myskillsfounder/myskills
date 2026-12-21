@@ -98,13 +98,13 @@ export const CAREER_READINESS = {
 } as const
 
 /**
- * The Digital Marketing Programme is everything MySkills already had before
+ * The AI Marketing Programme is everything MySkills already had before
  * programmes existed — the Foundation assessment, the 8 skill
  * tracks and their Decision Labs, the Vocabulary Builder and the certificate.
  * It's live, so there's no interest list: progress comes from real results.
  */
 export const DIGITAL_MARKETING = {
-  name: 'Digital Marketing Programme',
+  name: 'AI Marketing Programme',
   path: '/practice',
 } as const
 
@@ -207,7 +207,7 @@ export function isProgrammeComplete(stages: ProgrammeStage[]): boolean {
 }
 
 /**
- * Progress toward finishing the Digital Marketing Programme: one step for the
+ * Progress toward finishing the AI Marketing Programme: one step for the
  * assessment, one per skill track practised, plus the mentor review and the
  * internship — so practice alone tops out short of 100%.
  */

@@ -339,7 +339,7 @@ export function LaunchPad() {
 
   // Mentors asked for, per programme, for "Your applications".
   const mentorAsks = [
-    { match: dmMatch.match, programme: 1 as const, label: 'Digital Marketing' },
+    { match: dmMatch.match, programme: 1 as const, label: 'AI Marketing' },
     { match: crMatch.match, programme: 2 as const, label: 'Global Leadership' },
   ]
 

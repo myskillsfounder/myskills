@@ -5,7 +5,7 @@ import type { Course } from '@/content/courses'
 
 /*
  * The Workbook: the programmes a student chose to study (docs/supabase-
- * workbook.sql). Digital Marketing and Global Leadership are built into the
+ * workbook.sql). AI Marketing and Global Leadership are built into the
  * site, so adding one writes a row; a course-engine programme is joined by
  * enrolling in it, as its own page always did.
  */

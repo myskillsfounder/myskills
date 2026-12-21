@@ -17,7 +17,7 @@ const cta =
   'press inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 shadow-e2 transition-colors hover:bg-brand-50'
 
 /**
- * Practice's entry to the Digital Marketing aptitude assessment, in the dark
+ * Practice's entry to the AI Marketing aptitude assessment, in the dark
  * feature-card treatment. Three states:
  *  - `gate`: Practice is locked until it's taken, so it's the whole page.
  *  - not taken, not a gate: a learner who finished the Foundation assessment
@@ -38,7 +38,7 @@ export function AptitudeCard({ result, gate = false }: { result: AptitudeResult 
             {gate ? 'Start with the aptitude assessment' : 'Take the aptitude assessment'}
           </h2>
           <p className="mt-1.5 text-sm text-white/70">
-            {gate ? '20 statements, about 5 minutes. Opens Digital Marketing in your Workbook.' : '20 statements, about 5 minutes.'}
+            {gate ? '20 statements, about 5 minutes. Opens AI Marketing in your Workbook.' : '20 statements, about 5 minutes.'}
           </p>
         </div>
         <Link to="/aptitude-assessment" className={`relative ${cta}`}>

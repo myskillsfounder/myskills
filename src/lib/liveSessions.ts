@@ -21,7 +21,7 @@ export const HOST_KINDS: { value: HostKind; label: string }[] = [
 export type SessionProgramme = 'career-readiness' | 'digital-marketing'
 
 export const SESSION_PROGRAMMES: { value: SessionProgramme; label: string }[] = [
-  { value: 'digital-marketing', label: 'Digital Marketing (Professional)' },
+  { value: 'digital-marketing', label: 'AI Marketing (Professional)' },
   { value: 'career-readiness', label: 'Global Leadership (Personal)' },
 ]
 
@@ -65,7 +65,7 @@ export function useMyLiveSessions() {
     sessions,
     /** Global Leadership sessions (Personal Development). */
     crSessions: sessions.filter((s) => (s.programme ?? 'career-readiness') === 'career-readiness'),
-    /** Digital Marketing training (Professional Development). */
+    /** AI Marketing training (Professional Development). */
     dmSessions: sessions.filter((s) => s.programme === 'digital-marketing'),
     loading,
   }

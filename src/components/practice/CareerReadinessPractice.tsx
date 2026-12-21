@@ -11,7 +11,7 @@ import { isLifeSkills, levelFor, scaleFor, useMyAssessmentResult } from '@/lib/c
 
 /**
  * The Global Leadership Programme's fourteen modules, live on /practice beside
- * Digital Marketing's. Each card shows how far the learner is through that
+ * AI Marketing's. Each card shows how far the learner is through that
  * module and opens it. The list is shared with /career-readiness.
  */
 export function CareerReadinessPractice({ progress }: { progress: ProgrammeProgress }) {

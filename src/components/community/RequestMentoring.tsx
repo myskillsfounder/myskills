@@ -8,7 +8,7 @@ import { requestMentor, useMyMatch, type MatchProgramme, type StudentMatch } fro
 import { Skeleton } from '@/components/ui'
 
 const PROGRAMME: Record<MatchProgramme, { label: string; aptitude: string; aptitudeTo: '/aptitude-assessment' | '/career-readiness-assessment' }> = {
-  'digital-marketing': { label: 'Digital Marketing', aptitude: 'Digital Marketing aptitude assessment', aptitudeTo: '/aptitude-assessment' },
+  'digital-marketing': { label: 'AI Marketing', aptitude: 'AI Marketing aptitude assessment', aptitudeTo: '/aptitude-assessment' },
   'career-readiness': { label: 'Global Leadership', aptitude: 'Leadership Aptitude Test', aptitudeTo: '/career-readiness-assessment' },
 }
 

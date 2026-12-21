@@ -81,7 +81,7 @@ function StudentCountCards({ c }: { c: StudentCounts }) {
       <CountCard
         icon={Megaphone}
         tone="bg-brand-50 text-brand-700"
-        label="Digital Marketing Programme"
+        label="AI Marketing Programme"
         value={c.dm}
         lines={[share(c.dm), `${c.dm_practising} practising · ${c.dm_all_tracks} finished all 8 tracks`]}
       />
@@ -169,9 +169,9 @@ function StudentsPage() {
               { header: 'Band', value: (s) => bandFor(s.score).label },
               { header: 'Verified points', value: (s) => s.verified_points },
               { header: 'Identity verified', value: (s) => s.identity_verified },
-              { header: 'Digital Marketing tracks practised', value: (s) => s.dm_tracks },
+              { header: 'AI Marketing tracks practised', value: (s) => s.dm_tracks },
               { header: 'Foundation %', value: (s) => s.dm_foundation },
-              { header: 'Digital Marketing project passed', value: (s) => s.dm_signed_off },
+              { header: 'AI Marketing project passed', value: (s) => s.dm_signed_off },
               { header: 'Global Leadership modules written', value: (s) => s.cr_modules },
               { header: 'Global Leadership project passed', value: (s) => s.cr_signed_off },
               { header: 'Working with', value: (s) => mentors[s.id]?.names ?? '' },
@@ -235,7 +235,7 @@ function StudentsPage() {
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold">Student</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Score</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Digital Marketing</th>
+                <th scope="col" className="px-4 py-3 font-semibold">AI Marketing</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Global Leadership</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Joined</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Working with</th>

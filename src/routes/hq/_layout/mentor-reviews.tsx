@@ -57,7 +57,7 @@ function projectLinks(text: string | null): string[] {
 }
 
 const PROGRAMME: Record<string, string> = {
-  'digital-marketing': 'Digital Marketing Programme',
+  'digital-marketing': 'AI Marketing Programme',
   'career-readiness': 'Global Leadership Programme',
 }
 
@@ -105,7 +105,7 @@ function ReviewCard({ review, onDone }: { review: AdminMentorReview; onDone: () 
 
       {review.programme === 'career-readiness' ? (
         // A Global Leadership review is about the personal skills, so show the
-        // learner's self-awareness baseline, not their Digital Marketing scores.
+        // learner's self-awareness baseline, not their AI Marketing scores.
         <div className="mt-4 border-t border-ink-200 pt-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
             {review.career_readiness && !isLifeSkills(review.career_readiness.scores)
@@ -315,7 +315,7 @@ function MentorReviewsPage() {
       <PageHeader
         eyebrow={programme ? PROGRAMME[programme] : 'Both programmes'}
         title="Projects to grade"
-        subtitle="Projects students submitted: Digital Marketing after all 8 tracks, Global Leadership after the five core modules. Grade each on four criteria, out of 20: 8 passes and releases the student's held activity points. A Digital Marketing grade counts as is; a Global Leadership grade counts out of 15."
+        subtitle="Projects students submitted: AI Marketing after all 8 tracks, Global Leadership after the five core modules. Grade each on four criteria, out of 20: 8 passes and releases the student's held activity points. A AI Marketing grade counts as is; a Global Leadership grade counts out of 15."
       />
 
       <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Programme">

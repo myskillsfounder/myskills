@@ -6,7 +6,7 @@ import type { PracticeSummary } from '@/lib/practiceResults'
 import { SectionHeader } from '@/components/app/SectionHeader'
 
 /**
- * The Digital Marketing topics as chapter cards: one card per skill track, with
+ * The AI Marketing topics as chapter cards: one card per skill track, with
  * its steps (Read, Check-in where there is one, Terms, Task, Practise). Opening a card opens that
  * topic's page (TopicPage.tsx).
  */
@@ -24,7 +24,7 @@ export function TopicChapters({
   return (
     <section aria-labelledby="dm-topics">
       <SectionHeader
-        eyebrow="Digital Marketing"
+        eyebrow="AI Marketing"
         title={<span id="dm-topics">Modules</span>}
         description="Each module is a short chapter. Read the big idea, learn the key terms, do the small task, then practise."
       />

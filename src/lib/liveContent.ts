@@ -1,5 +1,5 @@
 /**
- * Global Leadership and Digital Marketing are edited in the course engine
+ * Global Leadership and AI Marketing are edited in the course engine
  * (docs/supabase-builtin-programmes.sql). Their pages still read the content
  * modules in src/lib (careerReadinessContent, decisionLabs, skillTracks…);
  * this brings the published wording into those modules before a signed-in

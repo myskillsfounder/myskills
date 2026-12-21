@@ -205,7 +205,7 @@ function StudentPage() {
             {d.mentor_reviews.map((r) => (
               <li key={`${r.programme}-${r.created_at}`} className="rounded-xl bg-ink-100 p-3 text-sm">
                 <p className="font-medium text-ink-900">
-                  {r.programme === 'digital-marketing' ? 'Digital Marketing' : 'Global Leadership'} ·{' '}
+                  {r.programme === 'digital-marketing' ? 'AI Marketing' : 'Global Leadership'} ·{' '}
                   {r.status === 'approved' ? 'Signed off' : r.status === 'requested' ? 'Waiting' : 'Sent back'}
                 </p>
                 <p className="text-xs text-ink-500">
@@ -221,8 +221,8 @@ function StudentPage() {
           </Link>
         </Panel>
 
-        {/* Digital Marketing */}
-        <Panel title="Digital Marketing">
+        {/* AI Marketing */}
+        <Panel title="AI Marketing">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500">Practice tracks</p>
           <ul className="mt-2 space-y-1.5 text-sm">
             {skillTracks.map((t) => {
@@ -313,7 +313,7 @@ function StudentPage() {
                     {l.title} <span className="text-ink-500">· {l.host_name} ({l.host_kind})</span>
                   </span>
                   <span className="text-xs text-ink-500">
-                    {l.programme === 'digital-marketing' ? 'Digital Marketing' : 'Global Leadership'} · {fmtDate(l.held_on)}
+                    {l.programme === 'digital-marketing' ? 'AI Marketing' : 'Global Leadership'} · {fmtDate(l.held_on)}
                   </span>
                 </li>
               ))}

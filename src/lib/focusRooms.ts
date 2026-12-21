@@ -13,7 +13,7 @@ import { supabase } from './supabase'
  * broadcast carrying the handshake. Nothing is recorded or stored.
  */
 
-/** The study rooms open for now (Paul, 17 Nov 2026): Digital Marketing and
+/** The study rooms open for now (Paul, 17 Nov 2026): AI Marketing and
  *  Data Analytics. my_focus_rooms() may return more; only these are shown, so
  *  adding a room back is one line here. Global Leadership has two slugs
  *  (career-readiness and global-leadership): list one when it returns. */

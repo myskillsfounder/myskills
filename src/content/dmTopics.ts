@@ -1,5 +1,5 @@
 /**
- * The Digital Marketing topic pages (Paul, 17 Nov 2026: "a dashboard for topics
+ * The AI Marketing topic pages (Paul, 17 Nov 2026: "a dashboard for topics
  * where there is a topic, vocabulary, a small task, a tip and few more things,
  * like a whole textbook page"; then lesson-page references with check-ins and
  * reinforcement). One chapter per skill track in lib/skillTracks.ts, same slug.

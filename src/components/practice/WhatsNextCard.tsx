@@ -6,7 +6,7 @@ import type { PracticeSummary } from '@/lib/practiceResults'
 import { NextUpCard } from './NextUpCard'
 
 /**
- * What's next, on the Digital Marketing home (Paul, 17 Nov 2026: two cards, the
+ * What's next, on the AI Marketing home (Paul, 17 Nov 2026: two cards, the
  * score and what's next). It points at the next step of the next topic: the
  * first topic, in the order the aptitude result suggests, that still has a step
  * to do. When every step of every topic is done it falls back to the Decision
