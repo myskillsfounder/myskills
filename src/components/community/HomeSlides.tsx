@@ -54,7 +54,7 @@ const PHOTO = {
   // scene made with ElevenLabs, the logos from Simple Icons put on it, kept in public/home.
   // The programmes really do teach with both tools.
   ai: '/home/ai-programmes-slide.webp', // cropped to the two logos for the card
-  // An Indian medical student in a white coat with a stethoscope (unsplash.com/photos/H9lg5Noj660)
+  // A smiling medical student in a white coat and green scrubs (unsplash.com/photos/1KK4zX7g5XE)
   // cut out in front of Tbilisi at sunset (unsplash.com/photos/MygHWN_f1Ds), with Georgia's flag
   // on a pole; made once and kept in public/home (Paul, 21 Dec 2026).
   georgia: '/home/medicine-georgia.webp',
