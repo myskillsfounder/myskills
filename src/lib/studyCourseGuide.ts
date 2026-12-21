@@ -146,3 +146,39 @@ export function courseGuide(p: GuideCourse): CourseGuide {
   }
   return g
 }
+
+/** Who can apply, one line per kind of degree or subject on a subject's page. */
+export interface SubjectGuide {
+  subjects: string[]
+  eligibility: { who: string; text: string }[]
+  leadsTo: string[]
+  goodToKnow?: string
+}
+
+/**
+ * The same guide for a whole subject's page (Study abroad → Nursing), from the
+ * courses on it. Master's courses add their own entry rules; the Master's list
+ * itself mixes subjects, so it only gets those rules.
+ */
+export function subjectGuide(filter: string, rows: GuideCourse[]): SubjectGuide {
+  const masters = rows.some((p) => p.degree === 'master')
+  const masterRule = { who: 'For a master’s', text: MASTERS_ELIGIBILITY }
+  if (filter === 'masters') return { subjects: [], eligibility: [masterRule], leadsTo: ['A doctorate (PhD), if you want to research'] }
+
+  const kinds = [...new Map(rows.filter((p) => p.degree !== 'master').map((p) => [p.category ?? 'other', p])).values()]
+  const guides = kinds.map((p) => ({ category: p.category ?? 'other', guide: courseGuide(p) }))
+  if (guides.length === 0) return { subjects: [], eligibility: masters ? [masterRule] : [], leadsTo: [] }
+  const first = guides.length > 1 || masters
+  return {
+    subjects: [...new Set(guides.flatMap((g) => g.guide.subjects))],
+    eligibility: [
+      ...guides.map((g) => ({
+        who: !first ? '' : guides.length > 1 ? `For ${g.category}` : 'For a first degree',
+        text: g.guide.eligibility,
+      })),
+      ...(masters ? [masterRule] : []),
+    ],
+    leadsTo: [...new Set(guides.flatMap((g) => g.guide.leadsTo))],
+    goodToKnow: guides.find((g) => g.guide.goodToKnow)?.guide.goodToKnow,
+  }
+}
