@@ -38,12 +38,13 @@ interface Slide {
 /*
  * Real photographs of Indian students, so every card has a person in it
  * (Paul, 17 Dec 2026: make every card like the nursing one). All are free
- * under the Unsplash License; the India and AI photos are already used on
- * the site.
+ * under the Unsplash License, made once and kept in public/home.
  */
-const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`
 const PHOTO = {
-  india: unsplash('photo-1514369118554-e20d93546b30'),
+  // A smiling Indian student with a backpack (unsplash.com/photos/v2XLE7yp8Xo) cut out on the
+  // lawn of an Indian university campus (photo-1680084521631), with the tricolour on its flagpole;
+  // made once and kept in public/home (Paul, 21 Dec 2026).
+  india: '/home/study-india.webp',
   // An Indian student in a blazer (unsplash.com/photos/mKUmiAzBK54, by Vishwanath
   // Negi) cut out and standing on the square in front of a classic university
   // building (unsplash.com/photos/e9dSmzb1C-A), with the five partner countries'
@@ -92,7 +93,8 @@ function slides(data: StudyGlimpse | null): Slide[] {
       actions: [{ to: '/study-in-india', label: 'Explore colleges', icon: Landmark }],
       tint: 'from-[#5a2a0b] via-[#9a3412] to-[#0f5c3a]',
       photo: PHOTO.india,
-      photoPos: 'center 30%',
+      photoPos: 'center top',
+      softFade: true,
       watermark: Landmark,
     },
     {
