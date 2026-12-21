@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
+import { guestPath } from '@/lib/guestLinks'
 import { ArrowRight, Bot, ChevronLeft, ChevronRight, GraduationCap, HeartPulse, Landmark, Plane, Sparkles, Stethoscope, type LucideIcon } from 'lucide-react'
 import { fetchStudyGlimpse, usdWithRupees, type StudyGlimpse } from '@/lib/studyAbroad'
 import { programmePhoto } from '@/components/studyAbroad/Photos'
@@ -152,7 +153,8 @@ function slides(data: StudyGlimpse | null): Slide[] {
   ]
 }
 
-export function HomeSlides() {
+/** guest: a visitor on the website's home, whose links go to the public pages (lib/guestLinks.ts). */
+export function HomeSlides({ guest = false }: { guest?: boolean }) {
   const data = useGlimpse()
   const list = slides(data)
   const track = useRef<HTMLDivElement>(null)
@@ -193,7 +195,7 @@ export function HomeSlides() {
         className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-3xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {list.map((s, i) => (
-          <SlideCard key={s.id} s={s} label={`${i + 1} of ${list.length}`} />
+          <SlideCard key={s.id} s={s} label={`${i + 1} of ${list.length}`} guest={guest} />
         ))}
       </div>
 
@@ -230,7 +232,7 @@ export function HomeSlides() {
   )
 }
 
-function SlideCard({ s, label }: { s: Slide; label: string }) {
+function SlideCard({ s, label, guest }: { s: Slide; label: string; guest: boolean }) {
   const Watermark = s.watermark
   return (
     <div
@@ -257,7 +259,7 @@ function SlideCard({ s, label }: { s: Slide; label: string }) {
           {s.actions.map((a, i) => (
             <Link
               key={a.to}
-              to={a.to}
+              to={guest ? guestPath(a.to) : a.to}
               className={`press inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${
                 i === 0 ? 'bg-white text-[#14112b] shadow-e2' : 'bg-white/15 text-white ring-1 ring-white/30 hover:bg-white/25'
               }`}

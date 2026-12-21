@@ -19,7 +19,9 @@ const COMING = [
   { title: 'AI Engineering', body: 'Build apps on top of AI models: prompts, tools, data and testing.', icon: Cpu, bg: 'linear-gradient(135deg, #3b0764, #9d174d)' },
 ]
 
-export function AiProgrammes() {
+/** guest: a visitor on the website's home: light headings on its dark page, and the public course list instead of the Workbook. */
+export function AiProgrammes({ guest = false }: { guest?: boolean }) {
+  const all = guest ? '/courses' : '/practice'
   const open = AI_ORDER.map((id) => COURSES.find((c) => c.id === id)).filter((c): c is Course => !!c && c.status === 'open')
   return (
     <section aria-labelledby="ai-programmes">
@@ -29,20 +31,20 @@ export function AiProgrammes() {
             <Sparkles size={20} />
           </span>
           <div className="min-w-0">
-            <h2 id="ai-programmes" className="font-display text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl">
+            <h2 id="ai-programmes" className={`font-display text-xl font-semibold tracking-tight sm:text-2xl ${guest ? 'text-white' : 'text-ink-900'}`}>
               Top Programmes in AI
             </h2>
-            <p className="mt-0.5 text-sm text-ink-600">Skills for the AI era, each with a real project and a certificate.</p>
+            <p className={`mt-0.5 text-sm ${guest ? 'text-white/70' : 'text-ink-600'}`}>Skills for the AI era, each with a real project and a certificate.</p>
           </div>
         </div>
-        <Link to="/practice" className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800">
-          Your Workbook
+        <Link to={all} className={`group inline-flex shrink-0 items-center gap-1 text-sm font-semibold ${guest ? 'text-[#c9bfff] hover:text-white' : 'text-brand-700 hover:text-brand-800'}`}>
+          {guest ? 'All programmes' : 'Your Workbook'}
           <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
 
       {/* The ChatGPT and Claude scene from the Home slides (Paul, 21 Dec 2026). */}
-      <Link to="/practice" aria-label="Find top demanded skills: all skill programmes" className="theme-light group relative mb-4 block overflow-hidden rounded-2xl shadow-e1">
+      <Link to={all} aria-label="Find top demanded skills: all skill programmes" className="theme-light group relative mb-4 block overflow-hidden rounded-2xl shadow-e1">
         <img src="/home/ai-programmes.webp" alt="A student at a laptop learning AI with ChatGPT and Claude" loading="lazy" className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] sm:h-72" style={{ objectPosition: 'center 16%' }} />
       </Link>
 
@@ -50,7 +52,7 @@ export function AiProgrammes() {
         {open.map((c) => (
           <Link
             key={c.id}
-            to={c.page ?? '/practice'}
+            to={c.page ?? all}
             className={`theme-light group relative flex min-h-[12rem] flex-col overflow-hidden rounded-2xl bg-gradient-to-br p-5 text-white shadow-e1 transition-all hover:-translate-y-1 hover:shadow-e2 ${c.tile}`}
           >
             <c.icon aria-hidden size={110} strokeWidth={1.2} className="pointer-events-none absolute -bottom-5 -right-4 text-white/15" />

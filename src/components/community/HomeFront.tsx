@@ -34,6 +34,7 @@ import {
 import { InternshipRoleCard, type useInternships } from './Internships'
 import { HomeSlides } from './HomeSlides'
 import { AiProgrammes } from './AiProgrammes'
+import { guestPath } from '@/lib/guestLinks'
 
 /**
  * The front of Home (Paul, 18 Nov 2026: a modern marketplace, great vibes, a feeling
@@ -169,6 +170,67 @@ function Doors({ doors }: { doors: Door[] }) {
   )
 }
 
+/** The six doors, in Paul's order. internships: the Internships door's label. */
+function homeDoors(internships: string): Door[] {
+// Study in India and abroad lead; skill programmes where Institutions was;
+// Study rooms left the doors (Paul, 17 Dec 2026). It stays below as "studying now".
+return [
+  {
+    to: '/study-in-india',
+    label: 'Study in India',
+    blurb: 'Top programmes and colleges in India for you.',
+    icon: Landmark,
+    grad: 'from-amber-500 to-orange-700',
+    meta: 'Explore colleges',
+  },
+  {
+    to: '/study-abroad',
+    label: 'Study Abroad',
+    blurb: 'MBBS, nursing, cyber security and more, with partner universities.',
+    icon: Plane,
+    grad: 'from-violet-500 to-fuchsia-700',
+    meta: 'Explore the world',
+  },
+  {
+    to: '/practice',
+    label: 'Skill Programmes',
+    blurb: 'Digital marketing, AI, data and leadership, with a certificate.',
+    icon: Award,
+    grad: 'from-sky-500 to-blue-700',
+    meta: 'Find top demanded skills',
+  },
+  {
+    to: '/community/mentors',
+    label: 'Mentors',
+    blurb: 'Learn one to one from someone who has done it.',
+    icon: GraduationCap,
+    grad: 'from-brand-500 to-brand-800',
+    meta: 'Talk to an expert',
+  },
+  {
+    to: '/community/internships',
+    label: 'Internships',
+    blurb: 'Real work with partner companies.',
+    icon: Briefcase,
+    grad: 'from-emerald-500 to-teal-700',
+    meta: internships,
+  },
+  {
+    to: '/wellness',
+    label: 'Wellness & Guidance',
+    blurb: 'Talk privately to a counsellor or career guide.',
+    icon: HeartHandshake,
+    grad: 'from-rose-500 to-pink-700',
+    meta: 'Ask privately',
+  },
+]
+}
+
+/** The doors on the website's home, for a visitor: each goes to its public page (lib/guestLinks.ts). */
+export function GuestDoors() {
+  return <Doors doors={homeDoors('Apply with your CV').map((d) => ({ ...d, to: guestPath(d.to) }))} />
+}
+
 /* ------------------------------------------------------------------ the page */
 
 /** The welcome at the top of Home. The search box sits right under it, on the page. */
@@ -224,58 +286,7 @@ export function HomeBody({
   const top = mentors.find(isTopMentor) ?? null
   const spotlight = top ?? (accepting.length ? accepting[day % accepting.length] : null)
 
-  // Study in India and abroad lead; skill programmes where Institutions was;
-  // Study rooms left the doors (Paul, 17 Dec 2026). It stays below as "studying now".
-  const doors: Door[] = [
-    {
-      to: '/study-in-india',
-      label: 'Study in India',
-      blurb: 'Top programmes and colleges in India for you.',
-      icon: Landmark,
-      grad: 'from-amber-500 to-orange-700',
-      meta: 'Explore colleges',
-    },
-    {
-      to: '/study-abroad',
-      label: 'Study Abroad',
-      blurb: 'MBBS, nursing, cyber security and more, with partner universities.',
-      icon: Plane,
-      grad: 'from-violet-500 to-fuchsia-700',
-      meta: 'Explore the world',
-    },
-    {
-      to: '/practice',
-      label: 'Skill Programmes',
-      blurb: 'Digital marketing, AI, data and leadership, with a certificate.',
-      icon: Award,
-      grad: 'from-sky-500 to-blue-700',
-      meta: 'Find top demanded skills',
-    },
-    {
-      to: '/community/mentors',
-      label: 'Mentors',
-      blurb: 'Learn one to one from someone who has done it.',
-      icon: GraduationCap,
-      grad: 'from-brand-500 to-brand-800',
-      meta: 'Talk to an expert',
-    },
-    {
-      to: '/community/internships',
-      label: 'Internships',
-      blurb: 'Real work with partner companies.',
-      icon: Briefcase,
-      grad: 'from-emerald-500 to-teal-700',
-      meta: hasRoles ? plural(roles.length, 'open role', 'open roles') : 'Apply with your CV',
-    },
-    {
-      to: '/wellness',
-      label: 'Wellness & Guidance',
-      blurb: 'Talk privately to a counsellor or career guide.',
-      icon: HeartHandshake,
-      grad: 'from-rose-500 to-pink-700',
-      meta: 'Ask privately',
-    },
-  ]
+  const doors = homeDoors(hasRoles ? plural(roles.length, 'open role', 'open roles') : 'Apply with your CV')
 
   return (
     <div className="space-y-10">
