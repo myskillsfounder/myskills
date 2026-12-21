@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import type { StudyProgramme } from '@/lib/studyAbroad'
+import { COURSE_FILTERS, type CourseLike, type StudyProgramme } from '@/lib/studyAbroad'
 import { Flag } from './Cards'
 
 /*
@@ -16,12 +16,16 @@ import { Flag } from './Cards'
  *       (public/home/ai-programmes-slide.webp)
  *     Dentistry: a dentist with her patient — unsplash.com/photos/z8BIWPwV3zo
  *     Business & MBA: a smiling young man in a blazer — unsplash.com/photos/HrpYHchKb5Y
+ *   Course pages: a doctor with a stethoscope by Fotos (medicine outside Georgia)
+ *     and a cardboard architectural model by Daniel Miksha (architecture)
  *   Tirana: the Clock Tower and Et'hem Bey Mosque on Skanderbeg Square,
  *     by Mario Beqollari — unsplash.com/photos/egqGPwY3wLk
  */
 const unsplash = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`
 
 const NURSING = 'photo-1659353888906-adb3e0041693'
+const DOCTOR = 'photo-1659353886973-ced1dfeab3ac'
+const ARCH_MODEL = 'photo-1794209709298-802541a26ed2'
 const CITY: Record<string, string> = {
   al: 'photo-1632353913765-9b56b7b4bd55',
 }
@@ -45,6 +49,19 @@ const SUBJECT: Record<string, { src: (w: number) => string; position: string }> 
 export function subjectPhoto(id: string, w = 700): { src: string; position: string } | null {
   const s = SUBJECT[id]
   return s ? { src: s.src(w), position: s.position } : null
+}
+
+/**
+ * The photo at the top of a course page. The trending subjects use their tile's
+ * photo; the Medicine tile's photo has Georgia's flag in it, so medicine
+ * elsewhere gets a doctor with a stethoscope. Architecture has its own; other subjects
+ * keep the drawn icon.
+ */
+export function coursePhoto(p: CourseLike): { src: string; position: string } | null {
+  if (p.category === 'medicine' && p.country_code !== 'ge') return { src: unsplash(DOCTOR, 1200), position: 'center 25%' }
+  if (p.category === 'architecture') return { src: unsplash(ARCH_MODEL, 1200), position: 'center 50%' }
+  const f = COURSE_FILTERS.find((c) => c.trending && c.match(p))
+  return f ? subjectPhoto(f.id, 1200) : null
 }
 
 /** A photo of where a partner university is, by its country, when there is one. */
