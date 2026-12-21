@@ -77,7 +77,7 @@ function LiveSessionsPage() {
       <PageHeader
         eyebrow="Admin"
         title="Live sessions"
-        subtitle="Confirm that a student attended a live session with a trainer, mentor or institution. A Digital Marketing live training adds 1 point to their Global Readiness Score, up to 5. Global Leadership sessions go on their record but aren’t scored."
+        subtitle="Confirm that a student attended a live session with a trainer, mentor or institution. A AI Marketing live training adds 1 point to their Global Readiness Score, up to 5. Global Leadership sessions go on their record but aren’t scored."
       />
 
       <form onSubmit={submit} className="card mb-6 space-y-4 p-5 sm:p-6">
@@ -172,7 +172,7 @@ function LiveSessionsPage() {
                   </td>
                   <td className="px-4 py-3 text-ink-800">{r.title}</td>
                   <td className="px-4 py-3 text-ink-600">
-                    {r.programme === 'digital-marketing' ? 'Digital Marketing' : 'Global Leadership'}
+                    {r.programme === 'digital-marketing' ? 'AI Marketing' : 'Global Leadership'}
                   </td>
                   <td className="px-4 py-3 text-ink-700">
                     {r.host_name} <span className="text-xs text-ink-500">· {r.host_kind}</span>

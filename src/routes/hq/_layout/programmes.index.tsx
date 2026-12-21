@@ -75,7 +75,7 @@ function NewProgramme({ onDone }: { onDone: () => void }) {
         <label className="block text-sm font-medium text-ink-800">
           Kind
           <select value={kind} onChange={(e) => setKind(e.target.value as ProgrammeKind)} className="field mt-1">
-            <option value="professional">Professional (like Digital Marketing)</option>
+            <option value="professional">Professional (like AI Marketing)</option>
             <option value="personal">Personal (like Global Leadership)</option>
           </select>
         </label>
@@ -106,7 +106,7 @@ function ProgrammesPage() {
       <PageHeader
         eyebrow="Programmes"
         title="Course engine"
-        subtitle="Every programme, edited as a draft, checked, then published. Global Leadership and Digital Marketing are here too: publishing them changes what students see on their own pages."
+        subtitle="Every programme, edited as a draft, checked, then published. Global Leadership and AI Marketing are here too: publishing them changes what students see on their own pages."
         actions={
           rows && !adding ? (
             <Button icon={Plus} onClick={() => setAdding(true)}>
@@ -193,7 +193,7 @@ function ProgrammesPage() {
               <ClipboardList size={18} className="mt-0.5 shrink-0 text-brand-700" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-ink-900">Foundation and practice question sets</span>
-                <span className="block text-xs text-ink-500">The Foundation assessment (edited in Digital Marketing’s Foundation assessment tab) and extra practice sets</span>
+                <span className="block text-xs text-ink-500">The Foundation assessment (edited in AI Marketing’s Foundation assessment tab) and extra practice sets</span>
               </span>
               <ArrowRight size={16} className="shrink-0 text-ink-400 transition-transform group-hover:translate-x-0.5" />
             </Link>

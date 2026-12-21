@@ -49,7 +49,7 @@ function FoundationPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Digital Marketing"
+        eyebrow="AI Marketing"
         title="Foundation results"
         subtitle="One attempt per student, graded by the server. Gold 80%+, Silver 60%+, Bronze below."
       />

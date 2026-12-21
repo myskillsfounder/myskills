@@ -6,7 +6,7 @@ import { GridBackdrop } from '@/components/landing/GridBackdrop'
 const STEPS = [
   {
     title: 'Take an aptitude assessment',
-    body: '20 statements, about five minutes, no right answers. It shows where you’re strongest and opens Digital Marketing in your Workbook.',
+    body: '20 statements, about five minutes, no right answers. It shows where you’re strongest and opens AI Marketing in your Workbook.',
   },
   {
     title: 'Practise with an AI coach',
@@ -33,14 +33,14 @@ const STEPS = [
 export function FirstRunPath({ name, goal, level }: { name: string; goal?: string; level?: 'beginner' | 'experienced' }) {
   const suggested: StartKey = resolveGoal(goal)?.lean ?? 'personal'
   const other: StartKey = suggested === 'marketing' ? 'personal' : 'marketing'
-  // Experienced in Digital Marketing: the Foundation assessment is the first
+  // Experienced in AI Marketing: the Foundation assessment is the first
   // step (the benchmark); the aptitude test stays one link away.
   const benchmarkFirst = level === 'experienced' && suggested === 'marketing'
   const steps = benchmarkFirst
     ? [
         {
           title: 'Take the Foundation assessment',
-          body: 'The benchmark for Digital Marketing. 60% or more earns your certificate now; below that, it shows what to practise.',
+          body: 'The benchmark for AI Marketing. 60% or more earns your certificate now; below that, it shows what to practise.',
         },
         ...STEPS.slice(1),
       ]

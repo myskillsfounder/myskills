@@ -260,7 +260,7 @@ function QuestionHealthPage() {
                 }}
                 className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${bank === b ? 'bg-ink-900 text-white' : 'text-ink-600 hover:bg-ink-100'}`}
               >
-                {b === 'practice' ? 'Practice (Digital Marketing)' : 'Foundation assessment'}
+                {b === 'practice' ? 'Practice (AI Marketing)' : 'Foundation assessment'}
               </button>
             ))}
           </div>

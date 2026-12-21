@@ -1,5 +1,5 @@
 /**
- * Digital Marketing aptitude assessment — the FIRST step of the programme.
+ * AI Marketing aptitude assessment — the FIRST step of the programme.
  * See docs/supabase-dm-aptitude-assessment.sql.
  *
  * A quick look at whether marketing comes naturally: do you read billboards

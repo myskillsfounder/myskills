@@ -11,7 +11,7 @@ import {
 import { SkillProfile } from '@/components/self-assessment/Profile'
 
 /**
- * A learner's Digital Marketing aptitude profile — the shared dark result
+ * A learner's AI Marketing aptitude profile — the shared dark result
  * view fed with the five aptitudes. Unlike Global Leadership it leads with the
  * strongest aptitude: this is about finding where marketing fits, so it
  * points at the skill tracks that lean on it.
@@ -33,7 +33,7 @@ export function AptitudeResult({ result }: { result: Result }) {
       levelTone={LEVEL_TONE_DARK}
       start={{
         title: top.name,
-        body: `It’s your strongest pull, so these skill tracks should feel the most natural: ${tracks.join(' and ')}. A good place to begin. Digital Marketing is now in your Workbook.`,
+        body: `It’s your strongest pull, so these skill tracks should feel the most natural: ${tracks.join(' and ')}. A good place to begin. AI Marketing is now in your Workbook.`,
         cta: { to: '/practice', label: 'Start practising' },
       }}
       detail={{

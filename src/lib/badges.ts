@@ -3,7 +3,7 @@
  * already records (no table of their own). Each is earned once.
  *
  *   First step          an aptitude test taken
- *   <Track>             a Digital Marketing track at 60% or more (one each)
+ *   <Track>             a AI Marketing track at 60% or more (one each)
  *   <Module>            a Global Leadership module finished (one each)
  *   Foundation          the Foundation assessment passed
  *   Project passed      each programme's project passed by a mentor
@@ -32,7 +32,7 @@ export function earnedBadges(p: {
   for (const t of p.trackPercents) if (t.percent >= 60) out.push({ key: `track:${t.name}`, name: t.name })
   for (const m of p.modulesDone) out.push({ key: `module:${m.title}`, name: m.title })
   if (p.foundationPassed) out.push({ key: 'foundation', name: 'Foundation' })
-  if (p.dmProjectPassed) out.push({ key: 'dm-project', name: 'Digital Marketing project' })
+  if (p.dmProjectPassed) out.push({ key: 'dm-project', name: 'AI Marketing project' })
   if (p.crProjectPassed) out.push({ key: 'cr-project', name: 'Global Leadership project' })
   if (p.hasMentor) out.push({ key: 'mentor', name: 'Mentor' })
   if (p.internshipDone) out.push({ key: 'internship', name: 'First internship' })

@@ -6,7 +6,7 @@ import type { QuizResult } from '@/lib/programmeStudent'
 
 /**
  * The interactive lesson (Paul, 18 Nov 2026: every course's workbook as interactive as
- * Digital Marketing's). A dark header with progress and a coloured step track, then ONE
+ * AI Marketing's). A dark header with progress and a coloured step track, then ONE
  * step on screen at a time, each in its own colour, with Continue and Back. The Global
  * Leadership modules and the course-engine programmes (Entrepreneurship, Data
  * Analytics) all use it; what a step does (saving a task, grading a quiz) stays with

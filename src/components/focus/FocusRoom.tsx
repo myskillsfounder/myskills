@@ -71,7 +71,7 @@ const sentence = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1).
 /**
  * Ideas for "what are you working on", from the programme itself: its next
  * modules (course-engine programmes, in the order suggested for the student),
- * its skill tracks (Digital Marketing) or its modules (Global Leadership).
+ * its skill tracks (AI Marketing) or its modules (Global Leadership).
  */
 async function hintsFor(room: string): Promise<string[]> {
   if (room === 'digital-marketing') return [...skillTracks.slice(0, 3).map((t) => t.name), 'Vocabulary', 'Foundation assessment']

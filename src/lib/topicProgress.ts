@@ -1,5 +1,5 @@
 /**
- * Progress through a Digital Marketing topic page (content/dmTopics.ts).
+ * Progress through a AI Marketing topic page (content/dmTopics.ts).
  * A topic has up to five steps, in this order:
  *
  *   Read      the student marked the big idea as read      (kept on this device)

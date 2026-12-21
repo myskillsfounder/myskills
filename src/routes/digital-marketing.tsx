@@ -4,7 +4,7 @@ import { EngineCoursePage } from '@/components/landing/EngineCoursePage'
 import { COURSES, DIGITAL_MARKETING } from '@/content/courses'
 
 /**
- * The Digital Marketing Programme's own page, on the layout every course page
+ * The AI Marketing Programme's own page, on the layout every course page
  * shares (Paul, 28 Oct 2026: similar things shouldn't look different).
  */
 export const Route = createFileRoute('/digital-marketing')({

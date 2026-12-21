@@ -21,7 +21,7 @@ export const Route = createFileRoute('/foundation-assessment')({
 })
 
 /**
- * The Foundation assessment: the benchmark for Digital Marketing.
+ * The Foundation assessment: the benchmark for AI Marketing.
  *   - Taken: the results and the certificate.
  *   - Beginner (or no choice yet): opens once the Beginner vocabulary is
  *     learned, as before.
@@ -69,14 +69,14 @@ function FoundationAssessmentPage() {
   return (
     <DarkShell
       back={{ to: '/practice', label: 'Back to Workbook' }}
-      eyebrow="Digital Marketing"
+      eyebrow="AI Marketing"
       title={taken ? 'Your foundational progress' : benchmark ? 'Your Foundation benchmark' : 'Foundation assessment'}
       description={
         taken
           ? 'How you did on the fundamentals, and the certificate it earned.'
           : benchmark
             ? 'Where you stand today, what to practise, and your next attempt.'
-            : 'The benchmark for Digital Marketing: the core areas, no time limit, and a certificate at the end.'
+            : 'The benchmark for AI Marketing: the core areas, no time limit, and a certificate at the end.'
       }
     >
       {error && <DarkError title="The assessment isn’t available right now." message={error} />}

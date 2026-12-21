@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { ArrowRight, Check, Clock } from 'lucide-react'
 
 /**
- * A module as a card on a programme's page, the same card as the Digital Marketing
+ * A module as a card on a programme's page, the same card as the AI Marketing
  * modules: its number, title and what it teaches, a dot for each step with a tick when
  * done, and Start, Continue or Review. The page that owns the programme says where it
  * goes (`link`), so each can use its own typed address.

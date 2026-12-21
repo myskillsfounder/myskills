@@ -8,7 +8,7 @@ import { DarkError, DarkShell } from '@/components/self-assessment/DarkShell'
 import { previewSearch, useMyProgramme } from '@/components/programme/shared'
 import { DARK_TIER, FocusedQuiz, darkPrimaryButton } from '@/components/programme/FocusedQuiz'
 
-// On the dark test screen, like every aptitude test and Digital Marketing's
+// On the dark test screen, like every aptitude test and AI Marketing's
 // Foundation assessment: a test looks the same in every programme.
 export const Route = createFileRoute('/programmes/$slug/final')({
   beforeLoad: requireOnboarded,

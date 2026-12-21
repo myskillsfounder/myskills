@@ -45,7 +45,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description: 'Join a live study room, ask your doubts and get it done together. Plus internships, mentors, study abroad and partner institutions. Free for students.',
   },
   '/courses': {
-    title: 'Courses — Digital Marketing, Leadership, Entrepreneurship, Data Analytics & Agentic AI | MySkills',
+    title: 'Courses — AI Marketing, Leadership, Entrepreneurship, Data Analytics & Agentic AI | MySkills',
     description:
       'Every MySkills course in one place: a free aptitude test first, short modules with an AI coach, and a project graded by a real mentor. Free to start.',
   },
@@ -80,9 +80,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       'Take your business idea from a guess to its first paying customers: 7 modules with AI tools at every step, Indian examples, and a mentor-graded project. Free aptitude test.',
   },
   '/digital-marketing': {
-    title: 'Learn Digital Marketing Online — Free Practice & Certification | MySkills',
+    title: 'Learn AI Marketing Online — Free Practice & Certification | MySkills',
     description:
-      'Learn digital marketing online with 1:1 expert mentor support. Practice real-world scenarios across SEO, Google Ads, Meta Ads and analytics, then earn a free certificate.',
+      'Learn AI marketing online with 1:1 expert mentor support. Practise real business scenarios across SEO, Google and Meta ads, analytics and marketing automation, then earn a free certificate.',
   },
   [career.path]: { title: career.seoTitle, description: career.seoDescription },
   '/blog': {

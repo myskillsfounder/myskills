@@ -51,7 +51,7 @@ function AptitudePage() {
         <AptitudeResults
           key="dm"
           programme="digital-marketing"
-          eyebrow="Digital Marketing"
+          eyebrow="AI Marketing"
           title="Marketing aptitude results"
           subtitle="How marketing already shows up in students’ lives, before they practise. Each aptitude is scored 4–16."
           dimensions={APTITUDES}

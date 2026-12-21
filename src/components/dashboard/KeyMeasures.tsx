@@ -57,7 +57,7 @@ function GoalHero({ goal }: { goal: string }) {
  *  which is otherwise nearly empty before anything has been started. */
 function StartHere() {
   const options = [
-    { to: '/aptitude-assessment', label: 'Marketing aptitude', sub: 'Digital Marketing Programme', look: COURSE_LOOK[1] },
+    { to: '/aptitude-assessment', label: 'Marketing aptitude', sub: 'AI Marketing Programme', look: COURSE_LOOK[1] },
     { to: '/career-readiness-assessment', label: 'Leadership Aptitude Test', sub: 'Global Leadership Programme', look: COURSE_LOOK[2] },
   ] as const
   return (

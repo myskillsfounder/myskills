@@ -20,7 +20,7 @@ const poly = (vals: number[]) => vals.map((v, i) => point(i, vals.length, v).joi
 /**
  * Where the student is across five areas, two ways: where they started (their
  * aptitude tests, a dashed outline) and the work they've done since (the
- * filled shape). Marketing comes from Digital Marketing practice; Leadership,
+ * filled shape). Marketing comes from AI Marketing practice; Leadership,
  * Thinking, People and Self from the Global Leadership modules.
  */
 export function SkillBalanceCard({ aptitude, progress }: { aptitude: Balance; progress: Balance }) {

@@ -23,7 +23,7 @@ export const Route = createFileRoute('/hq/_layout/practice')({
 const fmtDate = (v: string) => new Date(v).toLocaleDateString()
 
 /**
- * The 8 Digital Marketing tracks: how many students practised each and how
+ * The 8 AI Marketing tracks: how many students practised each and how
  * well, and how many attempts the server graded versus the older ones graded
  * in the browser (which can't be checked). Open a track for its students.
  */
@@ -53,7 +53,7 @@ function PracticePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Digital Marketing"
+        eyebrow="AI Marketing"
         title="Practice"
         subtitle="Each track’s reach and results. A track’s score is a student’s best of their last three attempts."
       />

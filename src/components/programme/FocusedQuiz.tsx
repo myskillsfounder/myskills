@@ -49,7 +49,7 @@ function CaseDetails({ q }: { q: Question }) {
 
 /**
  * The Foundation assessment on the dark test screen, one question at a time:
- * the same look as Digital Marketing's (components/assessment/AssessmentQuiz)
+ * the same look as AI Marketing's (components/assessment/AssessmentQuiz)
  * and every aptitude test, so a test reads the same in every programme. Module
  * quizzes stay in the lesson (QuizRunner in ./shared).
  */

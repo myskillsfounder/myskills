@@ -72,7 +72,7 @@ export function TrackList({
   return (
     <section>
       <SectionHeader
-        eyebrow="Digital Marketing"
+        eyebrow="AI Marketing"
         title="Skill tracks"
         description="Your best score in each track is what counts. A track can be taken once a day, and the questions and options are shuffled every time."
       />

@@ -157,7 +157,7 @@ function CertificatePage() {
                   to="/foundation-assessment"
                   className="inline-flex items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
                 >
-                  Digital Marketing Foundation assessment
+                  AI Marketing Foundation assessment
                 </Link>
                 <Link
                   to="/practice"

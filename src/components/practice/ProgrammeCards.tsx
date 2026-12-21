@@ -8,7 +8,7 @@ import type { Programme } from '@/lib/practiceProgramme'
  * Practice's home: a card for every programme the student has joined (Paul,
  * 27 Oct 2026: "there are more than two programmes, so Practice should show
  * the enrolled programme cards, and clicking one should take them to its
- * progress and practice"). Digital Marketing and Global Leadership open their
+ * progress and practice"). AI Marketing and Global Leadership open their
  * page here; a course-engine programme opens its own page. Then a card to add
  * another programme from the courses.
  */
@@ -119,7 +119,7 @@ export function ProgrammeCards({
   onAdd: () => void
 }) {
   const builtIn: (Card & { programme: Programme })[] = []
-  if (dm) builtIn.push({ ...dm, key: 'dm', programme: 1, name: 'Digital Marketing', kind: 'Professional', icon: Megaphone, tile: 'from-brand-400 to-brand-700' })
+  if (dm) builtIn.push({ ...dm, key: 'dm', programme: 1, name: 'AI Marketing', kind: 'Professional', icon: Megaphone, tile: 'from-brand-400 to-brand-700' })
   if (cr) builtIn.push({ ...cr, key: 'cr', programme: 2, name: 'Global Leadership', kind: 'Personal', icon: Globe2, tile: 'from-amber-400 to-orange-500' })
 
   return (

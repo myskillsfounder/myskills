@@ -29,7 +29,7 @@ export const Route = createFileRoute('/hq/_layout/mentor-sessions')({
 })
 
 const PROGRAMME: Record<MatchProgramme, string> = {
-  'digital-marketing': 'Digital Marketing',
+  'digital-marketing': 'AI Marketing',
   'career-readiness': 'Global Leadership',
 }
 

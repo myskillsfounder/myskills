@@ -16,7 +16,7 @@ const columns = [
     title: 'Courses',
     links: [
       { label: 'All courses', href: '/courses' },
-      { label: 'Digital Marketing', href: '/digital-marketing' },
+      { label: 'AI Marketing', href: '/digital-marketing' },
       { label: 'Global Leadership', href: '/career-readiness' },
       { label: 'AI-Powered Entrepreneurship', href: '/entrepreneurship' },
       { label: 'AI-Powered Data Analytics', href: '/data-analytics' },

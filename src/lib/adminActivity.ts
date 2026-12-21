@@ -73,7 +73,7 @@ const RESOURCE: Record<string, string> = {
   internships: 'Internships',
   institutions: 'Institutions',
 }
-const PROGRAMME: Record<string, string> = { 'digital-marketing': 'Digital Marketing', 'career-readiness': 'Global Leadership' }
+const PROGRAMME: Record<string, string> = { 'digital-marketing': 'AI Marketing', 'career-readiness': 'Global Leadership' }
 
 const words = (v: unknown) => String(v ?? '—').replace(/_/g, ' ')
 const quote = (s: string | null) => (s ? `“${s}”` : '')
