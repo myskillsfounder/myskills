@@ -39,7 +39,7 @@ interface Slide {
  * Real photographs of Indian students, so every card has a person in it
  * (Paul, 17 Dec 2026: make every card like the nursing one). All are free
  * under the Unsplash License; the India and AI photos are already used on
- * the site, and the doctor is unsplash.com/photos/3HIroMoyre8.
+ * the site.
  */
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`
 const PHOTO = {
@@ -54,7 +54,10 @@ const PHOTO = {
   // scene made with ElevenLabs, the logos from Simple Icons put on it, kept in public/home.
   // The programmes really do teach with both tools.
   ai: '/home/ai-programmes-slide.webp', // cropped to the two logos for the card
-  doctor: unsplash('photo-1637059824899-a441006a6875'),
+  // A smiling medical student in a white coat and green scrubs (unsplash.com/photos/1KK4zX7g5XE)
+  // cut out in front of Tbilisi at sunset (unsplash.com/photos/MygHWN_f1Ds), with Georgia's flag
+  // on a pole; made once and kept in public/home (Paul, 21 Dec 2026).
+  georgia: '/home/medicine-georgia.webp',
 }
 
 function useGlimpse() {
@@ -146,8 +149,9 @@ function slides(data: StudyGlimpse | null): Slide[] {
       fact: medFrom != null ? `From ${usdWithRupees(medFrom, rate)} a year` : null,
       actions: [{ to: '/study-abroad/country/ge', label: 'Explore Georgia', icon: Stethoscope }],
       tint: 'from-[#0f4c5c] via-[#0b2a4a] to-[#06142e]',
-      photo: PHOTO.doctor,
-      photoPos: 'center 10%',
+      photo: PHOTO.georgia,
+      photoPos: 'center 30%',
+      softFade: true,
       watermark: Stethoscope,
     },
   ]
