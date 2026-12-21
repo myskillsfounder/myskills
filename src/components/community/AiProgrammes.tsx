@@ -51,9 +51,30 @@ export function AiProgrammes({ guest = false }: { guest?: boolean }) {
         </Link>
       </div>
 
-      {/* The ChatGPT and Claude scene from the Home slides (Paul, 21 Dec 2026). */}
-      <Link to={all} aria-label="Find top demanded skills: all skill programmes" className="theme-light group relative mb-4 block overflow-hidden rounded-2xl shadow-e1">
-        <img src="/home/ai-programmes.webp" alt="A student at a laptop learning AI with ChatGPT and Claude" loading="lazy" className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] sm:h-72" style={{ objectPosition: 'center 16%' }} />
+      {/* An AI chip banner in the look of Paul's reference images (21 Dec 2026): the photo on the right, the words on the dark left. */}
+      <Link to={all} aria-label="Top skills for the AI era: all skill programmes" className="theme-light group relative mb-4 flex min-h-[13rem] overflow-hidden rounded-2xl bg-[#04050d] text-white shadow-e1 ring-1 ring-white/10 sm:min-h-[18rem]">
+        <img
+          src="/home/ai/ai-banner.webp"
+          alt=""
+          loading="lazy"
+          className="absolute inset-y-0 right-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:w-[68%]"
+          style={{ objectPosition: 'center 45%' }}
+        />
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#04050d] via-[#04050d]/85 to-transparent sm:via-[#04050d]/60 sm:via-40%" />
+        <span className="relative flex max-w-lg flex-col justify-center p-6 sm:p-10">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-200 ring-1 ring-cyan-300/30">
+            <Cpu size={13} /> The AI era
+          </span>
+          <span className="mt-3 block font-display text-2xl font-semibold leading-tight sm:text-4xl">
+            Learn the skills <span className="bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-transparent">AI runs on</span>
+          </span>
+          <span className="mt-2 block text-sm leading-relaxed text-white/75 sm:text-base">
+            Work with AI agents, turn data into decisions and build your own idea, with tools like ChatGPT and Claude.
+          </span>
+          <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#0b0a14] transition-transform group-hover:translate-x-0.5">
+            See all programmes <ArrowRight size={15} />
+          </span>
+        </span>
       </Link>
 
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
