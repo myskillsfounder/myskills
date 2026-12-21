@@ -18,7 +18,7 @@ const unsplash = (photo: string, w: number, h: number) =>
 
 const FACES = ['photo-1637589308599-3478cc55510d', 'photo-1514369118554-e20d93546b30', 'photo-1604177091072-b7b677a077f6']
 
-export const FRONT_DOOR_LINE = 'Join a live study room, ask your doubts, and get it done together.'
+export const FRONT_DOOR_LINE = 'Learn in-demand skills with AI, study abroad, and find internships and mentors: everything a student needs, in one place.'
 
 /** The tagline, right under the headline (Paul, 4 Nov 2026: "this is an
  *  important tag line, can we add near H1?"). Each page sets the size. */
@@ -67,7 +67,7 @@ const TONE: Record<Tone, { icon: string; wash: string; hover: string; link: stri
   pink: { icon: 'from-pink-400 to-fuchsia-600', wash: 'from-pink-400/20', hover: 'hover:border-pink-300/50', link: 'text-pink-200' },
 }
 
-/** The support a student gets beyond the study room, in Paul's order:
+/** The support a student gets, in Paul's order:
  *  internships, mentors, institutions, study abroad. A visitor gets each
  *  one's public page; a student the real place. */
 const CARDS: { title: string; short: string; body: string; cta: string; visitor: CardTo; student: CardTo; icon: LucideIcon; tone: Tone }[] = [

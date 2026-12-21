@@ -41,13 +41,11 @@ import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AptitudeAssessmentRouteImport } from './routes/aptitude-assessment'
 import { Route as AgenticAiRouteImport } from './routes/agentic-ai'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as StudyRoomsIndexRouteImport } from './routes/study-rooms.index'
 import { Route as StudyInIndiaIndexRouteImport } from './routes/study-in-india.index'
 import { Route as StudyAbroadIndexRouteImport } from './routes/study-abroad.index'
 import { Route as ProgrammesIndexRouteImport } from './routes/programmes.index'
 import { Route as CommunityIndexRouteImport } from './routes/community/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
-import { Route as StudyRoomsRoomRouteImport } from './routes/study-rooms.$room'
 import { Route as StudyInIndiaSlugRouteImport } from './routes/study-in-india.$slug'
 import { Route as StudyAbroadSlugRouteImport } from './routes/study-abroad.$slug'
 import { Route as HqLoginRouteImport } from './routes/hq/login'
@@ -261,11 +259,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudyRoomsIndexRoute = StudyRoomsIndexRouteImport.update({
-  id: '/study-rooms/',
-  path: '/study-rooms/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const StudyInIndiaIndexRoute = StudyInIndiaIndexRouteImport.update({
   id: '/study-in-india/',
   path: '/study-in-india/',
@@ -289,11 +282,6 @@ const CommunityIndexRoute = CommunityIndexRouteImport.update({
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StudyRoomsRoomRoute = StudyRoomsRoomRouteImport.update({
-  id: '/study-rooms/$room',
-  path: '/study-rooms/$room',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudyInIndiaSlugRoute = StudyInIndiaSlugRouteImport.update({
@@ -589,13 +577,11 @@ export interface FileRoutesByFullPath {
   '/hq/login': typeof HqLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
   '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
-  '/study-rooms/$room': typeof StudyRoomsRoomRoute
   '/blog/': typeof BlogIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/programmes/': typeof ProgrammesIndexRoute
   '/study-abroad/': typeof StudyAbroadIndexRoute
   '/study-in-india/': typeof StudyInIndiaIndexRoute
-  '/study-rooms/': typeof StudyRoomsIndexRoute
   '/hq/activity': typeof HqLayoutActivityRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
   '/hq/ai-agents': typeof HqLayoutAiAgentsRoute
@@ -677,13 +663,11 @@ export interface FileRoutesByTo {
   '/hq/login': typeof HqLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
   '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
-  '/study-rooms/$room': typeof StudyRoomsRoomRoute
   '/blog': typeof BlogIndexRoute
   '/community': typeof CommunityIndexRoute
   '/programmes': typeof ProgrammesIndexRoute
   '/study-abroad': typeof StudyAbroadIndexRoute
   '/study-in-india': typeof StudyInIndiaIndexRoute
-  '/study-rooms': typeof StudyRoomsIndexRoute
   '/hq/activity': typeof HqLayoutActivityRoute
   '/hq/agent-work': typeof HqLayoutAgentWorkRoute
   '/hq/ai-agents': typeof HqLayoutAiAgentsRoute
@@ -768,13 +752,11 @@ export interface FileRoutesById {
   '/hq/login': typeof HqLoginRoute
   '/study-abroad/$slug': typeof StudyAbroadSlugRoute
   '/study-in-india/$slug': typeof StudyInIndiaSlugRoute
-  '/study-rooms/$room': typeof StudyRoomsRoomRoute
   '/blog/': typeof BlogIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/programmes/': typeof ProgrammesIndexRoute
   '/study-abroad/': typeof StudyAbroadIndexRoute
   '/study-in-india/': typeof StudyInIndiaIndexRoute
-  '/study-rooms/': typeof StudyRoomsIndexRoute
   '/hq/_layout/activity': typeof HqLayoutActivityRoute
   '/hq/_layout/agent-work': typeof HqLayoutAgentWorkRoute
   '/hq/_layout/ai-agents': typeof HqLayoutAiAgentsRoute
@@ -860,13 +842,11 @@ export interface FileRouteTypes {
     | '/hq/login'
     | '/study-abroad/$slug'
     | '/study-in-india/$slug'
-    | '/study-rooms/$room'
     | '/blog/'
     | '/community/'
     | '/programmes/'
     | '/study-abroad/'
     | '/study-in-india/'
-    | '/study-rooms/'
     | '/hq/activity'
     | '/hq/agent-work'
     | '/hq/ai-agents'
@@ -948,13 +928,11 @@ export interface FileRouteTypes {
     | '/hq/login'
     | '/study-abroad/$slug'
     | '/study-in-india/$slug'
-    | '/study-rooms/$room'
     | '/blog'
     | '/community'
     | '/programmes'
     | '/study-abroad'
     | '/study-in-india'
-    | '/study-rooms'
     | '/hq/activity'
     | '/hq/agent-work'
     | '/hq/ai-agents'
@@ -1038,13 +1016,11 @@ export interface FileRouteTypes {
     | '/hq/login'
     | '/study-abroad/$slug'
     | '/study-in-india/$slug'
-    | '/study-rooms/$room'
     | '/blog/'
     | '/community/'
     | '/programmes/'
     | '/study-abroad/'
     | '/study-in-india/'
-    | '/study-rooms/'
     | '/hq/_layout/activity'
     | '/hq/_layout/agent-work'
     | '/hq/_layout/ai-agents'
@@ -1126,12 +1102,10 @@ export interface RootRouteChildren {
   HqLoginRoute: typeof HqLoginRoute
   StudyAbroadSlugRoute: typeof StudyAbroadSlugRoute
   StudyInIndiaSlugRoute: typeof StudyInIndiaSlugRoute
-  StudyRoomsRoomRoute: typeof StudyRoomsRoomRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProgrammesIndexRoute: typeof ProgrammesIndexRoute
   StudyAbroadIndexRoute: typeof StudyAbroadIndexRoute
   StudyInIndiaIndexRoute: typeof StudyInIndiaIndexRoute
-  StudyRoomsIndexRoute: typeof StudyRoomsIndexRoute
   ProgrammesSlugAptitudeRoute: typeof ProgrammesSlugAptitudeRoute
   ProgrammesSlugFinalRoute: typeof ProgrammesSlugFinalRoute
   StudyAbroadCountryCodeRoute: typeof StudyAbroadCountryCodeRoute
@@ -1365,13 +1339,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/study-rooms/': {
-      id: '/study-rooms/'
-      path: '/study-rooms'
-      fullPath: '/study-rooms/'
-      preLoaderRoute: typeof StudyRoomsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/study-in-india/': {
       id: '/study-in-india/'
       path: '/study-in-india'
@@ -1405,13 +1372,6 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog/'
       preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/study-rooms/$room': {
-      id: '/study-rooms/$room'
-      path: '/study-rooms/$room'
-      fullPath: '/study-rooms/$room'
-      preLoaderRoute: typeof StudyRoomsRoomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/study-in-india/$slug': {
@@ -1897,12 +1857,10 @@ const rootRouteChildren: RootRouteChildren = {
   HqLoginRoute: HqLoginRoute,
   StudyAbroadSlugRoute: StudyAbroadSlugRoute,
   StudyInIndiaSlugRoute: StudyInIndiaSlugRoute,
-  StudyRoomsRoomRoute: StudyRoomsRoomRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProgrammesIndexRoute: ProgrammesIndexRoute,
   StudyAbroadIndexRoute: StudyAbroadIndexRoute,
   StudyInIndiaIndexRoute: StudyInIndiaIndexRoute,
-  StudyRoomsIndexRoute: StudyRoomsIndexRoute,
   ProgrammesSlugAptitudeRoute: ProgrammesSlugAptitudeRoute,
   ProgrammesSlugFinalRoute: ProgrammesSlugFinalRoute,
   StudyAbroadCountryCodeRoute: StudyAbroadCountryCodeRoute,

@@ -424,8 +424,7 @@ function PracticePage() {
                       onClose={() => setAdding(false)}
                     />
                   )}
-                  {/* An active mentor and an approved internship, when there are any.
-                      Study rooms has its own tab (4 Nov 2026). */}
+                  {/* An active mentor and an approved internship, when there are any. */}
                   <PracticeHighlights
                     mentors={[
                       { match: dmMatch.match, programme: 1, label: 'AI Marketing' },

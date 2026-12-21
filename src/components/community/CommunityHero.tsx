@@ -5,12 +5,11 @@ import { ArrowLeft, type LucideIcon } from 'lucide-react'
  * The top of each Community page (Paul, 27 Oct 2026: "each individual page
  * keeps its own vibe"): Mentors for one-to-one sessions and expert guidance,
  * Internships for a first hands-on corporate experience, Institutions for
- * offline and peer learning, Wellness for the student's wellbeing first,
- * Study rooms (once Focus Rooms) for studying alongside others online (1 Nov 2026).
- * One layout, five looks.
+ * offline and peer learning, Wellness for the student's wellbeing first.
+ * One layout, four looks.
  */
 
-export type HeroTone = 'mentors' | 'internships' | 'institutions' | 'wellness' | 'focus'
+export type HeroTone = 'mentors' | 'internships' | 'institutions' | 'wellness'
 
 const TONE: Record<
   HeroTone,
@@ -64,18 +63,6 @@ const TONE: Record<
     glow: 'bg-rose-200/50',
     art: 'text-rose-200/60',
   },
-  // Midnight with a desk lamp's amber: late-evening study, side by side.
-  focus: {
-    box: 'theme-light bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#92400e] text-white',
-    eyebrow: 'text-amber-200',
-    title: 'text-white',
-    accent: 'bg-gradient-to-r from-amber-200 to-orange-200 bg-clip-text text-transparent',
-    body: 'text-white/80',
-    chip: 'border-white/15 bg-white/10 text-white backdrop-blur',
-    chipIcon: 'bg-amber-400/20 text-amber-100',
-    glow: 'bg-amber-400/25',
-    art: 'text-white/[0.08]',
-  },
 }
 
 export function CommunityHero({
@@ -95,7 +82,7 @@ export function CommunityHero({
   accent: string
   body: string
   points: { icon: LucideIcon; label: string }[]
-  /** Null for a page that is a tab of its own (Study rooms). */
+  /** Null for a page that is a tab of its own. */
   back?: { to: '/community' | '/dashboard'; label: string } | null
 }) {
   const t = TONE[tone]
@@ -138,7 +125,6 @@ export function HowItWorks({ tone, steps }: { tone: HeroTone; steps: { title: st
     internships: 'bg-teal-700 text-white',
     institutions: 'bg-sky-600 text-white',
     wellness: 'bg-rose-100 text-rose-600',
-    focus: 'bg-amber-600 text-white',
   }[tone]
   return (
     <section className="card p-5 sm:p-6">

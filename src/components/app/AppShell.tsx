@@ -9,7 +9,6 @@ import {
   Landmark,
   Menu,
   MessageSquareHeart,
-  MoonStar,
   Plane,
   X,
 } from 'lucide-react'
@@ -33,16 +32,15 @@ type IconType = ComponentType<{ size?: number; className?: string }>
  * Delete its route, or redirect it the way routes/tests.tsx does, to retire
  * it properly.
  */
-type NavItem = { to: string; label: string; icon: IconType; live?: boolean }
+type NavItem = { to: string; label: string; icon: IconType }
 
 // One list, in the order a student reaches for things (Paul, 18 Nov 2026): Home,
-// the Workbook, Study rooms, then Study abroad. Home is the old Community
-// marketplace at the same address (/community). Signing in still lands on Study
-// rooms (lib/device.ts). The profile is the account card at the foot.
+// the Workbook, then Study abroad. Home is the old Community marketplace at the
+// same address (/community), and signing in lands there (lib/device.ts). Study
+// rooms was removed (Paul, 21 Dec 2026). The profile is the account card at the foot.
 const NAV: NavItem[] = [
   { to: '/community', label: 'Home', icon: House },
   { to: '/practice', label: 'Workbook', icon: BookOpen },
-  { to: '/study-rooms', label: 'Study rooms', icon: MoonStar, live: true },
   { to: '/study-abroad', label: 'Study abroad', icon: Plane },
   { to: '/study-in-india', label: 'Study in India', icon: Landmark },
 ]
@@ -70,7 +68,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       {/* Nav */}
       <nav className="flex-1 px-3 py-4">
         <div className="space-y-1">
-          {NAV.map(({ to, label, icon: Icon, live }) => {
+          {NAV.map(({ to, label, icon: Icon }) => {
             // A page's own sub-pages keep it lit.
             const active = pathname === to || pathname.startsWith(`${to}/`)
             return (
@@ -90,11 +88,6 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   }`}
                 />
                 <span className="flex-1">{label}</span>
-                {live && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live
-                  </span>
-                )}
               </Link>
             )
           })}
@@ -235,7 +228,7 @@ export function AppShell({
   bar?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
-  // A phone has Study rooms, Practice, the Community and the profile (lib/device.ts), all in the bottom bar: no menu.
+  // A phone has Home, the Workbook, Study abroad and the profile (lib/device.ts), all in the bottom bar: no menu.
   const phone = isPhone()
   useDarkTheme()
 
@@ -253,7 +246,7 @@ export function AppShell({
           bottom bar, so the top bar is just the name. */}
       {bar ?? (
       <div className="surface-paper sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ink-900/[0.06] px-4 backdrop-blur lg:hidden">
-        <Link to="/study-rooms" className="flex items-center gap-2">
+        <Link to="/community" className="flex items-center gap-2">
           <span className="font-display text-lg font-semibold tracking-tight text-ink-900">
             MySkills
           </span>

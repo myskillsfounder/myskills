@@ -55,7 +55,7 @@ export function Footer({ dark = false }: { dark?: boolean }) {
               MySkills
             </p>
             <p className={`mt-2 max-w-xs text-sm ${t.body}`}>
-              Join a live study room, ask your doubts, and get it done together.
+              Learn in-demand skills with AI, study abroad, and find internships and mentors: everything a student needs, in one place.
             </p>
           </div>
 

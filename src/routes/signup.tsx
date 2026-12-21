@@ -190,7 +190,7 @@ function SignupPage() {
   return (
     <AuthShell
       title="Create your account"
-      subtitle="Join a live study room and get it done together. Free for students."
+      subtitle="Learn skills, study abroad, and find internships and mentors. Free for students."
       footer={
         <>
           Already have an account?{' '}

@@ -7,7 +7,7 @@ import { PrimaryButton, Select } from './ui'
 /**
  * Where the student is and the one goal they're working towards: what the
  * onboarding questions used to ask before anything else. Since 3 Nov 2026 a
- * student signs in and goes straight to Study rooms (Paul), so these are
+ * student signs in and goes straight to Home (Paul), so these are
  * optional, here. A mentor, a career guide and the team still read them.
  */
 export function AboutYouCard({ profile, save }: { profile: Profile; save: (patch: ProfilePatch) => Promise<Profile> }) {

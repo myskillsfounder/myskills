@@ -1,9 +1,8 @@
 /**
- * On a phone, MySkills is Study rooms, Practice, the Community marketplace and
- * the profile, each laid out for a phone.
+ * On a phone, MySkills is Home (the Community marketplace), Practice, Study
+ * abroad and the profile, each laid out for a phone.
  *
- * Study rooms is where a student signs in to, on a phone as on a computer
- * (Paul, 3 Nov 2026). The profile, the last tab of the bottom bar, holds what
+ * Home is where a student signs in to, on a phone as on a computer. The profile, the last tab of the bottom bar, holds what
  * was the LaunchPad (where they stand, and what's next) and the student's own
  * details, which are what a mentor or a company sees. The rest of the app
  * (reviews and the like) stays on a computer. A phone also has its own front
@@ -32,11 +31,10 @@ export function isPhone(): boolean {
   return cached
 }
 
-/** What a phone may open inside the app: Study rooms, the Community,
+/** What a phone may open inside the app: the Community (Home),
  *  Practice with everything practising leads to, and the student's own
  *  profile. Anything else in the student app sends them home. */
 const PHONE_APP = [
-  '/study-rooms',
   '/community',
   '/wellness',
   // A tile on a phone's Home.
@@ -58,5 +56,5 @@ export const inPhoneApp = (pathname: string) => PHONE_APP.some((p) => pathname =
 
 /** Where a signed-in student lands, a new account too: Home, the app's first
  *  tab (Paul, 18 Nov 2026: "a new user goes to study room, he should land in
- *  home page"). It was Study rooms from 3 Nov. */
+ *  home page"). */
 export const homePath = (): '/community' => '/community'

@@ -11,7 +11,6 @@ import {
   GraduationCap,
   Landmark,
   MapPin,
-  MoonStar,
   PenLine,
   Plane,
   Search,
@@ -21,7 +20,6 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { COURSES, type Course } from '@/content/courses'
-import { ROOMS_NOW, useRoomsOnline } from '@/lib/focusRooms'
 import { SUBJECTS, SUBJECT_ORDER, inSubject, type Subject } from '@/lib/exploreSubjects'
 import { rememberProgramme } from '@/lib/practiceProgramme'
 import { fetchMyProgrammes, type MyEnrolment } from '@/lib/programmeStudent'
@@ -31,7 +29,6 @@ import { useMyAssessmentResult } from '@/lib/careerReadinessAssessment'
 import { useMyInterest } from '@/lib/internshipInterest'
 import { roleFacts } from '@/lib/internships'
 import type { InstitutionPartner } from '@/lib/institutionPartners'
-import { uniqueStudents } from '@/components/focus/OnlineNow'
 import { Skeleton } from '@/components/ui'
 import { InterestDialog } from './InterestDialog'
 import { ApplyDialog } from './InstitutionApply'
@@ -79,8 +76,6 @@ export function PhoneHomeBar({
   subject: Subject
   onSubject: (s: Subject) => void
 }) {
-  const online = useRoomsOnline(ROOMS_NOW)
-  const studying = uniqueStudents(Object.values(online).flat()).length
   const inputRef = useRef<HTMLInputElement>(null)
   const subjects: { id: Subject; label: string; icon: LucideIcon }[] = [
     { id: 'for-you', label: 'For You', icon: Sparkles },
@@ -107,20 +102,6 @@ export function PhoneHomeBar({
             <span className="font-display font-semibold">MySkills</span>
             {firstName && <span className="min-w-0 flex-1 truncate text-white/80">Hi, {firstName}</span>}
             <ChevronRight size={16} className="ml-auto shrink-0 text-white/70" />
-          </Link>
-          <Link
-            to="/study-rooms"
-            aria-label={studying ? `${studying} studying now. Open Study rooms` : 'Open Study rooms'}
-            className="press flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-black/25 px-3 text-sm font-semibold"
-          >
-            <MoonStar size={16} />
-            {studying > 0 ? (
-              <>
-                {studying} <span className="h-1.5 w-1.5 rounded-full bg-[#6ee7b7]" />
-              </>
-            ) : (
-              'Study'
-            )}
           </Link>
         </div>
       </div>
@@ -454,29 +435,6 @@ function AgenticCard({ c, joined }: { c: Course; joined?: Joined }) {
   )
 }
 
-// A stock photo (Unsplash, free to use), as on Study rooms: not a MySkills student.
-const STUDY_PHOTO = 'https://images.unsplash.com/photo-1675664535418-959dd68004fd?auto=format&fit=crop&w=360&h=440&q=70'
-
-function StudyCard() {
-  return (
-    <section aria-label="Study with friends" className="mx-4">
-      <Link
-        to="/study-rooms"
-        className="press relative flex h-40 overflow-hidden rounded-3xl bg-gradient-to-br from-[#6f63e2] to-[#3d3192] text-white shadow-e2"
-      >
-        <span className="flex min-w-0 flex-1 flex-col items-start p-5">
-          <span className="font-display text-xl font-semibold leading-tight">Study with friends</span>
-          <span className="mt-1 text-sm text-white/90">Live study rooms</span>
-          <span className="mt-auto inline-flex h-9 items-center gap-1.5 rounded-full bg-[#ffffff] px-4 text-sm font-semibold text-[#1b1815]">
-            Join a Room <ArrowRight size={14} />
-          </span>
-        </span>
-        <img src={STUDY_PHOTO} alt="" loading="lazy" className="w-[38%] shrink-0 object-cover" />
-      </Link>
-    </section>
-  )
-}
-
 /** The programmes the student has joined, and how far they are. Null until known. */
 function useMyProgrammes(): Map<Course['id'], Joined> | null {
   const [workbook, setWorkbook] = useState<BuiltIn[] | null>(null)
@@ -633,7 +591,6 @@ export function PhoneHomeBody({
         </Section>
       )}
 
-      {all && <StudyCard />}
 
 
       {places.length > 0 && (

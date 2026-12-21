@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { Dumbbell, House, MoonStar, Star, User } from 'lucide-react'
+import { Dumbbell, House, Plane, Star, User } from 'lucide-react'
 import { useAuthUser } from '@/lib/useAuth'
 import { isPhone } from '@/lib/device'
 import { useProfile } from '@/lib/useProfile'
@@ -9,21 +9,22 @@ import { missingDetails } from '@/components/profile/DetailsSection'
 const TABS = [
   { to: '/community', label: 'Home', icon: House },
   { to: '/practice', label: 'Workbook', icon: Dumbbell },
-  { to: '/study-rooms', label: 'Study rooms', icon: MoonStar },
+  { to: '/study-abroad', label: 'Study abroad', icon: Plane },
   { to: '/feedback', label: 'Review', icon: Star },
   { to: '/profile', label: 'Profile', icon: User },
 ] as const
 
 /**
  * A phone's tabs: the same first three, in the same order, as everywhere else
- * (Home, Workbook, Study rooms: Paul, 18 Nov 2026), then the student's own
- * profile, where the LaunchPad now is. Review is for a computer. Signing in
- * still lands on Study rooms (lib/device.ts).
+ * (Home, Workbook, then Study abroad, which took the place of the old
+ * study rooms tab: Paul, 21 Dec 2026), then the student's own profile, where the
+ * LaunchPad now is. Review is for a computer. Signing in lands on Home
+ * (lib/device.ts).
  */
 const PHONE_TABS = [
   { to: '/community', label: 'Home', icon: House },
   { to: '/practice', label: 'Workbook', icon: Dumbbell },
-  { to: '/study-rooms', label: 'Study rooms', icon: MoonStar },
+  { to: '/study-abroad', label: 'Study abroad', icon: Plane },
   { to: '/profile', label: 'Profile', icon: User },
 ] as const
 
