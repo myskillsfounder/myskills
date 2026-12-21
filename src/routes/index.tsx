@@ -38,7 +38,7 @@ function HomePage() {
       <Navbar dark />
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:px-8">
-        {/* The welcome, as on the app's Home, with the way in. */}
+        {/* The welcome: what MySkills is, in two lines. */}
         <header className="surface-wood-dark relative overflow-hidden rounded-3xl p-6 shadow-e2 sm:p-10">
           <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" />
           <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" />
@@ -47,20 +47,13 @@ function HomePage() {
               <Sparkles size={13} /> Let’s plan your career
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl">Discover What’s Next for You</h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-              Find top programmes and colleges in India and abroad, build your skills, meet mentors who have done it, and find internships.
+            {/* No buttons here (Paul, 21 Dec 2026): the welcome says what we are; the cards below are the ways in. */}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+              Everything a student needs, in one place: skills for the AI era, colleges in India and abroad, internships, and mentors who have done it.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link to={start} onClick={() => trackEvent('home_cta', { cta: 'start', place: 'hero' })} className={primaryCta}>
-                {signedIn ? 'Go to your Home' : 'Sign up free'} <ArrowRight size={17} />
-              </Link>
-              {!signedIn && (
-                <Link to="/login" className={secondaryCta}>
-                  Log in
-                </Link>
-              )}
-            </div>
-            {!signedIn && <p className="mt-3 text-sm text-white/55">Free for students. Sign up in seconds with Google or your email.</p>}
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+              We help you explore safer careers, with checked information and real people to guide you at every step.
+            </p>
           </div>
         </header>
 
