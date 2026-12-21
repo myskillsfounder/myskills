@@ -26,6 +26,8 @@ export interface Course {
 }
 
 export const COURSES: Course[] = [
+  // Order on the Learn Skills page (Paul, 21 Dec 2026): AI Marketing and Agentic AI
+  // first, then Entrepreneurship and Data Analytics.
   {
     id: 'digital-marketing',
     title: 'AI Marketing',
@@ -41,18 +43,18 @@ export const COURSES: Course[] = [
     tile: 'from-brand-400 to-brand-700',
   },
   {
-    id: 'global-leadership',
-    title: 'Global Leadership',
-    tagline: 'Self-awareness, communication, decisions and leading people: the 14 skills employers hire for.',
-    kind: 'personal',
+    id: 'agentic-ai',
+    title: 'Agentic AI',
+    tagline: 'Work well with AI assistants and agents: decide what to hand over, brief them clearly, check everything, and own the result.',
+    kind: 'professional',
     status: 'open',
-    page: '/career-readiness',
-    test: '/career-readiness-assessment',
-    facts: ['14 modules', 'Every student', 'Free to start'],
-    skills: ['Communication', 'Decision-making', 'Leadership', 'Coping with stress'],
-    earn: ['Mentor-graded project', 'Personal points'],
-    icon: Globe2,
-    tile: 'from-amber-400 to-orange-500',
+    page: '/agentic-ai',
+    test: '/programmes/agentic-ai/aptitude',
+    facts: ['11 modules', 'About 24 hours', 'Beginner'],
+    skills: ['Briefing AI', 'Checking AI output', 'Safe and private use', 'No-code automation'],
+    earn: ['Foundation certificate', 'Portfolio project', 'Professional points'],
+    icon: Bot,
+    tile: 'from-violet-400 to-indigo-600',
   },
   {
     id: 'entrepreneurship',
@@ -83,18 +85,18 @@ export const COURSES: Course[] = [
     tile: 'from-emerald-400 to-teal-600',
   },
   {
-    id: 'agentic-ai',
-    title: 'Agentic AI',
-    tagline: 'Work well with AI assistants and agents: decide what to hand over, brief them clearly, check everything, and own the result.',
-    kind: 'professional',
+    id: 'global-leadership',
+    title: 'Global Leadership',
+    tagline: 'Self-awareness, communication, decisions and leading people: the 14 skills employers hire for.',
+    kind: 'personal',
     status: 'open',
-    page: '/agentic-ai',
-    test: '/programmes/agentic-ai/aptitude',
-    facts: ['11 modules', 'About 24 hours', 'Beginner'],
-    skills: ['Briefing AI', 'Checking AI output', 'Safe and private use', 'No-code automation'],
-    earn: ['Foundation certificate', 'Portfolio project', 'Professional points'],
-    icon: Bot,
-    tile: 'from-violet-400 to-indigo-600',
+    page: '/career-readiness',
+    test: '/career-readiness-assessment',
+    facts: ['14 modules', 'Every student', 'Free to start'],
+    skills: ['Communication', 'Decision-making', 'Leadership', 'Coping with stress'],
+    earn: ['Mentor-graded project', 'Personal points'],
+    icon: Globe2,
+    tile: 'from-amber-400 to-orange-500',
   },
 ]
 
