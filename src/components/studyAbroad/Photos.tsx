@@ -12,9 +12,10 @@ import { Flag } from './Cards'
  *     Medicine: the smiling student in green scrubs from the Home slides
  *       (public/home/medicine-georgia.webp)
  *     Cyber security: coding on a laptop at night — unsplash.com/photos/M1yPeeHZ08w
- *     Computer science & AI: big 3D "AI" letters on a digital background — unsplash.com/photos/ZPOoDQc8yMw
+ *     Computer science & AI: a student learning with ChatGPT and Claude, the Home AI slide
+ *       (public/home/ai-programmes-slide.webp)
  *     Dentistry: a dentist with her patient — unsplash.com/photos/z8BIWPwV3zo
- *     Business & MBA: students working together — unsplash.com/photos/SPO0ST4nVbY
+ *     Business & MBA: a smiling young man in a blazer — unsplash.com/photos/HrpYHchKb5Y
  *   Tirana: the Clock Tower and Et'hem Bey Mosque on Skanderbeg Square,
  *     by Mario Beqollari — unsplash.com/photos/egqGPwY3wLk
  */
@@ -35,9 +36,9 @@ const SUBJECT: Record<string, { src: (w: number) => string; position: string }> 
   mbbs: { src: () => '/home/medicine-georgia.webp', position: 'center 25%' },
   nursing: { src: (w) => unsplash(NURSING, w), position: 'center 22%' },
   cyber: { src: (w) => unsplash('photo-1753545975907-dcb51efdd0d5', w), position: 'center 40%' },
-  computing: { src: (w) => unsplash('photo-1677442136019-21780ecad995', w), position: 'center 30%' },
+  computing: { src: () => '/home/ai-programmes-slide.webp', position: 'center 35%' },
   dentistry: { src: (w) => unsplash('photo-1681939282781-341ac4f61996', w), position: 'center 30%' },
-  business: { src: (w) => unsplash('photo-1686624386665-4cd01b96d0f6', w), position: 'center 30%' },
+  business: { src: (w) => unsplash('photo-1589386417686-0d34b5903d23', w), position: '55% 20%' },
 }
 
 /** A trending subject tile's photo and where to focus it, when it has one. */
