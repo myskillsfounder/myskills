@@ -16,6 +16,10 @@ import { Flag } from './Cards'
  *       (public/home/ai-programmes-slide.webp)
  *     Dentistry: a dentist with her patient — unsplash.com/photos/z8BIWPwV3zo
  *     Business & MBA: a smiling young man in a blazer — unsplash.com/photos/HrpYHchKb5Y
+ *   Cities (Paul, 21 Dec 2026, country pages): Tbilisi at sunset by Neil Sengupta
+ *     (emWzYc5XC_A); Tashkent's skyline by Sultonbek Ikromov (t6UpMUYPJwk); Bishkek under
+ *     the mountains by Isakov Eldiiar (kzxrNdTZfzs); Baku's Flame Towers by Zulfugar
+ *     Karimov (HXGDGFkXSpQ)
  *   Course pages: a doctor with a stethoscope by Fotos (medicine outside Georgia)
  *     and a cardboard architectural model by Daniel Miksha (architecture)
  *   Tirana: the Clock Tower and Et'hem Bey Mosque on Skanderbeg Square,
@@ -28,6 +32,10 @@ const DOCTOR = 'photo-1659353886973-ced1dfeab3ac'
 const ARCH_MODEL = 'photo-1794209709298-802541a26ed2'
 const CITY: Record<string, string> = {
   al: 'photo-1632353913765-9b56b7b4bd55',
+  ge: 'photo-1565008576549-57569a49371d',
+  uz: 'photo-1648731009796-1b37953dd8c5',
+  kg: 'photo-1671124918725-7e059980d085',
+  az: 'photo-1785608149074-3fbacbe1ab6d',
 }
 
 /** The photo for a programme's subject, when there is one. */
@@ -43,6 +51,7 @@ const SUBJECT: Record<string, { src: (w: number) => string; position: string }> 
   computing: { src: () => '/home/ai-programmes-slide.webp', position: 'center 35%' },
   dentistry: { src: (w) => unsplash('photo-1681939282781-341ac4f61996', w), position: 'center 30%' },
   business: { src: (w) => unsplash('photo-1589386417686-0d34b5903d23', w), position: '55% 20%' },
+  'architecture-design': { src: (w) => unsplash(ARCH_MODEL, w), position: 'center 50%' },
 }
 
 /** A trending subject tile's photo and where to focus it, when it has one. */
