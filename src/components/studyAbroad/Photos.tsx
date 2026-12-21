@@ -12,7 +12,7 @@ import { Flag } from './Cards'
  *     Medicine: the smiling student in green scrubs from the Home slides
  *       (public/home/medicine-georgia.webp)
  *     Cyber security: coding on a laptop at night — unsplash.com/photos/M1yPeeHZ08w
- *     Computer science & AI: a student at his laptop — unsplash.com/photos/12sEHaFmqGE
+ *     Computer science & AI: big 3D "AI" letters on a digital background — unsplash.com/photos/ZPOoDQc8yMw
  *     Dentistry: a dentist with her patient — unsplash.com/photos/z8BIWPwV3zo
  *     Business & MBA: students working together — unsplash.com/photos/SPO0ST4nVbY
  *   Tirana: the Clock Tower and Et'hem Bey Mosque on Skanderbeg Square,
@@ -35,7 +35,7 @@ const SUBJECT: Record<string, { src: (w: number) => string; position: string }> 
   mbbs: { src: () => '/home/medicine-georgia.webp', position: 'center 25%' },
   nursing: { src: (w) => unsplash(NURSING, w), position: 'center 22%' },
   cyber: { src: (w) => unsplash('photo-1753545975907-dcb51efdd0d5', w), position: 'center 40%' },
-  computing: { src: (w) => unsplash('photo-1621857768404-fc6a3babee48', w), position: '60% 30%' },
+  computing: { src: (w) => unsplash('photo-1677442136019-21780ecad995', w), position: 'center 30%' },
   dentistry: { src: (w) => unsplash('photo-1681939282781-341ac4f61996', w), position: 'center 30%' },
   business: { src: (w) => unsplash('photo-1686624386665-4cd01b96d0f6', w), position: 'center 30%' },
 }
