@@ -3,7 +3,7 @@
  * already records (no table of their own). Each is earned once.
  *
  *   First step          an aptitude test taken
- *   <Track>             a AI Marketing track at 60% or more (one each)
+ *   <Track>             an AI Marketing track at 60% or more (one each)
  *   <Module>            a Global Leadership module finished (one each)
  *   Foundation          the Foundation assessment passed
  *   Project passed      each programme's project passed by a mentor

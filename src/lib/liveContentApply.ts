@@ -52,7 +52,9 @@ function applyDigitalMarketing(c: ProgrammeContent) {
     if (track) {
       track.name = text(m.title, track.name)
       track.description = text(m.summary, track.description)
-      if (m.quiz?.length) track.questionCount = m.quiz.length
+      // Never below the questions this build has: new ones (like the agents
+      // questions) can ship before the published version lists them.
+      if (m.quiz?.length) track.questionCount = Math.max(m.quiz.length, decisionLabQuestions.filter((x) => x.track === m.id).length)
     }
     for (const q of m.quiz ?? []) {
       const d = decisionLabQuestions.find((x) => x.id === q.id)
