@@ -92,8 +92,8 @@ const STATIC_PAGES = [
     path: '/',
     changefreq: 'weekly',
     priority: '1.0',
-    title: 'MySkills — Study Online Together: Live Study Rooms for Students',
-    description: 'Join a live study room, ask your doubts and get it done together. Plus internships, mentors, study abroad and partner institutions. Free for students.',
+    title: 'MySkills — The Student Development Platform: Skills, Study Abroad, Internships & Mentors',
+    description: 'Learn in-demand skills with AI, study abroad, and find internships and mentors: everything a student needs, in one place.',
   },
   {
     path: '/courses',
@@ -173,7 +173,7 @@ const STATIC_PAGES = [
     priority: '0.8',
     title: 'Create your free account | MySkills',
     description:
-      'Create a free MySkills account: join a live study room, ask your doubts and get it done together. Plus internships, mentors and study abroad.',
+      'Create a free MySkills account: learn in-demand skills with AI, study abroad, and find internships and mentors.',
   },
   {
     path: '/blog',
@@ -603,9 +603,9 @@ const FRONT_DOOR_CARDS = [
 ]
 
 function homeBodyHtml() {
-  return `<main><h1>Study online with the biggest online community of learners</h1>
+  return `<main><h1>Everything a student needs, in one place</h1>
 <p>AI is changing every career. We help you keep up.</p>
-<p>Join a live study room, ask your doubts, and get it done together.</p>
+<p>Learn in-demand skills with AI, study abroad, and find internships and mentors: everything a student needs, in one place.</p>
 <p><a href="/signup">Study Online</a></p>
 <h2>Plus the support every student gets</h2><ul>${FRONT_DOOR_CARDS.map(([href, title, body]) => `<li><h3><a href="${href}">${esc(title)}</a></h3><p>${esc(body)}</p></li>`).join('')}</ul>
 <h2>Courses</h2>${courseListHtml()}</main>${siteNavHtml()}`

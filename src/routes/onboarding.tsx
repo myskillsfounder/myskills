@@ -18,7 +18,7 @@ export const Route = createFileRoute('/onboarding')({
  * A new account's first stop, which asks nothing (Paul, 3 Nov 2026: "let
  * student start online with a simple sign in"). It marks the account
  * onboarded, creates the profile row, counts the sign-up, and goes on: to the
- * test they were heading for, or home, to Study rooms. Where they are and their
+ * test they were heading for, or home. Where they are and their
  * goal are optional now, on the profile (components/profile/AboutYouCard.tsx).
  */
 function OnboardingPage() {

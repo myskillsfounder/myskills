@@ -50,9 +50,9 @@ const atHome = (pathname: string) => {
  * Signed-in AND onboarded (/profile, app pages).
  *
  * A new account passes through /onboarding first, which asks nothing since
- * 3 Nov 2026: it sets the account up and goes on. A phone has Study rooms,
+ * 3 Nov 2026: it sets the account up and goes on. A phone has Home,
  * Practice, the Community and the profile (see lib/device.ts); any other app
- * page sends them home, to Study rooms.
+ * page sends them home.
  */
 export async function requireOnboarded(ctx?: GuardContext): Promise<void> {
   const session = await currentSession()

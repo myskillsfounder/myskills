@@ -41,8 +41,8 @@ export interface PageSeo {
  */
 export const PAGE_SEO: Record<string, PageSeo> = {
   '/': {
-    title: 'MySkills — Study Online Together: Live Study Rooms for Students',
-    description: 'Join a live study room, ask your doubts and get it done together. Plus internships, mentors, study abroad and partner institutions. Free for students.',
+    title: 'MySkills — The Student Development Platform: Skills, Study Abroad, Internships & Mentors',
+    description: 'Learn in-demand skills with AI, study abroad, and find internships and mentors: everything a student needs, in one place.',
   },
   '/courses': {
     title: 'Courses — AI Marketing, Leadership, Entrepreneurship, Data Analytics & Agentic AI | MySkills',
@@ -108,7 +108,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   '/signup': {
     title: 'Create your free account | MySkills',
     description:
-      'Create a free MySkills account: join a live study room, ask your doubts and get it done together. Plus internships, mentors and study abroad.',
+      'Create a free MySkills account: learn in-demand skills with AI, study abroad, and find internships and mentors.',
   },
   // The four partner pages share their words with the page components and
   // the prerender script: src/content/partner-pages.json.

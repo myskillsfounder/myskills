@@ -304,8 +304,7 @@ function CommunityHub() {
           />
         )}
         {/* Search and the categories only (Paul, 3 Nov 2026): the student's
-            internships, mentor and who sees their record are in the profile,
-            and Study rooms has its own tab. */}
+            internships, mentor and who sees their record are in the profile. */}
 
         {/* Results: shown once something is typed, or a group is chosen. */}
         {!front && (

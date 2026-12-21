@@ -29,7 +29,7 @@ type ProfileTab = 'progress' | 'details'
 /**
  * The student's own place: "My progress" is what was the LaunchPad (the score,
  * programmes and next steps), "My details" is the profile a mentor or company
- * sees. Study rooms is the app's first tab now (Paul, 3 Nov 2026).
+ * sees. Home is the app's first tab.
  */
 export const Route = createFileRoute('/profile')({
   // My details opens first, My progress is the other tab (Paul, 18 Nov 2026).

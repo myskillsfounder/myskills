@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from '@tanstack/react-router'
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,7 +18,6 @@ import {
   Search,
   Sparkles,
   Target,
-  Users,
   type LucideIcon,
 } from 'lucide-react'
 import { TOPIC_CHAPTERS, topicChapter, type TopicChapter } from '@/content/dmTopics'
@@ -28,8 +26,6 @@ import { skillTracks } from '@/lib/skillTracks'
 import { questionsForTrack } from '@/lib/decisionLabs'
 import { nextAttemptAt, type PracticeSummary } from '@/lib/practiceResults'
 import { topicSteps, type TopicLocal, type TopicStep } from '@/lib/topicProgress'
-import { useRoomsOnline } from '@/lib/focusRooms'
-import { OnlineNow } from '@/components/focus/OnlineNow'
 import { CheckIn } from './CheckIn'
 import { PracticeRound } from './PracticeRound'
 import { STATE_META, trackState } from './practiceStatus'
@@ -262,7 +258,6 @@ export function TopicPage({
   const [active, setActive] = useState<Key | 'done'>(() => steps.find((s) => !s.done)?.key ?? 'read')
   const [draft, setDraft] = useState(local.taskText)
   const [error, setError] = useState('')
-  const online = useRoomsOnline(['digital-marketing'])
   if (!chapter || !track) return null
 
   const index = TOPIC_CHAPTERS.findIndex((t) => t.slug === slug)
@@ -677,26 +672,6 @@ export function TopicPage({
               )}
             </div>
           )}
-        </section>
-
-        {/* Study with others */}
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink-200 bg-white p-5 shadow-e1" aria-label="Study room">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500">
-              <Users size={15} aria-hidden /> Study room
-            </p>
-            <p className="mt-1.5 font-semibold text-ink-900">Study this module alongside others</p>
-            <div className="mt-1.5">
-              <OnlineNow people={online['digital-marketing']} max={4} empty="No one in the room yet. Be the first." />
-            </div>
-          </div>
-          <Link
-            to="/study-rooms/$room"
-            params={{ room: 'digital-marketing' }}
-            className="press inline-flex h-10 items-center gap-1.5 rounded-xl border border-ink-300 px-4 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-100"
-          >
-            Open the room <ArrowRight size={15} />
-          </Link>
         </section>
 
         {/* Other topics */}

@@ -173,7 +173,6 @@ function Doors({ doors }: { doors: Door[] }) {
 /** The six doors, in Paul's order. internships: the Internships door's label. */
 function homeDoors(internships: string): Door[] {
 // Study in India and abroad lead; skill programmes where Institutions was;
-// Study rooms left the doors (Paul, 17 Dec 2026). It stays below as "studying now".
 return [
   {
     to: '/study-in-india',

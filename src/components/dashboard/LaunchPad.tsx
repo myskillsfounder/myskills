@@ -111,7 +111,7 @@ function greet() {
 /**
  * What was the LaunchPad page: where the student stands (the score, their
  * programmes, what's next). Since 3 Nov 2026 it is the "My progress" tab of
- * the profile, and Study rooms is the first tab of the app (Paul).
+ * the profile, and Home is the first tab of the app (Paul).
  */
 export function LaunchPad() {
   const { user } = useAuthUser()

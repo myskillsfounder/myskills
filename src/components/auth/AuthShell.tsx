@@ -12,8 +12,8 @@ interface AuthShellProps {
 }
 
 const PROOF = [
-  'Join a live study room and get it done together',
-  'Ask your doubts, and practise with an AI coach',
+  'Learn in-demand skills, with real projects and certificates',
+  'Practise on real scenarios with an AI coach',
   'Internships, mentors and study abroad, free for students',
 ]
 
