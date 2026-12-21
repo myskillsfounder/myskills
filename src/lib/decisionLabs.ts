@@ -1932,7 +1932,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S001",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Welcome Email Automation",
     "difficulty": "Beginner",
     "competency": "Email Automation",
@@ -1954,7 +1954,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S002",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Lead Nurturing Workflow",
     "difficulty": "Beginner",
     "competency": "Lead Nurturing",
@@ -1976,7 +1976,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S003",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "WhatsApp Automation",
     "difficulty": "Beginner",
     "competency": "WhatsApp Marketing",
@@ -1998,7 +1998,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S004",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Lead Scoring",
     "difficulty": "Intermediate",
     "competency": "Lead Scoring",
@@ -2020,7 +2020,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S005",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Cart Abandonment Automation",
     "difficulty": "Intermediate",
     "competency": "E-commerce Automation",
@@ -2042,7 +2042,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S006",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "AI Copy Generation",
     "difficulty": "Intermediate",
     "competency": "AI Content",
@@ -2064,7 +2064,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S007",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "AI Audience Insights",
     "difficulty": "Intermediate",
     "competency": "AI Analytics",
@@ -2086,7 +2086,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S008",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Marketing Workflow Automation",
     "difficulty": "Advanced",
     "competency": "Workflow Design",
@@ -2108,7 +2108,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S009",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "AI Chatbot Strategy",
     "difficulty": "Advanced",
     "competency": "Conversational AI",
@@ -2130,7 +2130,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S010",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Re-engagement Campaign",
     "difficulty": "Advanced",
     "competency": "Lifecycle Marketing",
@@ -2152,7 +2152,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S011",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Prompt Engineering for Marketing",
     "difficulty": "Advanced",
     "competency": "Prompt Engineering",
@@ -2174,7 +2174,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S012",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Automation Performance Audit",
     "difficulty": "Advanced",
     "competency": "Automation Optimization",
@@ -2196,7 +2196,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S013",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "AI Ethics in Marketing",
     "difficulty": "Advanced",
     "competency": "Responsible AI",
@@ -2218,7 +2218,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S014",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Cross-Channel Automation",
     "difficulty": "Expert",
     "competency": "Omnichannel Automation",
@@ -2240,7 +2240,7 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
   {
     "id": "MAI-S015",
     "track": "marketing-automation-ai",
-    "trackName": "Marketing Automation & AI",
+    "trackName": "Marketing Automation & AI Agents",
     "title": "Building an AI Marketing Roadmap",
     "difficulty": "Expert",
     "competency": "AI Strategy",
@@ -2257,6 +2257,116 @@ export const decisionLabQuestions: ScenarioQuestion[] = [
       "Buy every AI tool available",
       "Implement AI in phases with training, governance, automation and continuous measurement",
       "Delay AI adoption indefinitely"
+    ]
+  },
+  {
+    "id": "MAI-S016",
+    "track": "marketing-automation-ai",
+    "trackName": "Marketing Automation & AI Agents",
+    "title": "Automation or AI Agent?",
+    "difficulty": "Beginner",
+    "competency": "AI Agents",
+    "industry": "Food",
+    "company": "Crumbs & Co",
+    "role": "You help the owner of a home bakery with marketing.",
+    "background": "The owner has read that AI agents can do marketing work, and lists four jobs she wants help with.",
+    "objective": "Pick the job that needs an AI agent, not a simple automation.",
+    "information": "She already uses a scheduler for posts and an auto-reply on WhatsApp.",
+    "constraints": "She wants to check anything before it goes out.",
+    "question": "Which job is a task for an AI agent?",
+    "options": [
+      "Send the same thank-you message on WhatsApp every time a new order form comes in",
+      "Find five local food bloggers, read their posts and draft a pitch to each",
+      "Reply with the menu card and price list whenever someone types the word “menu”",
+      "Post the saved caption and cake photo on Instagram at 9 am every Sunday"
+    ]
+  },
+  {
+    "id": "MAI-S017",
+    "track": "marketing-automation-ai",
+    "trackName": "Marketing Automation & AI Agents",
+    "title": "What the Agent May Do Alone",
+    "difficulty": "Intermediate",
+    "competency": "Agent Limits",
+    "industry": "Education",
+    "company": "BrightPath Coaching",
+    "role": "You run marketing for a coaching centre in Kochi.",
+    "background": "The centre is setting up an AI agent to answer Instagram enquiries and book free demo classes.",
+    "objective": "Reply to every enquiry within minutes without risking wrong promises.",
+    "information": "There is an approved FAQ with courses, timings and fees, and a booking calendar for demos.",
+    "constraints": "Only the centre head can approve discounts, and complaints must reach a person.",
+    "question": "What should the agent be allowed to do on its own?",
+    "options": [
+      "Answer anything and offer small discounts, so that no enquiry ever waits for a person",
+      "Nothing on its own: a person reads and sends every reply the agent drafts",
+      "Answer from the approved FAQ and book demos; send discounts and complaints to a person",
+      "Answer every question, guessing politely when the FAQ does not have the answer"
+    ]
+  },
+  {
+    "id": "MAI-S018",
+    "track": "marketing-automation-ai",
+    "trackName": "Marketing Automation & AI Agents",
+    "title": "Briefing a Research Agent",
+    "difficulty": "Intermediate",
+    "competency": "Agent Instructions",
+    "industry": "D2C Beauty",
+    "company": "Neem & Co",
+    "role": "You are the marketing executive at a skincare brand that sells online.",
+    "background": "The founder wants an AI agent to prepare a competitor report every Monday.",
+    "objective": "Get a report the team can act on without rewriting it.",
+    "information": "There are five main competitors, and the team cares about prices, offers and new launches.",
+    "constraints": "The report must fit on one page and be saved in the team's shared folder.",
+    "question": "Which instruction will get the most useful report?",
+    "options": [
+      "Check our five named competitors for prices, offers and launches; save a one-page summary in the shared folder; mark anything unsure",
+      "Keep an eye on what our competitors are doing every week, and message us about anything important you notice in their marketing",
+      "Do whatever marketing research you think will help the brand grow this month, and share what you find with the team",
+      "Copy every post, ad and offer our competitors publish into one long shared document for the team to read each Monday"
+    ]
+  },
+  {
+    "id": "MAI-S019",
+    "track": "marketing-automation-ai",
+    "trackName": "Marketing Automation & AI Agents",
+    "title": "Checking an Agent's Work",
+    "difficulty": "Advanced",
+    "competency": "Human Review",
+    "industry": "E-commerce",
+    "company": "PureGlow",
+    "role": "You manage the online store of a skincare brand.",
+    "background": "An AI agent wrote 30 product descriptions overnight. One says a face cream “cures acne in 7 days”.",
+    "objective": "Publish the descriptions this week without misleading customers.",
+    "information": "Health and cure claims about cosmetics can mislead buyers and break advertising rules.",
+    "constraints": "The team is small, so the agent will keep writing descriptions every week.",
+    "question": "What is the right next step?",
+    "options": [
+      "Publish all 30 now, and correct any claim later if a customer complains about it",
+      "Stop using the agent, because one mistake shows its writing can never be trusted",
+      "Ask the agent to check its own work again, then publish whatever it sends back",
+      "Check the drafts, fix the false claim, and tell the agent: no cure claims"
+    ]
+  },
+  {
+    "id": "MAI-S020",
+    "track": "marketing-automation-ai",
+    "trackName": "Marketing Automation & AI Agents",
+    "title": "Rolling Out AI Agents",
+    "difficulty": "Expert",
+    "competency": "Agent Rollout",
+    "industry": "Higher Education",
+    "company": "Greenfield College",
+    "role": "You lead admissions marketing at a college.",
+    "background": "The admissions team answers about 400 enquiries a month by phone, WhatsApp and email, and replies often take a day.",
+    "objective": "Use AI agents to reply faster without hurting trust in the college.",
+    "information": "Most enquiries ask about courses, fees, hostel and dates, which are all in the prospectus.",
+    "constraints": "Admission decisions and fee waivers must stay with staff.",
+    "question": "Which plan is strongest?",
+    "options": [
+      "Let an agent handle every enquiry, fee question and admission decision from day one",
+      "Start with prospectus questions, check a sample daily, track speed and accuracy, then grow",
+      "Buy several different agents, let them answer in turns, and keep whichever one does best",
+      "Keep agents out entirely, because any AI tool will sometimes give a student a wrong answer"
     ]
   }
 ]

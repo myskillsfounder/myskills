@@ -325,7 +325,7 @@ export function computeReadiness(standing: ProgrammeStanding = NO_STANDING): Rea
       ? { label: 'Finish a Global Leadership module', upTo: round1(POINTS_PER_MODULE), to: '/practice', programme: 2 }
       : null,
     tracksPassed < PRACTICE_TRACKS
-      ? { label: 'Score 60% or more on a AI Marketing track', upTo: TRACK_POINTS_MAX, to: '/practice', programme: 1 }
+      ? { label: 'Score 60% or more on an AI Marketing track', upTo: TRACK_POINTS_MAX, to: '/practice', programme: 1 }
       : null,
     s.foundationPercent === null
       ? { label: 'Take the Foundation assessment', upTo: FOUNDATION_MAX_POINTS, to: '/foundation-assessment' }

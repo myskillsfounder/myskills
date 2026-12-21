@@ -29,13 +29,13 @@ export const COURSES: Course[] = [
   {
     id: 'digital-marketing',
     title: 'AI Marketing',
-    tagline: 'Marketing for the AI era: SEO, Google and Meta ads, content, analytics and marketing automations that do the repeated work for you, practised on real business scenarios with an AI coach.',
+    tagline: 'Marketing for the AI era: SEO, Google and Meta ads, content, analytics, marketing automations, and AI agents that handle marketing tasks for you, practised on real business scenarios with an AI coach.',
     kind: 'professional',
     status: 'open',
     page: '/digital-marketing',
     test: '/aptitude-assessment',
     facts: ['8 skill tracks', 'Beginner to advanced', 'Free to start'],
-    skills: ['SEO & AEO', 'Google & Meta Ads', 'Analytics', 'Marketing automation'],
+    skills: ['SEO & AEO', 'Google & Meta Ads', 'Marketing automation', 'AI agents'],
     earn: ['Foundation certificate', 'Mentor-graded project', 'Professional points'],
     icon: Megaphone,
     tile: 'from-brand-400 to-brand-700',
@@ -214,13 +214,14 @@ export const AGENTIC_AI: EngineCourseContent = {
  *  tracks in lib/skillTracks.ts. */
 export const DIGITAL_MARKETING: EngineCourseContent = {
   summary:
-    'Eight skill tracks of real business scenarios, from marketing fundamentals to analytics, marketing automation and AI tools, practised with an AI coach. Then the Foundation assessment and a project with a mentor.',
+    'Eight skill tracks of real business scenarios, from marketing fundamentals to analytics, marketing automation and AI agents, practised with an AI coach. Then the Foundation assessment and a project with a mentor.',
   audience: 'Students and graduates in India who want to work in marketing in the AI era, or to market their own work well. No experience needed.',
   outcomes: [
     'Make the marketing decisions a real business faces, and explain why',
     'Plan, run and measure campaigns on Google and Meta',
     'Get found in search and AI answers with SEO and AEO',
     'Set up marketing automations that send replies, tag leads and remind your team on their own',
+    'Hand marketing tasks to AI agents, with clear limits and a check before anything goes out',
     'Use content, analytics and AI tools the way employers expect',
     'Earn the Foundation certificate and a mentor-graded project',
   ],
@@ -232,7 +233,7 @@ export const DIGITAL_MARKETING: EngineCourseContent = {
     { title: 'SEO & AEO', minutes: 30 },
     { title: 'Analytics', minutes: 30 },
     { title: 'Content Marketing', minutes: 30 },
-    { title: 'Marketing Automation & AI', minutes: 30 },
+    { title: 'Marketing Automation & AI Agents', minutes: 35 },
   ],
   project: 'A marketing project for a real or realistic business, guided and graded by a mentor on relevance, quality, how you apply the skills, and presentation.',
   projectTime: 'With a mentor',

@@ -82,7 +82,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   '/digital-marketing': {
     title: 'Learn AI Marketing Online — Free Practice & Certification | MySkills',
     description:
-      'Learn AI marketing online with 1:1 expert mentor support. Practise real business scenarios across SEO, Google and Meta ads, analytics and marketing automation, then earn a free certificate.',
+      'Learn AI marketing online with 1:1 expert mentor support. Practise real business scenarios across SEO, Google and Meta ads, analytics, marketing automation and AI agents, then earn a free certificate.',
   },
   [career.path]: { title: career.seoTitle, description: career.seoDescription },
   '/blog': {

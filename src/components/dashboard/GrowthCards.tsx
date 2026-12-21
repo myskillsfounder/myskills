@@ -439,7 +439,7 @@ export function buildInsights({
       title: `${weakest.label} needs attention`,
       body:
         weakest.key === 'marketing'
-          ? 'Your lowest area on the radar: practise a AI Marketing track.'
+          ? 'Your lowest area on the radar: practise an AI Marketing track.'
           : `Your lowest area on the radar: start a ${weakest.label.toLowerCase()} module.`,
       to: '/practice',
       programme: weakest.key === 'marketing' ? 1 : 2,

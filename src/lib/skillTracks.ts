@@ -58,8 +58,8 @@ export const skillTracks: SkillTrack[] = [
   },
   {
     slug: 'marketing-automation-ai',
-    name: 'Marketing Automation & AI',
-    description: 'Workflows, lead scoring, and AI-assisted marketing tools.',
-    questionCount: 15,
+    name: 'Marketing Automation & AI Agents',
+    description: 'Workflows, lead scoring, AI tools, and AI agents that handle marketing tasks within limits you set.',
+    questionCount: 20,
   },
 ]

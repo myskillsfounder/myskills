@@ -688,30 +688,32 @@ export const TOPIC_CHAPTERS: TopicChapter[] = [
   },
   {
     slug: 'marketing-automation-ai',
-    minutes: 25,
-    hook: 'Let tools do the repeated work, and use AI as a fast first draft, not the final word.',
+    minutes: 35,
+    hook: 'Let automations do the repeated work, and let AI agents take whole tasks off your hands, with a person checking what goes out.',
     idea: [
       'Marketing automation does repeated steps for you. A trigger, such as someone filling in a form, starts a workflow: send a welcome message, tag the lead, remind your team. Lead scoring adds points for actions so you know who to call first.',
       'AI tools can draft, summarise and brainstorm quickly. You get a better result when your prompt gives a role, the audience, the task and the format you want. But a person should always read the result before it goes out.',
+      'An AI agent goes a step further. Instead of one prompt and one answer, you give it a goal and the tools it may use, and it plans and does the steps itself: it can research competitors, draft posts, answer enquiries from your FAQ, update a sheet and report back.',
+      'Agents work well when you set clear limits. Write what it may do on its own, and what must come to a person first: spending money, offering discounts, publishing, or replying to a complaint. Then check a sample of its work, and improve its instructions when it gets something wrong.',
     ],
     why: [
       'Replies and reminders go out on time, even at night',
       'Your team spends time on people, not copy-pasting',
-      'AI gives you a fast first draft to improve',
+      'An AI agent can take a whole weekly task off your hands',
     ],
     simple:
       'Automation is a diary that acts on its own. When a form comes in, it sends the welcome message and tells you. You decide the rule once.',
     myth: {
       wrong: 'AI can run your marketing by itself.',
-      right: 'AI drafts quickly, but a person decides what is true, kind and right for the brand.',
+      right: 'AI tools and agents do a lot of the work quickly, but a person sets their limits and decides what is true, kind and right for the brand.',
     },
     example: {
       title: 'A language class',
-      body: 'Imagine a language class. When someone fills in the enquiry form, a workflow sends a WhatsApp welcome with batch timings, tags them as a new lead, and reminds the counsellor to call within two hours.',
+      body: 'Imagine a language class. When someone fills in the enquiry form, a workflow sends a WhatsApp welcome with batch timings, tags them as a new lead, and reminds the counsellor to call within two hours. An AI agent answers the follow-up questions about fees and timings from the class’s FAQ, books a free trial lesson, and passes anyone asking for a discount to the counsellor.',
     },
-    terms: ['marketing-automation', 'trigger', 'workflow', 'lead-scoring', 'ai-prompt', 'chatbot'],
+    terms: ['marketing-automation', 'trigger', 'workflow', 'lead-scoring', 'ai-prompt', 'ai-agent'],
     tip: 'Start with one boring task you repeat every week. Write it as “When X happens, do Y”, then automate only that.',
-    mistake: 'Publishing AI writing without reading it. Facts, names and tone can all be wrong.',
+    mistake: 'Publishing AI writing, or letting an agent act, without checking it. Facts, names, prices and tone can all be wrong.',
     task: {
       title: 'Write a prompt, and a checklist',
       brief:
@@ -776,6 +778,20 @@ export const TOPIC_CHAPTERS: TopicChapter[] = [
         answer: 0,
         hint: 'Who is responsible for what goes out under the bakery’s name?',
         why: 'AI can write fluent text that is wrong. A person must read the result and check facts, names and tone before it goes out.',
+      },
+      {
+        id: 'ma-5',
+        scenario: 'A coaching centre sets up an AI agent to answer Instagram enquiries and book demo classes.',
+        question: 'Which job should the agent pass to a person?',
+        options: [
+          'Telling a student the batch timings from the FAQ',
+          'Booking a free demo class in the calendar',
+          'Deciding whether to give a student a fee discount',
+          'Sending the course brochure when asked',
+        ],
+        answer: 2,
+        hint: 'Which of these costs the centre money or needs someone’s judgement?',
+        why: 'An agent can answer from approved facts and book demos on its own. A discount costs money and needs judgement, so it goes to a person, as do complaints.',
       },
     ],
   },

@@ -1262,6 +1262,20 @@ export const vocabularyTerms: VocabTerm[] = [
     level: 'advanced',
   },
   {
+    id: 'ai-agent',
+    term: 'AI Agent',
+    definition: 'An AI tool that is given a goal and the tools it may use, then plans and does the steps itself, such as researching, drafting or answering enquiries, within limits a person sets.',
+    category: 'Marketing Automation & AI',
+    level: 'beginner',
+  },
+  {
+    id: 'human-in-the-loop',
+    term: 'Human in the Loop',
+    definition: 'A step where a person checks or approves an AI tool’s or agent’s work before it goes out or before it spends money.',
+    category: 'Marketing Automation & AI',
+    level: 'advanced',
+  },
+  {
     id: 'prompt-engineering',
     term: 'Prompt Engineering',
     definition: 'The practice of crafting inputs to get more accurate and useful output from an AI model.',
