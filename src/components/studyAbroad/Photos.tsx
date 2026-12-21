@@ -8,6 +8,13 @@ import { Flag } from './Cards'
  * allows this use without attribution; the credits are kept here.
  *   Nursing: a young Indian woman in a white coat with a stethoscope,
  *     by Fotos — unsplash.com/photos/H9lg5Noj660
+ *   Trending subject tiles (Paul, 21 Dec 2026: every tile gets a photo):
+ *     Medicine: the smiling student in green scrubs from the Home slides
+ *       (public/home/medicine-georgia.webp)
+ *     Cyber security: coding on a laptop at night — unsplash.com/photos/M1yPeeHZ08w
+ *     Computer science & AI: a student at his laptop — unsplash.com/photos/12sEHaFmqGE
+ *     Dentistry: a dentist with her patient — unsplash.com/photos/z8BIWPwV3zo
+ *     Business & MBA: students working together — unsplash.com/photos/SPO0ST4nVbY
  *   Tirana: the Clock Tower and Et'hem Bey Mosque on Skanderbeg Square,
  *     by Mario Beqollari — unsplash.com/photos/egqGPwY3wLk
  */
@@ -21,6 +28,22 @@ const CITY: Record<string, string> = {
 /** The photo for a programme's subject, when there is one. */
 export function programmePhoto(p: Pick<StudyProgramme, 'field' | 'title'>, w = 900): string | null {
   return /nurs/i.test(`${p.field ?? ''} ${p.title}`) ? unsplash(NURSING, w) : null
+}
+
+/** The photo on each trending subject tile (Trending.tsx), by subject id. */
+const SUBJECT: Record<string, { src: (w: number) => string; position: string }> = {
+  mbbs: { src: () => '/home/medicine-georgia.webp', position: 'center 25%' },
+  nursing: { src: (w) => unsplash(NURSING, w), position: 'center 22%' },
+  cyber: { src: (w) => unsplash('photo-1753545975907-dcb51efdd0d5', w), position: 'center 40%' },
+  computing: { src: (w) => unsplash('photo-1621857768404-fc6a3babee48', w), position: '60% 30%' },
+  dentistry: { src: (w) => unsplash('photo-1681939282781-341ac4f61996', w), position: 'center 30%' },
+  business: { src: (w) => unsplash('photo-1686624386665-4cd01b96d0f6', w), position: 'center 30%' },
+}
+
+/** A trending subject tile's photo and where to focus it, when it has one. */
+export function subjectPhoto(id: string, w = 700): { src: string; position: string } | null {
+  const s = SUBJECT[id]
+  return s ? { src: s.src(w), position: s.position } : null
 }
 
 /** A photo of where a partner university is, by its country, when there is one. */

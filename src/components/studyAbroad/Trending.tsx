@@ -21,7 +21,7 @@ import {
 } from 'lucide-react'
 import { COURSE_FILTERS, usdWithRupees, type CourseLike, type StudyProgramme } from '@/lib/studyAbroad'
 import { Flag } from './Cards'
-import { programmePhoto } from './Photos'
+import { subjectPhoto } from './Photos'
 
 /** Each subject's look: an icon and a gradient dark enough for white text. */
 const SUBJECT_LOOK: Record<string, { icon: LucideIcon; tint: string }> = {
@@ -61,8 +61,8 @@ export function SubjectTiles({ programmes, rate, onPick }: { programmes: CourseL
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
       {subjects.map((s, i) => {
         const { icon: Icon, tint } = lookOf(s.id)
-        // The nursing tile has a real photo (Paul, 4 Nov 2026: real images).
-        const photo = s.id === 'nursing' ? programmePhoto({ field: 'Nursing', title: 'Nursing' }, 700) : null
+        // Every tile has a real photo (Paul, 4 Nov and 21 Dec 2026).
+        const photo = subjectPhoto(s.id)
         const from = lowestYear(s.rows)
         const codes = countryCodes(s.rows)
         return (
@@ -74,7 +74,7 @@ export function SubjectTiles({ programmes, rate, onPick }: { programmes: CourseL
           >
             {photo && (
               <>
-                <img src={photo} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60" style={{ objectPosition: 'center 22%' }} />
+                <img src={photo.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60" style={{ objectPosition: photo.position }} />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
               </>
             )}
