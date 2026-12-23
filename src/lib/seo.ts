@@ -45,7 +45,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description: 'Learn in-demand skills with AI, study abroad, and find internships and mentors: everything a student needs, in one place.',
   },
   '/courses': {
-    title: 'Courses — AI Marketing, Leadership, Entrepreneurship, Data Analytics & Agentic AI | MySkills',
+    title: 'Courses — AI Marketing, Leadership, Entrepreneurship, Data Analytics & AI Foundation | MySkills',
     description:
       'Every MySkills course in one place: a free aptitude test first, short modules with an AI coach, and a project graded by a real mentor. Free to start.',
   },
@@ -65,7 +65,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       'Your first internship, hands-on and real: partner companies reviewed by our team, apply with your Global Readiness Score, and get your work signed off.',
   },
   '/agentic-ai': {
-    title: 'Agentic AI Course for Students in India: Work Better with AI | MySkills',
+    title: 'AI Foundation Course for Students in India: Work Better with AI | MySkills',
     description:
       'Learn to work well with AI assistants and agents: brief them clearly, check what they produce, keep data safe and build a simple AI workflow. 11 hands-on modules on free tools, Indian cases and a mentor-graded project. Free aptitude test.',
   },

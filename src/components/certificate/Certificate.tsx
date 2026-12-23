@@ -122,7 +122,8 @@ function FauxQR({ x, y, size, seed }: { x: number; y: number; size: number; seed
  * certificate (see lib/certificateExport.ts) instead of printing the page.
  */
 export function Certificate({ cert, svgRef }: { cert: Cert; svgRef?: React.Ref<SVGSVGElement> }) {
-  const course = `${cert.title} Foundation`
+  // AI Foundation already ends in the word: never "AI Foundation Foundation".
+  const course = /\bFoundation$/.test(cert.title) ? cert.title : `${cert.title} Foundation`
   const date = new Date(cert.issued_at)
     .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
     .toUpperCase()

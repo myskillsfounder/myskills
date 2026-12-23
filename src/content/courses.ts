@@ -26,7 +26,7 @@ export interface Course {
 }
 
 export const COURSES: Course[] = [
-  // Order on the Learn Skills page (Paul, 21 Dec 2026): AI Marketing and Agentic AI
+  // Order on the Learn Skills page (Paul, 21 Dec 2026): AI Marketing and AI Foundation
   // first, then Entrepreneurship and Data Analytics.
   {
     id: 'digital-marketing',
@@ -44,7 +44,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'agentic-ai',
-    title: 'Agentic AI',
+    title: 'AI Foundation',
     tagline: 'Work well with AI assistants and agents: decide what to hand over, brief them clearly, check everything, and own the result.',
     kind: 'professional',
     status: 'open',
@@ -178,7 +178,8 @@ export const DATA_ANALYTICS: EngineCourseContent = {
   projectTime: 'About 3–4 weeks',
 }
 
-/** Agentic AI's own page (routes/agentic-ai.tsx), from
+/** AI Foundation's own page (called Agentic AI until 23 Dec 2026; the address and
+ *  id stay agentic-ai, routes/agentic-ai.tsx), from
  *  docs/programmes/Agentic AI/agentic-ai.json (course team, 21 Nov 2026).
  *  Keep the two in step when the programme changes. */
 export const AGENTIC_AI: EngineCourseContent = {
