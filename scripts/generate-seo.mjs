@@ -99,7 +99,7 @@ const STATIC_PAGES = [
     path: '/courses',
     changefreq: 'weekly',
     priority: '0.9',
-    title: 'Courses — Digital Marketing, Leadership, Entrepreneurship, Data Analytics & Agentic AI | MySkills',
+    title: 'Courses — Digital Marketing, Leadership, Entrepreneurship, Data Analytics & AI Foundation | MySkills',
     description:
       'Every MySkills course in one place: a free aptitude test first, short modules with an AI coach, and a project graded by a real mentor. Free to start.',
   },
@@ -131,7 +131,7 @@ const STATIC_PAGES = [
     path: '/agentic-ai',
     changefreq: 'weekly',
     priority: '0.9',
-    title: 'Agentic AI Course for Students in India: Work Better with AI | MySkills',
+    title: 'AI Foundation Course for Students in India: Work Better with AI | MySkills',
     description:
       'Learn to work well with AI assistants and agents: brief them clearly, check what they produce, keep data safe and build a simple AI workflow. 11 hands-on modules on free tools, Indian cases and a mentor-graded project. Free aptitude test.',
   },

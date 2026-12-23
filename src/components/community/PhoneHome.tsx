@@ -394,16 +394,16 @@ const AGENT_STEPS = [
   { icon: BadgeCheck, label: 'You check' },
 ]
 
-/** Agentic AI, on its own: what working with an agent looks like. */
+/** AI Foundation, on its own: what working with an agent looks like. */
 function AgenticCard({ c, joined }: { c: Course; joined?: Joined }) {
   return (
-    <section aria-label="Agentic AI" className="mx-4">
+    <section aria-label="AI Foundation" className="mx-4">
       <ProgrammeLink
         c={c}
         className={`press relative block overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-e2 ${SUBJECTS[c.id].grad}`}
       >
         <span aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-white/10" />
-        <span className="relative block font-display text-[26px] font-semibold leading-tight tracking-tight">Agentic AI</span>
+        <span className="relative block font-display text-[26px] font-semibold leading-tight tracking-tight">AI Foundation</span>
         <span className="relative mt-1 block text-sm text-white/90">Put AI agents to work, and stay in charge.</span>
         <span className="relative mt-5 flex items-start">
           {AGENT_STEPS.map((s, i) => (
@@ -473,7 +473,7 @@ function useMyProgrammes(): Map<Course['id'], Joined> | null {
 
 /**
  * Everything under the bar, in Paul's order (1 Dec 2026): the programmes, how
- * they are made for the AI era, Agentic AI, mentors, internships, then the
+ * they are made for the AI era, AI Foundation, mentors, internships, then the
  * rest. A subject shows its programme and only what is about it.
  */
 export function PhoneHomeBody({

@@ -4,7 +4,8 @@ import { EngineCoursePage } from '@/components/landing/EngineCoursePage'
 import { AGENTIC_AI, COURSES } from '@/content/courses'
 
 /**
- * Agentic AI's public page (Paul, 21 Nov 2026: "agentic AI, this should teach
+ * AI Foundation's public page (called Agentic AI until 23 Dec 2026; the address
+ * stays /agentic-ai so old links work). (Paul, 21 Nov 2026: "agentic AI, this should teach
  * students how to work better with AI"), like /data-analytics. Its lessons run
  * on the course engine (/programmes/agentic-ai, signed in); this page is the
  * way in, and its button opens the aptitude test, which a visitor can take

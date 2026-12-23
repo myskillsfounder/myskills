@@ -9,7 +9,7 @@ import { COURSES, type Course } from '@/content/courses'
  * "Coming soon" and take nobody's details.
  */
 
-/** Open now, Agentic AI first. */
+/** Open now, AI Foundation first. */
 const AI_ORDER: Course['id'][] = ['agentic-ai', 'data-analytics', 'entrepreneurship', 'digital-marketing']
 
 /** Not built yet: named so students see what is coming. */

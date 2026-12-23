@@ -116,9 +116,9 @@ function slides(data: StudyGlimpse | null): Slide[] {
       kickerIcon: Bot,
       title: 'Learn AI with ChatGPT and Claude',
       body: 'Learn to use ChatGPT, Claude and AI agents for real work: build agents, analyse data with AI as your partner, and grow a business with AI at its core. Each programme ends with a real project and a certificate.',
-      chips: ['Agentic AI', 'AI-Powered Data Analytics', 'AI-Powered Entrepreneurship', 'AI Marketing'],
+      chips: ['AI Foundation', 'AI-Powered Data Analytics', 'AI-Powered Entrepreneurship', 'AI Marketing'],
       actions: [
-        { to: '/agentic-ai', label: 'Agentic AI', icon: Bot },
+        { to: '/agentic-ai', label: 'AI Foundation', icon: Bot },
         { to: '/practice', label: 'All skill programmes', icon: Sparkles },
       ],
       tint: 'from-[#064e2b] via-[#0b1220] to-[#7c2d12]',
